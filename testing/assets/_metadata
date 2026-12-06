@@ -1,0 +1,7 @@
+{
+  "name" : "sbtest",
+  "friendlyName" : "OpenStarbound-re test harness",
+  "description" : "Test-only asset source. Loaded only by sbtest runs, never by normal play.",
+  "version" : "1.0",
+  "priority" : 9999999
+}

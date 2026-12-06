@@ -1,0 +1,77 @@
+{
+  "id" : "worldgen",
+  "name" : "World Generation Testing",
+  "description" : "Browse the world generation options of the loaded assets, edit any world parameter (structured editor or raw JSON overrides), generate a fresh world from them and fly a free camera around it. A minimap (top right, [M] or + to enlarge) shows the whole world from its generation template; click or drag on it to move the camera. On the enlarged map the mouse wheel zooms (re-rendered down to 1 tile per pixel) and right / middle drag pans. WASD / arrows pan, Shift is fast, = / - zoom.",
+  "category" : "World",
+  "order" : 10,
+  "icon" : "/debugscenarios/worldgen/ui/icon.png",
+
+  "player" : { "mode" : "temporary", "species" : "human", "admin" : true },
+  "universe" : { "persistent" : false },
+  // No "world": the scenario starts on the ship and the control panel
+  // generates and warps to the first world itself (config.autoGenerate).
+  "scripts" : [ "/debugscenarios/worldgen/worldgen.lua" ],
+  "bindings" : [ "worldgen" ],
+  "hud" : true,
+
+  "config" : {
+    // Runtime instance-world name generated worlds are registered under.
+    "instanceName" : "sandbox_debugworldgen",
+    "autoGenerate" : true,
+    // First existing entry wins; otherwise the first option in the list.
+    "defaults" : {
+      "kind" : "terrestrial",
+      "planetType" : [ "garden", "forest" ],
+      "planetSize" : [ "medium", "small" ]
+    },
+    "spawningEnabled" : false,
+    "spectator" : true,
+
+    "panes" : {
+      "control" : "/debugscenarios/worldgen/ui/controlpanel.config",
+      "minimap" : "/debugscenarios/worldgen/ui/minimap.config"
+    },
+
+    // freecam.init parameters (/debugscenarios/lib/freecam.lua)
+    "camera" : {
+      "speed" : 40,
+      "fastMultiplier" : 4,
+      "minZoom" : 0.5
+    },
+
+    // Whole-world map (worldgen.renderMap): at most maxWidth x maxHeight
+    // pixels; "samples" per pixel and axis are averaged (2 = 4 samples, makes
+    // caves smaller than a pixel visible as darker areas; 1 = fastest);
+    // "threads" 0 = auto (processors - 2, at most 6).
+    "map" : {
+      "maxWidth" : 1024,
+      "maxHeight" : 512,
+      "samples" : 2,
+      "threads" : 0,
+      "liveInterval" : 2.0
+    },
+
+    // Parameter key -> option category (worldgen.optionCategories()) offered by
+    // the "Options" button when that field (or something under it) is
+    // selected. Purely a UI convenience: every field stays editable as raw JSON.
+    "fieldOptions" : {
+      "biome" : "biomes",
+      "primaryBiome" : "biomes",
+      "asteroidBiome" : "biomes",
+      "blockSelector" : "terrainSelectors",
+      "fgCaveSelector" : "terrainSelectors",
+      "bgCaveSelector" : "terrainSelectors",
+      "fgOreSelector" : "terrainSelectors",
+      "bgOreSelector" : "terrainSelectors",
+      "subBlockSelector" : "terrainSelectors",
+      "caveLiquid" : "liquids",
+      "oceanLiquid" : "liquids",
+      "surfaceLiquid" : "liquids",
+      "dungeons" : "dungeons",
+      "primaryDungeon" : "dungeons",
+      "weatherPool" : "weathers",
+      "typeName" : "planetTypes",
+      "sizeName" : "planetSizes"
+    }
+  }
+}

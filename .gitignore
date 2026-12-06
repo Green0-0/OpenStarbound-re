@@ -52,3 +52,9 @@ CMakeUserPresets.json
 
 # Nix Flake
 result
+
+# sbtest run outputs
+/testing/out/
+
+# Packed Starbound assets / mods: never commit, wherever they end up
+*.pak

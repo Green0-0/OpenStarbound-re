@@ -69,6 +69,15 @@ public:
   void drawText(String s, TextPositioning position, unsigned fontSize, Vec4B const& color = Vec4B(255, 255, 255, 255), FontMode mode = FontMode::Normal, float lineSpacing = Star::DefaultLineSpacing, String font = "", String processingDirectives = "");
   void drawText(String s, TextPositioning position, TextStyle style);
 
+  // Runtime images: images produced in memory (e.g. debug world maps) that are
+  // not assets. Image draw calls whose texture name starts with
+  // RuntimeImagePrefix ("runtime:<name>") are drawn from this registry instead
+  // of Assets. Textures are created lazily on the render thread.
+  static String const RuntimeImagePrefix;
+  static void setRuntimeImage(String const& name, ImageConstPtr image);
+  static void removeRuntimeImage(String const& name);
+  static Maybe<Vec2U> runtimeImageSize(String const& name);
+
 protected:
   void renderImpl() override;
 

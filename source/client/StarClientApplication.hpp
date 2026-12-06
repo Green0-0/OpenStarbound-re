@@ -11,6 +11,8 @@
 #include "StarCinematic.hpp"
 #include "StarKeyBindings.hpp"
 #include "StarMainApplication.hpp"
+#include "StarClientTestMode.hpp"
+#include "StarDebugScenario.hpp"
 
 namespace Star {
 
@@ -18,6 +20,11 @@ STAR_CLASS(Input);
 STAR_CLASS(Voice);
 
 class ClientApplication : public Application {
+  // sbtest client test mode drives the app through its private state.
+  friend class ClientTestMode;
+  // Debug scenarios swap the storage objects below and hook the main loop.
+  friend class DebugScenario;
+
 public:
   void setPostProcessLayerPasses(String const& layer, unsigned const& passes);
   void setPostProcessGroupEnabled(String const& group, bool const& enabled, Maybe<bool> const& save);
@@ -92,6 +99,9 @@ private:
 
   void updateCamera(float dt);
 
+  UniverseClientPtr createUniverseClient(PlayerStoragePtr playerStorage, StatisticsPtr statistics, String const& storageDirectory);
+  void startDebugScenario(Json const& definition, PlayerPtr selectedPlayer);
+
   RootUPtr m_root;
   ThreadFunction<void> m_rootLoader;
   CallbackListenerPtr m_reloadListener;
@@ -153,6 +163,12 @@ private:
   ByteArray m_immediateFont;
 
   bool m_loggedUGCCheck;
+
+  // Non-null only when SBTEST_CLIENT_CONFIG is set (sbtest client test mode).
+  unique_ptr<ClientTestMode> m_testMode;
+
+  // Non-null only while a debug scenario (title screen "debug") runs.
+  DebugScenarioPtr m_debugScenario;
 };
 
 }

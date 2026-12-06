@@ -1,0 +1,452 @@
+{
+  "metadata": {
+    "name": "sandbox_combat",
+    "species": "generic",
+    "rules": [],
+    "anchor": [
+      "building"
+    ],
+    "gravity": 80,
+    "breathable": true,
+    "maxRadius": 1000000,
+    "maxParts": 1,
+    "protected": true
+  },
+  "tiles": [
+    {
+      "value": [
+        53,
+        137,
+        231,
+        255
+      ],
+      "comment": "untouched (void outside the building)",
+      "brush": []
+    },
+    {
+      "value": [
+        106,
+        234,
+        126,
+        255
+      ],
+      "comment": "protected wall",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "concrete"
+        ],
+        [
+          "front",
+          "concrete"
+        ]
+      ]
+    },
+    {
+      "value": [
+        159,
+        75,
+        21,
+        255
+      ],
+      "comment": "protected floor",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "concrete"
+        ],
+        [
+          "front",
+          "lightmetal"
+        ]
+      ]
+    },
+    {
+      "value": [
+        212,
+        172,
+        172,
+        255
+      ],
+      "comment": "armory interior",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ]
+      ]
+    },
+    {
+      "value": [
+        9,
+        13,
+        67,
+        255
+      ],
+      "comment": "arena interior",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "darksmoothstone"
+        ]
+      ]
+    },
+    {
+      "value": [
+        62,
+        110,
+        218,
+        255
+      ],
+      "comment": "arena platform",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "darksmoothstone"
+        ],
+        [
+          "front",
+          "modernplatform"
+        ]
+      ]
+    },
+    {
+      "value": [
+        115,
+        207,
+        113,
+        255
+      ],
+      "comment": "observation glass",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "front",
+          "glass"
+        ]
+      ]
+    },
+    {
+      "value": [
+        168,
+        48,
+        8,
+        255
+      ],
+      "comment": "player start",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "playerstart"
+        ]
+      ]
+    },
+    {
+      "value": [
+        221,
+        145,
+        159,
+        255
+      ],
+      "comment": "object sandboxarmorylocker",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxarmorylocker",
+          {
+            "direction": "right",
+            "parameters": {
+              "sandboxLockerKind": "weapons",
+              "shortdescription": "^yellow;Armory Locker: Generated Weapons^reset;"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        18,
+        242,
+        54,
+        255
+      ],
+      "comment": "object sandboxarmorylocker",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxarmorylocker",
+          {
+            "direction": "right",
+            "parameters": {
+              "sandboxLockerKind": "uniques",
+              "shortdescription": "^yellow;Armory Locker: Unique Weapons, Shields & Throwables^reset;"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        71,
+        83,
+        205,
+        255
+      ],
+      "comment": "object sandboxarmorylocker",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxarmorylocker",
+          {
+            "direction": "right",
+            "parameters": {
+              "sandboxLockerKind": "armor",
+              "shortdescription": "^yellow;Armory Locker: Armor Sets^reset;"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        124,
+        180,
+        100,
+        255
+      ],
+      "comment": "object sandboxarmorylocker",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxarmorylocker",
+          {
+            "direction": "right",
+            "parameters": {
+              "sandboxLockerKind": "augments",
+              "shortdescription": "^yellow;Armory Locker: Augments, Collars & Healing^reset;"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        177,
+        21,
+        251,
+        255
+      ],
+      "comment": "object sandboxweaponmachine",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxweaponmachine",
+          {
+            "direction": "right"
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        230,
+        118,
+        146,
+        255
+      ],
+      "comment": "object sandboxenemymachine",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxenemymachine",
+          {
+            "direction": "right"
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        27,
+        215,
+        41,
+        255
+      ],
+      "comment": "object sandboxarmormachine",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxarmormachine",
+          {
+            "direction": "right"
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        80,
+        56,
+        192,
+        255
+      ],
+      "comment": "object sandboxarenadoor",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxarenadoor",
+          {
+            "direction": "right",
+            "parameters": {
+              "sandboxDoorSide": "armory"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        133,
+        153,
+        87,
+        255
+      ],
+      "comment": "object sandboxarenadoor",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxarenadoor",
+          {
+            "direction": "left",
+            "parameters": {
+              "sandboxDoorSide": "arena"
+            }
+          }
+        ]
+      ]
+    },
+    {
+      "value": [
+        186,
+        250,
+        238,
+        255
+      ],
+      "comment": "object sandboxlightpanel",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "object",
+          "sandboxlightpanel",
+          {
+            "direction": "right"
+          }
+        ]
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "building",
+      "rules": [],
+      "def": [
+        "image",
+        [
+          "sandbox_combat.png"
+        ]
+      ]
+    }
+  ]
+}

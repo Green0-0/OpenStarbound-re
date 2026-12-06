@@ -13,11 +13,17 @@ INCLUDE_DIRECTORIES (
 SET (star_client_HEADERS
       StarClientApplication.hpp
       StarRenderingLuaBindings.hpp
+      StarClientTestMode.hpp
+      StarDebugScenario.hpp
+      StarDebugWorldgenBindings.hpp
     )
 
 SET (star_client_SOURCES
       StarClientApplication.cpp
       StarRenderingLuaBindings.cpp
+      StarClientTestMode.cpp
+      StarDebugScenario.cpp
+      StarDebugWorldgenBindings.cpp
     )
 
 IF (STAR_SYSTEM_WINDOWS)

@@ -1,0 +1,11 @@
+{
+  "extensions": [
+    "head",
+    "chest",
+    "legs",
+    "back",
+    "augment"
+  ],
+  "includeAll": true,
+  "defaultLevel": 6
+}

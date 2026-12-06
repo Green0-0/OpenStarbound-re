@@ -1,0 +1,89 @@
+{
+  "objectName": "sandboxarmormachine",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "decorative",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "^#3cb4ff;Armor & Augment Search Machine^reset;",
+  "description": "Search, inspect, configure and spawn any armor, augment or collar in the game.",
+  "inventoryIcon": "sandboxarmormachineicon.png",
+  "lightColor": [
+    60,
+    60,
+    70
+  ],
+  "orientations": [
+    {
+      "image": "sandboxarmormachine.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": {
+    "baseConfig": "/debugscenarios/combat/ui/browser.config",
+    "title": "Armor & Augment Search Machine",
+    "provider": "/debugscenarios/combat/ui/itemprovider.lua",
+    "providerConfig": "/debugscenarios/combat/ui/armor.providerconfig"
+  }
+}

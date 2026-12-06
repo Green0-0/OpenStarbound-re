@@ -1,0 +1,12 @@
+[
+  {
+    "op" : "add",
+    "path" : "/mainMenuButtons/-",
+    "value" : {
+      "key" : "debug",
+      "button" : "/interface/debugscenario/debug.png",
+      "hover" : "/interface/debugscenario/debugover.png",
+      "offset" : [0, 127]
+    }
+  }
+]

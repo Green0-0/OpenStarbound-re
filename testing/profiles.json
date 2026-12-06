@@ -1,0 +1,32 @@
+{
+  "_comment": [
+    "Asset/mod profiles for sbtest (DESIGN.md section 10). Placeholders: {repo} = the tree under test",
+    "(the parent of --dist), {workspace} = the directory holding Assets/ and Mods/ (SBTEST_WORKSPACE).",
+    "assetDirectories: scanned like sbinit.config (each child pak/dir becomes a source), added after {repo}/assets/.",
+    "assetSources: exact source dirs/paks (need their own _metadata), added after {repo}/testing/assets.",
+    "lintDirs: loose asset dirs the static tier lints in addition to {repo}/assets/opensb and {repo}/testing/assets.",
+    "memoryMB: expected peak RSS of one engine process with this profile (parallelism planning; measured runs refine it)."
+  ],
+  "vanilla": {
+    "description": "Vanilla Starbound + OpenStarbound assets only",
+    "assetDirectories": [],
+    "assetSources": [],
+    "lintDirs": [],
+    "memoryMB": 1600
+  },
+  "fu": {
+    "description": "Vanilla + Frackin' Universe (workspace Mods/ directory)",
+    "assetDirectories": ["{workspace}/Mods/"],
+    "assetSources": [],
+    "lintDirs": [],
+    "memoryMB": 3000,
+    "startupSeconds": 30
+  },
+  "overhaul": {
+    "description": "The project's own overhaul mod dirs (add them here as they are created, e.g. {repo}/mods/overhaul)",
+    "assetDirectories": [],
+    "assetSources": [],
+    "lintDirs": [],
+    "memoryMB": 1800
+  }
+}

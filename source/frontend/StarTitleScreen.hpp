@@ -22,6 +22,7 @@ STAR_CLASS(Mixer);
 STAR_CLASS(EnvironmentPainter);
 STAR_CLASS(CelestialMasterDatabase);
 STAR_CLASS(ButtonWidget);
+STAR_CLASS(DebugScenarioSelectPane);
 
 STAR_CLASS(TitleScreen);
 
@@ -36,6 +37,11 @@ enum class TitleState {
   MultiPlayerConnect,
   StartSinglePlayer,
   StartMultiPlayer,
+  // Debug scenarios ("sandbox" testing mode, doc/sandbox.md)
+  DebugScenarioSelect,
+  DebugScenarioSelectCharacter,
+  DebugScenarioCreateCharacter,
+  StartDebugScenario,
   Quit
 };
 
@@ -56,7 +62,7 @@ public:
   TitlePaneManager* paneManager();
 
   TitleState currentState() const;
-  // TitleState is StartSinglePlayer, StartMultiPlayer, or Quit
+  // TitleState is StartSinglePlayer, StartMultiPlayer, StartDebugScenario or Quit
   bool finishedState() const;
   void resetState();
   // Switches to multi player select character screen immediately, skipping the
@@ -65,6 +71,11 @@ public:
   void goToMultiPlayerSelectCharacter(bool skipConnection);
 
   void stopMusic();
+
+  // Debug scenarios: the scenario chosen when the state is StartDebugScenario
+  // (normalized definition), and a way back to the scenario list.
+  Json debugScenario() const;
+  void goToDebugScenarioSelect();
 
   PlayerPtr currentlySelectedPlayer() const;
 
@@ -90,6 +101,7 @@ private:
   void initMultiPlayerMenu();
   void initOptionsMenu(UniverseClientPtr client);
   void initModsMenu();
+  void initDebugScenarioMenu();
 
   void renderCursor();
 
@@ -133,6 +145,9 @@ private:
   String m_account;
   String m_password;
   bool m_forceLegacy;
+
+  DebugScenarioSelectPanePtr m_debugScenarioMenu;
+  Json m_debugScenario;
 
   CelestialMasterDatabasePtr m_celestialDatabase;
 

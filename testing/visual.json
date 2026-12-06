@@ -1,0 +1,682 @@
+{
+  "_comment": [
+    "Visual regression thresholds (sbtest_py/imagediff.py). 'default' applies to every shot;",
+    "'scenarios' overrides by scenario id ('client/ui/inventory') or id:shot ('client/ui/inventory:open').",
+    "channelTolerance: per-channel 0-255 difference a pixel may have before it counts as changed.",
+    "maxChangedPercent: hard cap on raw changed pixels (%), catches widespread subtle shifts.",
+    "blurTolerance / maxBlurChangedPercent: same on the downscaled images. blurTolerance 20 > 255/16 means one fully changed pixel inside a 4x4 block is ignored.",
+    "blurTolerance / maxBlurChangedPercent: same as above but on the downscaled images.",
+    "ignoreRegions: list of [x, y, w, h] rectangles (pixels, top-left origin) excluded from comparison."
+  ],
+  "default": {
+    "channelTolerance": 24,
+    "maxChangedPercent": 1.0,
+    "blurFactor": 4,
+    "blurTolerance": 20,
+    "maxBlurChangedPercent": 0.1,
+    "ignoreRegions": []
+  },
+  "scenarios": {
+    "client/combat/melee_monster:after_attack": {
+      "calibratedRuns": 5,
+      "noisyPercent": 7.28,
+      "ignoreRegions": [
+        [
+          640,
+          256,
+          64,
+          32
+        ],
+        [
+          768,
+          256,
+          64,
+          32
+        ],
+        [
+          608,
+          288,
+          256,
+          32
+        ],
+        [
+          576,
+          320,
+          288,
+          32
+        ],
+        [
+          896,
+          320,
+          64,
+          32
+        ],
+        [
+          576,
+          352,
+          416,
+          32
+        ],
+        [
+          608,
+          384,
+          384,
+          32
+        ],
+        [
+          672,
+          416,
+          352,
+          32
+        ],
+        [
+          768,
+          448,
+          64,
+          32
+        ],
+        [
+          864,
+          448,
+          160,
+          32
+        ],
+        [
+          960,
+          480,
+          32,
+          32
+        ]
+      ]
+    },
+    "client/combat/melee_monster:before_attack": {
+      "calibratedRuns": 5,
+      "noisyPercent": 2.07,
+      "ignoreRegions": [
+        [
+          704,
+          288,
+          64,
+          32
+        ],
+        [
+          672,
+          320,
+          128,
+          32
+        ],
+        [
+          672,
+          352,
+          160,
+          64
+        ],
+        [
+          704,
+          416,
+          96,
+          32
+        ]
+      ]
+    },
+    "client/combat/melee_monster:mid_swing": {
+      "calibratedRuns": 5,
+      "noisyPercent": 6.52,
+      "ignoreRegions": [
+        [
+          608,
+          64,
+          64,
+          32
+        ],
+        [
+          576,
+          96,
+          160,
+          32
+        ],
+        [
+          576,
+          128,
+          192,
+          32
+        ],
+        [
+          608,
+          160,
+          160,
+          32
+        ],
+        [
+          640,
+          192,
+          96,
+          32
+        ],
+        [
+          608,
+          288,
+          192,
+          32
+        ],
+        [
+          576,
+          320,
+          256,
+          64
+        ],
+        [
+          608,
+          384,
+          224,
+          32
+        ],
+        [
+          640,
+          416,
+          192,
+          32
+        ],
+        [
+          672,
+          448,
+          128,
+          32
+        ]
+      ]
+    },
+    "client/planet/surface_view:surface": {
+      "calibratedRuns": 5,
+      "noisyPercent": 27.72,
+      "ignoreRegions": [
+        [
+          640,
+          0,
+          288,
+          32
+        ],
+        [
+          992,
+          0,
+          160,
+          128
+        ],
+        [
+          608,
+          32,
+          352,
+          32
+        ],
+        [
+          576,
+          64,
+          384,
+          64
+        ],
+        [
+          544,
+          128,
+          416,
+          32
+        ],
+        [
+          992,
+          128,
+          192,
+          32
+        ],
+        [
+          576,
+          160,
+          640,
+          32
+        ],
+        [
+          576,
+          192,
+          480,
+          32
+        ],
+        [
+          1152,
+          192,
+          32,
+          32
+        ],
+        [
+          544,
+          224,
+          224,
+          32
+        ],
+        [
+          928,
+          224,
+          128,
+          32
+        ],
+        [
+          544,
+          256,
+          256,
+          32
+        ],
+        [
+          928,
+          256,
+          96,
+          32
+        ],
+        [
+          480,
+          288,
+          288,
+          32
+        ],
+        [
+          960,
+          288,
+          32,
+          32
+        ],
+        [
+          384,
+          320,
+          32,
+          32
+        ],
+        [
+          448,
+          320,
+          288,
+          32
+        ],
+        [
+          352,
+          352,
+          224,
+          32
+        ],
+        [
+          608,
+          352,
+          32,
+          32
+        ],
+        [
+          192,
+          384,
+          32,
+          32
+        ],
+        [
+          352,
+          384,
+          96,
+          32
+        ],
+        [
+          480,
+          384,
+          64,
+          32
+        ],
+        [
+          160,
+          416,
+          96,
+          32
+        ],
+        [
+          384,
+          416,
+          32,
+          32
+        ],
+        [
+          160,
+          448,
+          128,
+          32
+        ],
+        [
+          160,
+          480,
+          160,
+          32
+        ],
+        [
+          384,
+          480,
+          32,
+          32
+        ],
+        [
+          192,
+          512,
+          128,
+          32
+        ],
+        [
+          352,
+          512,
+          96,
+          32
+        ],
+        [
+          256,
+          544,
+          32,
+          32
+        ],
+        [
+          352,
+          544,
+          128,
+          32
+        ],
+        [
+          384,
+          576,
+          64,
+          32
+        ],
+        [
+          384,
+          640,
+          512,
+          32
+        ],
+        [
+          352,
+          672,
+          576,
+          64
+        ]
+      ]
+    },
+    "client/planet/surface_view:surface_noui": {
+      "calibratedRuns": 5,
+      "noisyPercent": 23.04,
+      "ignoreRegions": [
+        [
+          608,
+          0,
+          352,
+          32
+        ],
+        [
+          992,
+          0,
+          160,
+          32
+        ],
+        [
+          608,
+          32,
+          544,
+          32
+        ],
+        [
+          576,
+          64,
+          576,
+          64
+        ],
+        [
+          544,
+          128,
+          640,
+          32
+        ],
+        [
+          576,
+          160,
+          640,
+          32
+        ],
+        [
+          576,
+          192,
+          480,
+          32
+        ],
+        [
+          1152,
+          192,
+          32,
+          32
+        ],
+        [
+          544,
+          224,
+          224,
+          32
+        ],
+        [
+          928,
+          224,
+          128,
+          32
+        ],
+        [
+          544,
+          256,
+          256,
+          64
+        ],
+        [
+          928,
+          256,
+          96,
+          32
+        ],
+        [
+          960,
+          288,
+          32,
+          32
+        ],
+        [
+          480,
+          320,
+          32,
+          32
+        ],
+        [
+          576,
+          320,
+          192,
+          32
+        ],
+        [
+          448,
+          352,
+          224,
+          64
+        ],
+        [
+          384,
+          384,
+          32,
+          32
+        ],
+        [
+          352,
+          416,
+          96,
+          64
+        ],
+        [
+          480,
+          416,
+          96,
+          32
+        ],
+        [
+          608,
+          416,
+          32,
+          32
+        ],
+        [
+          192,
+          448,
+          32,
+          32
+        ],
+        [
+          160,
+          480,
+          128,
+          32
+        ],
+        [
+          384,
+          480,
+          32,
+          32
+        ],
+        [
+          160,
+          512,
+          160,
+          32
+        ],
+        [
+          384,
+          512,
+          64,
+          32
+        ],
+        [
+          192,
+          544,
+          128,
+          32
+        ],
+        [
+          352,
+          544,
+          128,
+          32
+        ],
+        [
+          256,
+          576,
+          32,
+          32
+        ],
+        [
+          384,
+          576,
+          64,
+          32
+        ]
+      ]
+    },
+    "client/projectile/visual:projectile_midflight": {
+      "calibratedRuns": 5,
+      "noisyPercent": 4.35,
+      "ignoreRegions": [
+        [
+          320,
+          224,
+          96,
+          32
+        ],
+        [
+          288,
+          256,
+          160,
+          32
+        ],
+        [
+          288,
+          288,
+          192,
+          32
+        ],
+        [
+          320,
+          320,
+          192,
+          32
+        ],
+        [
+          320,
+          352,
+          224,
+          32
+        ],
+        [
+          352,
+          384,
+          32,
+          32
+        ],
+        [
+          416,
+          384,
+          128,
+          32
+        ],
+        [
+          448,
+          416,
+          128,
+          32
+        ],
+        [
+          480,
+          448,
+          96,
+          32
+        ],
+        [
+          512,
+          480,
+          32,
+          32
+        ]
+      ]
+    },
+    "client/ship/ship_view:ship": {
+      "calibratedRuns": 5,
+      "noisyPercent": 79.35,
+      "compare": false,
+      "ignoreRegions": []
+    },
+    "client/ship/ship_view:ship_noui": {
+      "calibratedRuns": 5,
+      "noisyPercent": 82.5,
+      "compare": false,
+      "ignoreRegions": []
+    },
+    "client/smoke/enter_world:arena": {
+      "calibratedRuns": 5,
+      "noisyPercent": 0.0,
+      "ignoreRegions": []
+    },
+    "client/smoke/enter_world:arena_noui": {
+      "calibratedRuns": 5,
+      "noisyPercent": 0.0,
+      "ignoreRegions": []
+    },
+    "client/ui/inventory:codex_open": {
+      "calibratedRuns": 5,
+      "noisyPercent": 0.0,
+      "ignoreRegions": []
+    },
+    "client/ui/inventory:crafting_open": {
+      "calibratedRuns": 5,
+      "noisyPercent": 0.0,
+      "ignoreRegions": []
+    },
+    "client/ui/inventory:inventory_open": {
+      "calibratedRuns": 5,
+      "noisyPercent": 0.0,
+      "ignoreRegions": []
+    }
+  }
+}

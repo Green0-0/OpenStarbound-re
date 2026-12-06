@@ -1,0 +1,94 @@
+{
+  "objectName": "sandboxenemymachine",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "decorative",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "^#e63246;Enemy Search Machine^reset;",
+  "description": "Search, inspect, create and spawn any monster, boss or NPC into the arena.",
+  "inventoryIcon": "sandboxenemymachineicon.png",
+  "lightColor": [
+    60,
+    60,
+    70
+  ],
+  "orientations": [
+    {
+      "image": "sandboxenemymachine.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": {
+    "baseConfig": "/debugscenarios/combat/ui/browser.config",
+    "title": "Enemy Search Machine",
+    "provider": "/debugscenarios/combat/ui/monsterprovider.lua",
+    "providerConfig": "/debugscenarios/combat/ui/monsters.providerconfig"
+  },
+  "scripts": [
+    "sandboxenemymachine.lua"
+  ],
+  "scriptDelta": 30,
+  "layoutFile": "/dungeons/sandbox/combat/sandbox_combat_layout.json"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "combat",
+  "name": "Combat Testing",
+  "description": "Spawns you as a temporary admin player in a two-room building. Room 1 (armory) has lockers with a broad, runtime-enumerated assortment of weapons, armor sets, shields and augments, plus three search machines: weapons (orange), enemies (red) and armor/augments (blue). Search any item or monster in the loaded assets (mods included), inspect and configure it (level, seed, element, alt ability, colors, parts, raw JSON) and spawn it. Enemies spawn into the isolated arena (room 2) behind an interlocked airlock; the enemy machine can clear, kill or freeze the arena. No hunger, no item loss on death, you respawn in the armory.",
+  "category": "Combat",
+  "order": 20,
+  "icon": "/debugscenarios/combat/icon.png",
+  "player": {
+    "mode": "temporary",
+    "species": "human",
+    "admin": true,
+    "difficulty": "casual",
+    "name": "Combat Tester"
+  },
+  "universe": {
+    "persistent": false
+  },
+  "world": {
+    "type": "instance",
+    "name": "sandbox_combat",
+    "spawn": [
+      8.5,
+      306
+    ]
+  },
+  "scripts": [
+    "/debugscenarios/combat/combat.lua"
+  ],
+  "hud": true,
+  "config": {
+    "layoutFile": "/dungeons/sandbox/combat/sandbox_combat_layout.json"
+  }
+}

@@ -1,6 +1,63 @@
 #include "StarCanvasWidget.hpp"
+#include "StarThread.hpp"
 
 namespace Star {
+
+String const CanvasWidget::RuntimeImagePrefix = "runtime:";
+
+namespace {
+  struct RuntimeImage {
+    ImageConstPtr image;
+    TexturePtr texture;
+  };
+
+  Mutex& runtimeImagesMutex() {
+    static Mutex mutex;
+    return mutex;
+  }
+
+  StringMap<RuntimeImage>& runtimeImages() {
+    static StringMap<RuntimeImage> images;
+    return images;
+  }
+
+  String runtimeImageName(String const& texName) {
+    if (texName.beginsWith(CanvasWidget::RuntimeImagePrefix))
+      return texName.substr(CanvasWidget::RuntimeImagePrefix.size());
+    return {};
+  }
+
+  // Returns the texture for a "runtime:" texture name, or null (also for
+  // unknown runtime names, which then draw nothing instead of throwing).
+  TexturePtr runtimeTexture(String const& texName) {
+    MutexLocker locker(runtimeImagesMutex());
+    auto entry = runtimeImages().ptr(runtimeImageName(texName));
+    if (!entry || !entry->image)
+      return {};
+    if (!entry->texture)
+      entry->texture = GuiContext::singleton().renderer()->createTexture(*entry->image, TextureAddressing::Clamp, TextureFiltering::Nearest);
+    return entry->texture;
+  }
+}
+
+void CanvasWidget::setRuntimeImage(String const& name, ImageConstPtr image) {
+  MutexLocker locker(runtimeImagesMutex());
+  runtimeImages()[name] = RuntimeImage{std::move(image), {}};
+}
+
+void CanvasWidget::removeRuntimeImage(String const& name) {
+  MutexLocker locker(runtimeImagesMutex());
+  runtimeImages().remove(name);
+}
+
+Maybe<Vec2U> CanvasWidget::runtimeImageSize(String const& name) {
+  MutexLocker locker(runtimeImagesMutex());
+  if (auto entry = runtimeImages().ptr(name)) {
+    if (entry->image)
+      return entry->image->size();
+  }
+  return {};
+}
 
 CanvasWidget::CanvasWidget() {
   m_ignoreInterfaceScale = m_captureKeyboard = m_captureMouse = false;
@@ -162,6 +219,17 @@ void CanvasWidget::renderImpl() {
 
 void CanvasWidget::renderImage(Vec2F const& renderingOffset, String const& texName, Vec2F const& position, float scale, Vec4B const& color, bool centered) {
   auto& context = GuiContext::singleton();
+  if (texName.beginsWith(RuntimeImagePrefix)) {
+    if (auto texture = runtimeTexture(texName)) {
+      auto texSize = Vec2F(texture->size());
+      Vec2F pos = centered ? (position - scale * texSize / 2.0f) : position;
+      RectF screenCoords = m_ignoreInterfaceScale
+        ? RectF::withSize(renderingOffset + pos, texSize * scale)
+        : RectF::withSize(renderingOffset * context.interfaceScale() + pos * context.interfaceScale(), texSize * scale * context.interfaceScale());
+      context.renderer()->immediatePrimitives().emplace_back(std::in_place_type_t<RenderQuad>(), std::move(texture), screenCoords, color, 0.0f);
+    }
+    return;
+  }
   auto texSize = Vec2F(context.textureSize(texName));
   Vec2F pos = centered ? (position - scale * texSize / 2.0f) : position;
 
@@ -176,6 +244,20 @@ void CanvasWidget::renderImage(Vec2F const& renderingOffset, String const& texNa
 
 void CanvasWidget::renderImageRect(Vec2F const& renderingOffset, String const& texName, RectF const& texCoords, RectF const& screenCoords, Vec4B const& color) {
   auto& context = GuiContext::singleton();
+  if (texName.beginsWith(RuntimeImagePrefix)) {
+    if (auto texture = runtimeTexture(texName)) {
+      RectF sc = m_ignoreInterfaceScale
+        ? screenCoords.translated(renderingOffset)
+        : screenCoords.scaled(context.interfaceScale()).translated(renderingOffset * context.interfaceScale());
+      context.renderer()->immediatePrimitives().emplace_back(std::in_place_type_t<RenderQuad>(), std::move(texture),
+          sc.min(), texCoords.min(),
+          Vec2F(sc.xMax(), sc.yMin()), Vec2F(texCoords.xMax(), texCoords.yMin()),
+          sc.max(), texCoords.max(),
+          Vec2F(sc.xMin(), sc.yMax()), Vec2F(texCoords.xMin(), texCoords.yMax()),
+          color, 0.0f);
+    }
+    return;
+  }
   if (m_ignoreInterfaceScale)
     context.drawQuad(texName, texCoords, screenCoords.translated(renderingOffset), color);
   else

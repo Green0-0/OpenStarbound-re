@@ -166,6 +166,11 @@ public:
   virtual void renderBuffer(RenderBufferPtr const& renderBuffer, Mat3F const& transformation = Mat3F::identity()) = 0;
 
   virtual void flush(Mat3F const& transformation = Mat3F::identity()) = 0;
+
+  // Test-mode hook (sbtest client screenshots): flushes pending primitives and
+  // reads back the default framebuffer as an RGBA32 image (row 0 at the bottom,
+  // like every Star::Image). Renderers that cannot read back return an empty image.
+  virtual Image readScreenPixels() { return Image(); }
 };
 
 }

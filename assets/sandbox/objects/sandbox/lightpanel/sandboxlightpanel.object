@@ -1,0 +1,43 @@
+{
+  "objectName": "sandboxlightpanel",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "light",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "Sandbox Light Panel",
+  "description": "Keeps the arena lit.",
+  "inventoryIcon": "sandboxlightpanelicon.png",
+  "lightColor": [
+    235,
+    230,
+    215
+  ],
+  "orientations": [
+    {
+      "image": "sandboxlightpanel.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "anchors": [
+        "background"
+      ],
+      "fullbright": true
+    }
+  ],
+  "interactive": false
+}

@@ -1,0 +1,18 @@
+{
+  "_comment": [
+    "Known-bad gtest cases for the unit tier. Patterns are gtest globs (Suite.Name, * and ?).",
+    "skip: excluded with --gtest_filter (use for tests that hang or crash the binary).",
+    "knownFail: still run; a failure is reported as 'known' and does not fail the tier,",
+    "a pass is reported so the entry can be removed. Always give a reason."
+  ],
+  "skip": {
+    "game_tests": [
+      {"test": "SpawnTest.*", "reason": "pre-existing upstream issue: SpawnTest.RandomCelestialWorld logs 'UniverseServer: error during world create: (MapException) Key '' not found' in shipWorldPromise (StarUniverseServer.cpp:2683, test player has empty species) and then hangs"}
+    ]
+  },
+  "knownFail": {
+    "game_tests": [
+      {"test": "ItemTest.ItemComparison", "reason": "pre-existing: exactMatch item comparisons fail (item_test.cpp:91-104) on the untouched tree as of 2026-10-24"}
+    ]
+  }
+}

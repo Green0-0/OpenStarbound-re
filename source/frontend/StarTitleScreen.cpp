@@ -19,6 +19,7 @@
 #include "StarAssets.hpp"
 #include "StarCelestialDatabase.hpp"
 #include "StarEnvironmentPainter.hpp"
+#include "StarDebugScenarioSelect.hpp"
 
 namespace Star {
 
@@ -49,6 +50,7 @@ TitleScreen::TitleScreen(PlayerStoragePtr playerStorage, MixerPtr mixer, Univers
   initMultiPlayerMenu();
   initOptionsMenu(client);
   initModsMenu();
+  initDebugScenarioMenu();
 
   resetState();
 }
@@ -153,6 +155,7 @@ bool TitleScreen::finishedState() const {
   switch (m_titleState) {
     case TitleState::StartSinglePlayer:
     case TitleState::StartMultiPlayer:
+    case TitleState::StartDebugScenario:
     case TitleState::Quit:
       return true;
     default:
@@ -174,6 +177,14 @@ void TitleScreen::goToMultiPlayerSelectCharacter(bool skipConnection) {
 void TitleScreen::stopMusic() {
   if (m_currentMusicTrack)
     m_currentMusicTrack->stop(8.0f);
+}
+
+Json TitleScreen::debugScenario() const {
+  return m_debugScenario;
+}
+
+void TitleScreen::goToDebugScenarioSelect() {
+  switchState(TitleState::DebugScenarioSelect);
 }
 
 PlayerPtr TitleScreen::currentlySelectedPlayer() const {
@@ -239,13 +250,20 @@ void TitleScreen::initMainMenu() {
   buttonCallbacks["quit"] = [=](Widget*) { switchState(TitleState::Quit); };
   buttonCallbacks["back"] = [=](Widget*) { back(); };
   buttonCallbacks["mods"] = [=](Widget*) { switchState(TitleState::Mods); };
+  buttonCallbacks["debug"] = [=](Widget*) { switchState(TitleState::DebugScenarioSelect); };
 
   for (auto buttonConfig : config.getArray("mainMenuButtons")) {
     String key = buttonConfig.getString("key");
     String image = buttonConfig.getString("button");
     String imageHover = buttonConfig.getString("hover");
     Vec2I offset = jsonToVec2I(buttonConfig.get("offset"));
-    WidgetCallbackFunc callback = buttonCallbacks.get(key);
+    // Unknown keys (e.g. a mod adding buttons) are logged and skipped instead of
+    // throwing out of the title screen.
+    WidgetCallbackFunc callback = buttonCallbacks.value(key);
+    if (!callback) {
+      Logger::warn("TitleScreen: no callback for main menu button '{}', skipping it", key);
+      continue;
+    }
     bool rightAnchored = buttonConfig.getBool("rightAnchored", false);
 
     auto button = make_shared<ButtonWidget>(callback, image, imageHover, "", "");
@@ -299,11 +317,15 @@ void TitleScreen::initCharSelectionMenu() {
         switchState(TitleState::SinglePlayerCreateCharacter);
       else if (m_titleState == TitleState::MultiPlayerSelectCharacter)
         switchState(TitleState::MultiPlayerCreateCharacter);
+      else if (m_titleState == TitleState::DebugScenarioSelectCharacter)
+        switchState(TitleState::DebugScenarioCreateCharacter);
     }, [=](PlayerPtr mainPlayer) {
       m_mainAppPlayer = mainPlayer;
       m_playerStorage->moveToFront(m_mainAppPlayer->uuid());
       if (m_titleState == TitleState::SinglePlayerSelectCharacter) {
         switchState(TitleState::StartSinglePlayer);
+        } else if (m_titleState == TitleState::DebugScenarioSelectCharacter) {
+          switchState(TitleState::StartDebugScenario);
         } else if (m_titleState == TitleState::MultiPlayerSelectCharacter) {
           if (m_skipMultiPlayerConnection)
             switchState(TitleState::StartMultiPlayer);
@@ -474,6 +496,20 @@ void TitleScreen::initModsMenu() {
     });
 }
 
+void TitleScreen::initDebugScenarioMenu() {
+  m_debugScenarioMenu = make_shared<DebugScenarioSelectPane>([this](Json const& definition) {
+      m_debugScenario = definition;
+      if (definition.query("player.mode", "temporary") == Json("select"))
+        switchState(TitleState::DebugScenarioSelectCharacter);
+      else
+        switchState(TitleState::StartDebugScenario);
+    });
+  m_debugScenarioMenu->setAnchor(PaneAnchor::Center);
+  m_debugScenarioMenu->lockPosition();
+
+  m_paneManager.registerPane("debugScenarioMenu", PaneLayer::Hud, m_debugScenarioMenu);
+}
+
 void TitleScreen::switchState(TitleState titleState) {
   if (m_titleState == titleState)
     return;
@@ -508,6 +544,14 @@ void TitleScreen::switchState(TitleState titleState) {
       m_paneManager.displayRegisteredPane("serverSelect");
       if (auto addressWidget = m_multiPlayerMenu->fetchChild("address"))
         addressWidget->focus();
+    } else if (titleState == TitleState::DebugScenarioSelect) {
+      // Rescanned every time so edited / newly added scenarios show up.
+      m_debugScenarioMenu->refresh();
+      m_paneManager.displayRegisteredPane("debugScenarioMenu");
+    } else if (titleState == TitleState::DebugScenarioSelectCharacter) {
+      m_paneManager.displayRegisteredPane("charSelectionMenu");
+    } else if (titleState == TitleState::DebugScenarioCreateCharacter) {
+      m_paneManager.displayRegisteredPane("charCreationMenu");
     }
   }
 
@@ -530,6 +574,12 @@ void TitleScreen::back() {
     switchState(TitleState::MultiPlayerSelectCharacter);
   else if (m_titleState == TitleState::MultiPlayerConnect)
     switchState(TitleState::MultiPlayerSelectCharacter);
+  else if (m_titleState == TitleState::DebugScenarioSelect)
+    switchState(TitleState::Main);
+  else if (m_titleState == TitleState::DebugScenarioSelectCharacter)
+    switchState(TitleState::DebugScenarioSelect);
+  else if (m_titleState == TitleState::DebugScenarioCreateCharacter)
+    switchState(TitleState::DebugScenarioSelectCharacter);
 }
 
 void TitleScreen::renderCursor() {

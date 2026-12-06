@@ -1,0 +1,71 @@
+{
+  "objectName": "sandboxarmorylocker",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "storage",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "objectType": "container",
+  "tooltipKind": "container",
+  "shortdescription": "^yellow;Armory Locker^reset;",
+  "description": "Pre-filled with a broad assortment of equipment. Refills itself when emptied.",
+  "inventoryIcon": "sandboxarmorylockericon.png",
+  "orientations": [
+    {
+      "image": "sandboxarmorylocker.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "openSounds": [
+    "/sfx/objects/gunchest_open.ogg"
+  ],
+  "closeSounds": [
+    "/sfx/objects/gunchest_close.ogg"
+  ],
+  "slotCount": 64,
+  "uiConfig": "/interface/chests/chest<slots>.config",
+  "frameCooldown": 5,
+  "autoCloseCooldown": 3600,
+  "hasWindowIcon": false,
+  "scripts": [
+    "sandboxarmorylocker.lua"
+  ],
+  "scriptDelta": 5,
+  "sandboxLockerKind": "weapons",
+  "refillWhenEmpty": true
+}

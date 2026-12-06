@@ -152,7 +152,7 @@ private:
 
   Player* m_player;
   World* m_world;
-  UniverseClient* m_client;
+  UniverseClient* m_client = nullptr;
 
   QuestState m_state;
   bool m_inited;

@@ -15,6 +15,7 @@ namespace Star {
 QuestManager::QuestManager(Player* player) {
   m_player = player;
   m_world = nullptr;
+  m_client = nullptr;
   m_trackOnWorldQuests = false;
 }
 
@@ -385,7 +386,7 @@ void QuestManager::update(float dt) {
     }
     if (!active)
       m_onWorldQuestId = {};
-  } else if (m_trackOnWorldQuests) {
+  } else if (m_trackOnWorldQuests && m_client) {
     auto playerWorldId = m_client->clientContext()->playerWorldId();
     auto trackedWorld = currentQuest().sequence([](QuestPtr q) { return q->worldId(); });
     if (!trackedWorld || playerWorldId != *trackedWorld) {

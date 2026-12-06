@@ -1,0 +1,147 @@
+{
+  "profile": "vanilla",
+  "updated": "20261024-190707",
+  "defaults": {
+    "tolerance": 10
+  },
+  "scenarios": {
+    "client/perf/many_entities": {
+      "avg_render_fps": {
+        "value": 61.465913,
+        "better": "higher",
+        "tolerance": 20
+      },
+      "avg_update_rate": {
+        "value": 61.465913,
+        "better": "higher",
+        "tolerance": 20
+      },
+      "empty_frame_ms_mean": {
+        "value": 16.176039,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "empty_render_cpu_ms_mean": {
+        "value": 3.175494,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "empty_update_cpu_ms_mean": {
+        "value": 1.273911,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "entities": {
+        "value": 40.0,
+        "better": "either",
+        "tolerance": 0.01
+      },
+      "frame_ms_max": {
+        "value": 21.966,
+        "better": "lower",
+        "tolerance": 150
+      },
+      "frame_ms_mean": {
+        "value": 16.275663,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "frame_ms_p95": {
+        "value": 18.505,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "render_cpu_ms_mean": {
+        "value": 3.957887,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "render_cpu_ms_p95": {
+        "value": 4.978,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "update_cpu_ms_mean": {
+        "value": 4.384403,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      },
+      "update_cpu_ms_p95": {
+        "value": 5.901,
+        "better": "lower",
+        "tolerance": 40,
+        "minDelta": 1.5
+      }
+    },
+    "sim/perf/monsters_100": {
+      "alive": {
+        "value": 100.0,
+        "better": "either",
+        "tolerance": 0.01
+      },
+      "entity_count_max": {
+        "value": 100.0,
+        "better": "either",
+        "tolerance": 0.01
+      },
+      "sim_speedup": {
+        "value": 1.984825,
+        "better": "higher",
+        "tolerance": 20
+      },
+      "speedup_with_monsters": {
+        "value": 2.304688,
+        "better": "higher",
+        "tolerance": 20
+      },
+      "tick_ms_avg": {
+        "value": 7.209587,
+        "better": "lower",
+        "tolerance": 20,
+        "minDelta": 0.5
+      },
+      "tick_ms_max": {
+        "value": 135.898524,
+        "better": "lower",
+        "tolerance": 150
+      },
+      "tick_ms_median": {
+        "value": 3.366505,
+        "better": "lower",
+        "tolerance": 20,
+        "minDelta": 0.5
+      },
+      "tick_ms_p95": {
+        "value": 20.810183,
+        "better": "lower",
+        "tolerance": 20,
+        "minDelta": 0.5
+      },
+      "tick_speedup": {
+        "value": 2.311737,
+        "better": "higher",
+        "tolerance": 20
+      },
+      "wall_per_600_ticks": {
+        "value": 4.338982,
+        "better": "lower",
+        "tolerance": 20,
+        "minDelta": 0.05
+      },
+      "world_build_seconds": {
+        "value": 0.758469,
+        "better": "lower",
+        "tolerance": 20,
+        "minDelta": 0.05
+      }
+    }
+  }
+}

@@ -579,7 +579,9 @@ void Quest::initScript() {
   m_scriptComponent.setUpdateDelta(questTemplate->updateDelta);
 
   m_scriptComponent.addCallbacks("quest", makeQuestCallbacks(m_player));
-  m_scriptComponent.addCallbacks("celestial", LuaBindings::makeCelestialCallbacks(m_client));
+  // m_client is null for players simulated without a UniverseClient (sbtest_tool sim).
+  if (m_client)
+    m_scriptComponent.addCallbacks("celestial", LuaBindings::makeCelestialCallbacks(m_client));
   m_scriptComponent.addCallbacks("player", LuaBindings::makePlayerCallbacks(m_player));
   m_scriptComponent.addCallbacks("config", LuaBindings::makeConfigCallbacks([this](String const& name, Json const& def) {
       return Json(getTemplate()->scriptConfig).query(name, def);

@@ -1,0 +1,23 @@
+{
+  // sbtest client tier flat arena (instance world "sbtest_client_arena").
+  // 240x80 tiles: 12 rows of dirt floor, 3-tile dirt walls on both sides,
+  // open sky above. Player start is centered on the floor.
+  "metadata" : {
+    "name" : "sbtest_client_arena",
+    "species" : "generic",
+    "rules" : [],
+    "anchor" : [ "arena" ],
+    "gravity" : 80,
+    "maxRadius" : 1000000,
+    "maxParts" : 1,
+    "protected" : false
+  },
+  "tiles" : [
+    { "value" : [0, 0, 0, 255], "comment" : "air", "brush" : [ [ "clear" ] ] },
+    { "value" : [128, 64, 0, 255], "comment" : "dirt fg+bg", "brush" : [ [ "clear" ], [ "back", "dirt" ], [ "front", "dirt" ] ] },
+    { "value" : [85, 255, 0, 255], "comment" : "player start", "brush" : [ [ "clear" ], [ "playerstart" ] ] }
+  ],
+  "parts" : [
+    { "name" : "arena", "rules" : [], "def" : [ "image", [ "client_arena.png" ] ] }
+  ]
+}

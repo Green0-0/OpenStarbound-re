@@ -506,6 +506,15 @@ public:
     if (!m_platformServices)
       Logger::info("Application: No platform services available");
 
+    // sbtest client test mode: the offscreen video driver cannot resize its
+    // surface later, so the window must be created at the test frame size.
+    // ClientTestMode sets this variable during startup() (test mode only).
+    if (char const* testSize = getenv("SBTEST_WINDOW_SIZE")) {
+      unsigned w = 0, h = 0;
+      if (sscanf(testSize, "%ux%u", &w, &h) == 2 && w > 0 && h > 0)
+        m_windowSize = Vec2U(w, h);
+    }
+
     Logger::info("Application: Creating SDL window");
 #ifdef STAR_SYSTEM_MACOS
     m_sdlWindow = SDL_CreateWindow(m_windowTitle.utf8Ptr(), m_windowSize[0], m_windowSize[1], SDL_WINDOW_OPENGL | SDL_WINDOW_RESIZABLE);

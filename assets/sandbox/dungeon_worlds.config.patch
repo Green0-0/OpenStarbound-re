@@ -1,0 +1,26 @@
+[
+  {
+    "op": "add",
+    "path": "/sandbox_combat",
+    "value": {
+      "primaryDungeon": "sandbox_combat",
+      "threatLevel": 6,
+      "gravity": 80,
+      "worldSize": [
+        1000,
+        600
+      ],
+      "dungeonBaseHeight": 337,
+      "dungeonSurfaceHeight": 300,
+      "ambientLightLevel": [
+        190,
+        190,
+        190
+      ],
+      "environmentStatusEffects": [
+        "dontstarve"
+      ],
+      "musicTrack": "/music/i-was-the-sun.ogg"
+    }
+  }
+]

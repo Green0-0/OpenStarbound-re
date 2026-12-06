@@ -1,0 +1,20 @@
+{
+  "layoutFile": "/dungeons/sandbox/combat/sandbox_combat_layout.json",
+  "defaultLevel": 6,
+  "genericBossNote": "Boss: vanilla bosses are usually choreographed by their mission (stagehands, wired arena objects, phase triggers) and position themselves relative to their spawn point. Spawned standalone in this 60x25 arena they may be passive, leave the arena bounds or skip phases. Untested here.",
+  "bossNotes": {
+    "crystalboss": "Erchius Horror: moves between positions relative to its spawn point (spawnPosition); mission crystals/arena not present. Likely partially functional.",
+    "robotboss": "Shockhopper MK I: positions relative to spawnPosition and messages mission entities; expect missing arena mechanics.",
+    "penguinUfo": "Dreadwing: flies relative to spawnPosition and messages mission entities (penguin troopers spawn from it). Arena may be too small.",
+    "kluexboss": "Kluex Avatar: the real fight is driven by kluexbossstatue + wired arena platforms in the avian mission; standalone it likely misbehaves.",
+    "kluexbossstatue": "Statue part of the Kluex fight; not a standalone enemy.",
+    "apebossprojector": "Helper of the Big Ape fight (projector), not a standalone enemy.",
+    "apeboss": "Big Ape: arena projector helpers and mission stagehands absent; expect missing attacks.",
+    "cultistboss": "Asra Nox: needs her mission arena; standalone behaviour unknown.",
+    "cultistbossend": "End-of-mission Asra Nox state; not a real fight.",
+    "noxcapture": "Mission cutscene entity, not a standalone enemy.",
+    "swansong": "Swansong: large; arena may be too small.",
+    "dragonboss": "Bone Dragon: very large; the arena is likely too small.",
+    "eyeboss": "Heart of Ruin: stationary boss built into its arena; standalone it may not attack correctly."
+  }
+}

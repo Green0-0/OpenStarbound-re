@@ -1,0 +1,27 @@
+{
+  // Template scenario: copy this folder, rename it (folder, file and "id"), edit.
+  "id" : "hello",
+  "name" : "Hello Scenario",
+  "description" : "Minimal template that exercises every framework primitive: a temporary player on a fresh ship, a host script, a ScriptPane that reads scenario.id() and shared data, exit / restart buttons, spectator mode with the reusable free camera (WASD / arrows to pan, Shift for speed, mouse wheel or PageUp / PageDown to zoom) and a server-side call into the world.\n\nNothing here is saved to your real characters or universe.",
+  "category" : "Framework",
+  "order" : 0,
+  "icon" : "icon.png",
+
+  "player" : {
+    "mode" : "temporary",
+    "species" : "human",
+    "name" : "Hello Tester",
+    "admin" : false,
+    "invulnerable" : true,
+    "items" : [ { "name" : "torch", "count" : 20 } ]
+  },
+  "universe" : { "persistent" : false },
+  "world" : { "type" : "ship" },
+  "scripts" : [ "hello.lua" ],
+  "serverScripts" : [ "hello_server.lua" ],
+  "bindings" : [ ],
+  "hud" : true,
+  "config" : {
+    "greeting" : "Hello from scenario.config()"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name" : "sandbox",
+  "friendlyName" : "OpenStarbound-re debug scenarios",
+  "description" : "Manual testing mode: the 'debug' title screen entry and its scenarios. Delete this folder to remove the feature.",
+  "author" : "OpenStarbound-re",
+  "version" : "1.0",
+  "priority" : 1000,
+  "requires" : ["base"],
+  "includes" : ["opensb_base"]
+}

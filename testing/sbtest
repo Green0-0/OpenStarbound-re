@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""sbtest entry point. See testing/README.md and `testing/sbtest -h`."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
+from sbtest_py.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(main())

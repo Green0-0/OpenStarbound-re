@@ -163,7 +163,19 @@ Json const AdditionalDefaultConfiguration = Json::parseJson(R"JSON(
 void ClientApplication::startup(StringList const& cmdLineArgs) {
   RootLoader rootLoader({AdditionalAssetsSettings, AdditionalDefaultConfiguration, String("starbound.log"), LogLevel::Info, false, String("starbound.config")});
   rootLoader.setVersionName("Client");  
-  m_root = rootLoader.initOrDie(cmdLineArgs).first;
+  // sbtest: test mode is enabled only by SBTEST_CLIENT_CONFIG.
+  if (auto testConfig = ClientTestMode::configPathFromEnvironment())
+    m_testMode = make_unique<ClientTestMode>(this, *testConfig);
+  if (m_testMode) {
+    try {
+      m_root = rootLoader.initOrDie(cmdLineArgs).first;
+    } catch (std::exception const& e) {
+      m_testMode->startupFailed(strf("root failed to load: {}", outputException(e, false)));
+    }
+    m_testMode->rootLoaded();
+  } else {
+    m_root = rootLoader.initOrDie(cmdLineArgs).first;
+  }
   Logger::info("{}", rootLoader.getVersionString());
   #ifdef __clang__
   Logger::info("Compiled with Clang {}", __clang_version__);
@@ -171,8 +183,16 @@ void ClientApplication::startup(StringList const& cmdLineArgs) {
 }
 
 void ClientApplication::shutdown() {
+  // sbtest: the run's storage is throwaway and result.json is already
+  // written, so skip the (sometimes 20 s+) graceful universe shutdown.
+  if (m_testMode && m_testMode->fastExit())
+    m_testMode->shutdownDone();
+
   // Clear HTTP trust request callback
   LuaBindings::clearHttpTrustRequestCallback();
+
+  if (m_debugScenario)
+    m_debugScenario->stop();
 
   m_mainInterface.reset();
 
@@ -185,6 +205,11 @@ void ClientApplication::shutdown() {
     m_universeServer.reset();
   }
 
+  if (m_debugScenario) {
+    m_debugScenario->uninstall(); // gives back the normal storage objects
+    m_debugScenario.reset();
+  }
+
   if (m_statistics) {
     m_statistics->writeStatistics();
     m_statistics.reset();
@@ -192,6 +217,9 @@ void ClientApplication::shutdown() {
 
   m_universeClient.reset();
   m_statistics.reset();
+
+  if (m_testMode)
+    m_testMode->shutdownDone(); // exits with the scenario's exit code
 }
 
 void ClientApplication::applicationInit(ApplicationControllerPtr appController) {
@@ -377,6 +405,9 @@ void ClientApplication::processInput(InputEvent const& event) {
 }
 
 void ClientApplication::update() {
+  int64_t testUpdateStart = m_testMode ? Time::monotonicMicroseconds() : 0;
+  if (m_testMode)
+    m_testMode->preUpdate(); // injected synthetic input, same path as SDL events
   float dt = GlobalTimestep * GlobalTimescale;
   auto& app = appController();
   if (m_state >= MainAppState::Title) {
@@ -429,9 +460,12 @@ void ClientApplication::update() {
   m_edgeKeyEvents.clear();
   m_input->update();
   ++m_framesSkipped;
+  if (m_testMode)
+    m_testMode->markUpdateCost(Time::monotonicMicroseconds() - testUpdateStart);
 }
 
 void ClientApplication::render() {
+  int64_t testRenderStart = m_testMode ? Time::monotonicMicroseconds() : 0;
   m_framesSkipped = 0;
   auto config = m_root->configuration();
   auto assets = m_root->assets();
@@ -485,6 +519,8 @@ void ClientApplication::render() {
       }
     }
     renderer->switchEffectConfig("interface");
+    if (m_testMode)
+      m_testMode->renderWorldDone(); // world-only screenshots (no UI layer)
     auto start = Time::monotonicMicroseconds();
     m_mainInterface->renderInWorldElements();
     m_mainInterface->render();
@@ -494,6 +530,11 @@ void ClientApplication::render() {
 
   if (!m_errorScreen->accepted())
     m_errorScreen->render();
+
+  if (m_testMode) {
+    m_testMode->renderFrameDone(); // full-frame screenshots, frame stats
+    m_testMode->markRenderCost(Time::monotonicMicroseconds() - testRenderStart);
+  }
 }
 
 void ClientApplication::getAudioData(int16_t* sampleData, size_t frameCount) {
@@ -619,7 +660,11 @@ void ClientApplication::changeState(MainAppState newState) {
       });
   }
 
+  bool endedDebugScenario = false;
   if (oldState > MainAppState::Title && m_state <= MainAppState::Title) {
+    if (m_debugScenario)
+      m_debugScenario->stop();
+
     if (m_universeClient)
       m_universeClient->disconnect();
 
@@ -635,6 +680,14 @@ void ClientApplication::changeState(MainAppState newState) {
 
     m_mainInterface.reset();
 
+    if (m_debugScenario) {
+      // Restores the real PlayerStorage / Statistics / UniverseClient; the
+      // scenario's own ones (and its Lua) die with it.
+      m_debugScenario->uninstall();
+      m_debugScenario.reset();
+      endedDebugScenario = true;
+    }
+
     m_voice->clearSpeakers();
 
     if (auto p2pNetworkingService = app->p2pNetworkingService()) {
@@ -645,6 +698,8 @@ void ClientApplication::changeState(MainAppState newState) {
 
   if (oldState > MainAppState::Title && m_state == MainAppState::Title) {
     m_titleScreen->resetState();
+    if (endedDebugScenario)
+      m_titleScreen->goToDebugScenarioSelect();
     m_mainMixer->setUniverseClient({});
   }
   if (oldState >= MainAppState::Title && m_state < MainAppState::Title) {
@@ -668,36 +723,7 @@ void ClientApplication::changeState(MainAppState newState) {
 
     m_playerStorage = make_shared<PlayerStorage>(m_root->toStoragePath("player"));
     m_statistics = make_shared<Statistics>(m_root->toStoragePath("player"), app->statisticsService());
-    m_universeClient = make_shared<UniverseClient>(m_playerStorage, m_statistics, m_root->toStoragePath("universeclient"));
-
-    m_universeClient->setLuaCallbacks("universe", LuaBindings::makeUniverseClientCallbacks(m_universeClient.get()));
-    m_universeClient->setLuaCallbacks("input", LuaBindings::makeInputCallbacks());
-    m_universeClient->setLuaCallbacks("voice", LuaBindings::makeVoiceCallbacks());
-    m_universeClient->setLuaCallbacks("camera", LuaBindings::makeCameraCallbacks(&m_worldPainter->camera()));
-    m_universeClient->setLuaCallbacks("renderer", LuaBindings::makeRenderingCallbacks(this));
-
-    Json alwaysAllow = m_root->configuration()->getPath("safe.alwaysAllowClipboard");
-    m_universeClient->setLuaCallbacks("clipboard", LuaBindings::makeClipboardCallbacks(app, alwaysAllow && alwaysAllow.toBool()));
-
-    auto heldScriptPanes = make_shared<List<MainInterface::ScriptPaneInfo>>();
-
-    m_universeClient->playerReloadPreCallback() = [&, heldScriptPanes](bool resetInterface) {
-      if (!resetInterface)
-        return;
-
-      m_mainInterface->takeScriptPanes(*heldScriptPanes);
-    };
-
-    m_universeClient->playerReloadCallback() = [&, heldScriptPanes](bool resetInterface) {
-      auto paneManager = m_mainInterface->paneManager();
-      if (auto inventory = paneManager->registeredPane<InventoryPane>(MainInterfacePanes::Inventory))
-        inventory->clearChangedSlots();
-
-      if (resetInterface) {
-        m_mainInterface->reviveScriptPanes(*heldScriptPanes);
-        heldScriptPanes->clear();
-      }
-    };
+    m_universeClient = createUniverseClient(m_playerStorage, m_statistics, m_root->toStoragePath("universeclient"));
 
     m_mainMixer->setUniverseClient(m_universeClient);
     m_titleScreen = make_shared<TitleScreen>(m_playerStorage, m_mainMixer->mixer(), m_universeClient);
@@ -727,7 +753,9 @@ void ClientApplication::changeState(MainAppState newState) {
   }
 
   if (m_state > MainAppState::Title) {
-    if (m_titleScreen->currentlySelectedPlayer()) {
+    if (m_debugScenario) {
+      m_player = m_debugScenario->player();
+    } else if (m_titleScreen->currentlySelectedPlayer()) {
       m_player = m_titleScreen->currentlySelectedPlayer();
     } else {
       if (auto uuid = m_playerStorage->playerUuidAt(0))
@@ -746,7 +774,8 @@ void ClientApplication::changeState(MainAppState newState) {
 
     auto assets = m_root->assets();
     String loadingCinematic = assets->json("/client.config:loadingCinematic").toString();
-    m_cinematicOverlay->load(assets->json(loadingCinematic));
+    if (!m_testMode)
+      m_cinematicOverlay->load(assets->json(loadingCinematic));
     if (!m_player->log()->introComplete()) {
       String introCinematic = assets->json("/client.config:introCinematic").toString();
       introCinematic = introCinematic.replaceTags(StringMap<String>{{"species", m_player->species()}});
@@ -800,7 +829,9 @@ void ClientApplication::changeState(MainAppState newState) {
     } else {
       if (!m_universeServer) {
         try {
-          m_universeServer = make_shared<UniverseServer>(m_root->toStoragePath("universe"),true);
+          // Debug scenarios get their own universe under <storage>/debug/<id>/.
+          String universeDir = m_debugScenario ? m_debugScenario->universeStorageDirectory() : m_root->toStoragePath("universe");
+          m_universeServer = make_shared<UniverseServer>(universeDir, true);
           m_universeServer->start();
         } catch (StarException const& e) {
           setError("Unable to start local server", e);
@@ -823,6 +854,8 @@ void ClientApplication::changeState(MainAppState newState) {
     m_universeClient->setLuaCallbacks("celestial", LuaBindings::makeCelestialCallbacks(m_universeClient.get()));
     m_universeClient->setLuaCallbacks("team", LuaBindings::makeTeamClientCallbacks(m_universeClient->teamClient().get()));
     m_universeClient->setLuaCallbacks("world", LuaBindings::makeWorldCallbacks(m_universeClient->worldClient().get()));
+    if (m_debugScenario)
+      m_debugScenario->clientStarted(); // `scenario` + native bindings, before any pane exists
 
     LuaBindings::setHttpTrustRequestCallback([mainInterface = m_mainInterface.get(), universeClient = m_universeClient.get()](String domain) {
       universeClient->executeActionLater([mainInterface,domain](Universe*) {
@@ -849,8 +882,61 @@ void ClientApplication::changeState(MainAppState newState) {
   }
 }
 
+UniverseClientPtr ClientApplication::createUniverseClient(PlayerStoragePtr playerStorage, StatisticsPtr statistics, String const& storageDirectory) {
+  auto& app = appController();
+  auto universeClient = make_shared<UniverseClient>(std::move(playerStorage), std::move(statistics), storageDirectory);
+
+  universeClient->setLuaCallbacks("universe", LuaBindings::makeUniverseClientCallbacks(universeClient.get()));
+  universeClient->setLuaCallbacks("input", LuaBindings::makeInputCallbacks());
+  universeClient->setLuaCallbacks("voice", LuaBindings::makeVoiceCallbacks());
+  universeClient->setLuaCallbacks("camera", LuaBindings::makeCameraCallbacks(&m_worldPainter->camera()));
+  universeClient->setLuaCallbacks("renderer", LuaBindings::makeRenderingCallbacks(this));
+
+  Json alwaysAllow = m_root->configuration()->getPath("safe.alwaysAllowClipboard");
+  universeClient->setLuaCallbacks("clipboard", LuaBindings::makeClipboardCallbacks(app, alwaysAllow && alwaysAllow.toBool()));
+
+  auto heldScriptPanes = make_shared<List<MainInterface::ScriptPaneInfo>>();
+
+  universeClient->playerReloadPreCallback() = [this, heldScriptPanes](bool resetInterface) {
+    if (!resetInterface)
+      return;
+
+    m_mainInterface->takeScriptPanes(*heldScriptPanes);
+  };
+
+  universeClient->playerReloadCallback() = [this, heldScriptPanes](bool resetInterface) {
+    auto paneManager = m_mainInterface->paneManager();
+    if (auto inventory = paneManager->registeredPane<InventoryPane>(MainInterfacePanes::Inventory))
+      inventory->clearChangedSlots();
+
+    if (resetInterface) {
+      m_mainInterface->reviveScriptPanes(*heldScriptPanes);
+      heldScriptPanes->clear();
+    }
+  };
+
+  return universeClient;
+}
+
+// Title screen "debug" -> scenario chosen. The scenario swaps in its own
+// storage objects, then the normal singleplayer path runs.
+void ClientApplication::startDebugScenario(Json const& definition, PlayerPtr selectedPlayer) {
+  try {
+    m_debugScenario = make_shared<DebugScenario>(this, definition, std::move(selectedPlayer));
+    m_debugScenario->install();
+  } catch (std::exception const& e) {
+    m_debugScenario.reset();
+    setError("Cannot start debug scenario", e);
+    m_titleScreen->goToDebugScenarioSelect();
+    return;
+  }
+  changeState(MainAppState::SinglePlayer);
+}
+
 void ClientApplication::setError(String const& error) {
   Logger::error(error.utf8Ptr());
+  if (m_testMode)
+    m_testMode->clientError(error);
   m_errorScreen->setMessage(error);
   m_titleScreen->resetState();
   changeState(MainAppState::Title);
@@ -858,6 +944,8 @@ void ClientApplication::setError(String const& error) {
 
 void ClientApplication::setError(String const& error, std::exception const& e) {
   Logger::error("{}\n{}", error, outputException(e, true));
+  if (m_testMode)
+    m_testMode->clientError(strf("{}: {}", error, outputException(e, false)));
   m_errorScreen->setMessage(strf("{}\n{}", error, outputException(e, false)));
   m_titleScreen->resetState();
   changeState(MainAppState::Title);
@@ -954,6 +1042,18 @@ void ClientApplication::updateModsWarning(float) {
 }
 
 void ClientApplication::updateSplash(float dt) {
+  if (m_testMode) {
+    // Test mode: no splash cinematic, go to title as soon as assets are loaded.
+    if (!m_rootLoader.isRunning()) {
+      try {
+        m_rootLoader.finish();
+      } catch (std::exception const& e) {
+        m_testMode->startupFailed(strf("assets failed to load: {}", outputException(e, false)));
+      }
+      changeState(MainAppState::Title);
+    }
+    return;
+  }
   m_cinematicOverlay->update(dt);
   if (!m_rootLoader.isRunning() && (m_cinematicOverlay->completable() || m_cinematicOverlay->completed()))
     changeState(MainAppState::Title);
@@ -965,6 +1065,11 @@ void ClientApplication::updateError(float) {
 }
 
 void ClientApplication::updateTitle(float dt) {
+  if (m_testMode) {
+    // Test mode: create the fixture player and enter the game directly.
+    m_testMode->titleReached();
+    return;
+  }
   m_cinematicOverlay->update(dt);
 
   m_titleScreen->update(dt);
@@ -1015,6 +1120,11 @@ void ClientApplication::updateTitle(float dt) {
   if (m_titleScreen->currentState() == TitleState::StartSinglePlayer) {
     changeState(MainAppState::SinglePlayer);
 
+  } else if (m_titleScreen->currentState() == TitleState::StartDebugScenario) {
+    Json definition = m_titleScreen->debugScenario();
+    bool selectPlayer = definition.isType(Json::Type::Object) && definition.query("player.mode", "temporary") == Json("select");
+    startDebugScenario(definition, selectPlayer ? m_titleScreen->currentlySelectedPlayer() : PlayerPtr());
+
   } else if (m_titleScreen->currentState() == TitleState::StartMultiPlayer) {
     if (!m_pendingMultiPlayerConnection || m_pendingMultiPlayerConnection->server.is<HostAddressWithPort>()) {
       auto addressString = m_titleScreen->multiPlayerAddress().trim();
@@ -1057,8 +1167,9 @@ void ClientApplication::updateRunning(float dt) {
     auto& app = appController();
     auto worldClient = m_universeClient->worldClient();
     auto p2pNetworkingService = app->p2pNetworkingService();
-    bool clientIPJoinable = m_root->configuration()->get("clientIPJoinable").toBool();
-    bool clientP2PJoinable = m_root->configuration()->get("clientP2PJoinable").toBool();
+    // Debug scenario universes are private.
+    bool clientIPJoinable = m_root->configuration()->get("clientIPJoinable").toBool() && !m_debugScenario;
+    bool clientP2PJoinable = m_root->configuration()->get("clientP2PJoinable").toBool() && !m_debugScenario;
     Maybe<pair<uint16_t, uint16_t>> party = make_pair(m_universeClient->players(), m_universeClient->maxPlayers());
 
     if (m_state == MainAppState::MultiPlayer) {
@@ -1131,7 +1242,12 @@ void ClientApplication::updateRunning(float dt) {
       p2pNetworkingService->setActivityData("In Game", finalDetails.utf8Ptr(), m_timeSinceJoin, party);
     }
 
-    if (!m_mainInterface->inputFocus() && !m_cinematicOverlay->suppressInput()) {
+    bool spectating = m_debugScenario && m_debugScenario->spectator();
+    if (spectating && !m_mainInterface->inputFocus() && !m_cinematicOverlay->suppressInput()) {
+      // Debug scenario spectator: the player is a ghost, only zoom stays bound.
+      if (int newZoomDirection = (int)m_input->bindHeld("opensb", "zoomIn") - (int)m_input->bindHeld("opensb", "zoomOut"))
+        m_cameraZoomDirection = newZoomDirection;
+    } else if (!m_mainInterface->inputFocus() && !m_cinematicOverlay->suppressInput()) {
       m_player->setShifting(isActionTaken(InterfaceAction::PlayerShifting));
 
       if (isActionTaken(InterfaceAction::PlayerRight))
@@ -1238,6 +1354,8 @@ void ClientApplication::updateRunning(float dt) {
       return;
 
     m_mainInterface->preUpdate(dt);
+    if (m_debugScenario)
+      m_debugScenario->preUpdate(dt);
     m_universeClient->update(dt);
 
     if (checkDisconnection())
@@ -1319,6 +1437,26 @@ void ClientApplication::updateRunning(float dt) {
       LogMap::set("tile_dungeon_id", world->isTileProtected(aim) ? strf("^red;{}", world->dungeonId(aim)) : toString(world->dungeonId(aim)));
     }
 
+    if (m_testMode)
+      m_testMode->update(dt); // drives world setup and the scenario host script
+
+    if (m_debugScenario) {
+      auto action = m_debugScenario->update(dt);
+      if (action.type == DebugScenario::Action::Error) {
+        setError(action.message);
+        return;
+      } else if (action.type == DebugScenario::Action::Exit) {
+        changeState(MainAppState::Title);
+        return;
+      } else if (action.type == DebugScenario::Action::Restart) {
+        Json definition = m_debugScenario->definition();
+        PlayerPtr selectedPlayer = m_debugScenario->selectedPlayer();
+        changeState(MainAppState::Title);
+        startDebugScenario(definition, selectedPlayer);
+        return;
+      }
+    }
+
     if (m_mainInterface->currentState() == MainInterface::ReturnToTitle)
       changeState(MainAppState::Title);
 
@@ -1351,6 +1489,12 @@ void ClientApplication::updateCamera(float dt) {
 
   WorldCamera& camera = m_worldPainter->camera();
   camera.update(dt);
+
+  if (m_testMode && m_testMode->overrideCamera())
+    return; // camera locked by a test scenario
+
+  if (m_debugScenario && m_debugScenario->overrideCamera())
+    return; // free camera of a debug scenario
 
   if (m_mainInterface->fixedCamera())
     return;

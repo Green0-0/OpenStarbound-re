@@ -68,7 +68,15 @@ LuaCallbacks LuaBindings::makeRootCallbacks() {
   callbacks.registerCallbackWithSignature<Json, String>("questConfig", bind(RootCallbacks::questConfig, root, _1));
   callbacks.registerCallbackWithSignature<JsonArray, String, String, String, float, Maybe<uint64_t>, Maybe<JsonObject>>("npcPortrait", bind(RootCallbacks::npcPortrait, root, _1, _2, _3, _4, _5, _6));
   callbacks.registerCallbackWithSignature<Json, String, String, float, Maybe<uint64_t>, Maybe<JsonObject>>("npcVariant", bind(RootCallbacks::npcVariant, root, _1, _2, _3, _4, _5));
-  callbacks.registerCallbackWithSignature<JsonArray, String, Maybe<JsonObject>>("monsterPortrait", bind(RootCallbacks::monsterPortrait, root, _1, _2));
+  // Optional third argument `seed` (sandbox combat scenario: preview of a re-rolled generated
+  // monster). Without it the static seed 0 is used, exactly as before.
+  callbacks.registerCallback("monsterPortrait", [root](String const& typeName, Maybe<JsonObject> const& parameters, Maybe<uint64_t> seed) -> JsonArray {
+      if (!seed)
+        return RootCallbacks::monsterPortrait(root, typeName, parameters);
+      auto monsterDatabase = root->monsterDatabase();
+      auto monsterVariant = monsterDatabase->monsterVariant(typeName, *seed, parameters.value(JsonObject{}));
+      return monsterDatabase->monsterPortrait(monsterVariant).transformed(mem_fn(&Drawable::toJson));
+    });
   callbacks.registerCallbackWithSignature<bool, String>("isTreasurePool", bind(RootCallbacks::isTreasurePool, root, _1));
   callbacks.registerCallbackWithSignature<JsonArray, String, float, Maybe<uint64_t>>("createTreasure", bind(RootCallbacks::createTreasure, root, _1, _2, _3));
 

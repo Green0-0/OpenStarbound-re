@@ -71,7 +71,7 @@ private:
 
   Player* m_player;
   World* m_world;
-  UniverseClient* m_client;
+  UniverseClient* m_client = nullptr;
 
   StringMap<QuestPtr> m_quests;
 

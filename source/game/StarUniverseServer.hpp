@@ -119,6 +119,19 @@ public:
   
   void createCustomWorld(CustomWorldId const& customWorld, WorldTemplatePtr worldTemplate);
 
+  // Runtime instance-world definitions (used by debug tools such as the
+  // worldgen debug scenario). A definition registered here is used instead of
+  // the /instance_worlds.config entry of the same name the next time an
+  // InstanceWorld with that name is created. Besides the usual
+  // instance_worlds.config keys, definitions may carry "worldParameters" (a
+  // complete stored VisitableWorldParameters, replaces generation),
+  // "worldParametersOverrides" (merged into the generated / given parameters)
+  // and "skyFromWorldParameters" (derive the sky from the world parameters).
+  // Thread safe.
+  void setRuntimeInstanceWorld(String const& instanceName, Json const& config);
+  void removeRuntimeInstanceWorld(String const& instanceName);
+  Maybe<Json> runtimeInstanceWorld(String const& instanceName) const;
+
   bool sendPacket(ConnectionId clientId, PacketPtr packet);
   
   void passMessage(Universe::Message&& message) override;
@@ -322,6 +335,10 @@ private:
   
   mutable Mutex m_actionsMutex;
   List<UniverseAction> m_actions;
+
+  // See setRuntimeInstanceWorld; leaf lock, never held while taking another.
+  mutable Mutex m_runtimeInstanceWorldsMutex;
+  StringMap<Json> m_runtimeInstanceWorlds;
 };
 
 }

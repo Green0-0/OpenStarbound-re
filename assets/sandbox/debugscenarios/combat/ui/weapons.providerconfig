@@ -1,0 +1,22 @@
+{
+  "extensions": [
+    "activeitem",
+    "thrownitem"
+  ],
+  "includeTags": [
+    "weapon",
+    "shield"
+  ],
+  "includeCategories": [
+    "shield",
+    "uniqueWeapon",
+    "throwableItem"
+  ],
+  "includeExtensions": [
+    "thrownitem"
+  ],
+  "includeAbilities": true,
+  "excludePathContains": [],
+  "excludeNamePrefixes": [],
+  "defaultLevel": 6
+}

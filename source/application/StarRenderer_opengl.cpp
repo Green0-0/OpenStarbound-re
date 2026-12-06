@@ -822,6 +822,37 @@ void OpenGlRenderer::setScreenSize(Vec2U screenSize) {
   }
 }
 
+Image OpenGlRenderer::readScreenPixels() {
+  // Used only by the sbtest client test mode. Reads the default framebuffer
+  // (the back buffer, before the swap) so the result is exactly what would
+  // be presented at this point of the frame.
+  flushImmediatePrimitives();
+  Vec2U size = m_screenSize;
+  if (size[0] == 0 || size[1] == 0)
+    return Image();
+  GLint prevRead = 0;
+  glGetIntegerv(GL_READ_FRAMEBUFFER_BINDING, &prevRead);
+  glBindFramebuffer(GL_READ_FRAMEBUFFER, 0);
+  // Default read buffer of the default framebuffer: GL_BACK when double
+  // buffered, GL_FRONT for single-buffered surfaces (e.g. some pbuffers).
+  glPixelStorei(GL_PACK_ALIGNMENT, 1);
+  while (glGetError() != GL_NO_ERROR) {}
+  Image image(size, PixelFormat::RGBA32);
+  glReadPixels(0, 0, size[0], size[1], GL_RGBA, GL_UNSIGNED_BYTE, image.data());
+  GLenum readError = glGetError();
+  glBindFramebuffer(GL_READ_FRAMEBUFFER, prevRead);
+  if (readError != GL_NO_ERROR)
+    throw RendererException::format("glReadPixels failed with GL error {}", (unsigned)readError);
+  // GL rows start at the bottom, which is also Star::Image's convention
+  // (writePng flips), so no row swap is needed. Force alpha to opaque since
+  // the window surface alpha is meaningless.
+  size_t rowBytes = size[0] * 4;
+  uint8_t* data = image.data();
+  for (size_t i = 3; i < rowBytes * size[1]; i += 4)
+    data[i] = 255;
+  return image;
+}
+
 void OpenGlRenderer::startFrame() {
   if (m_scissorRect)
     glDisable(GL_SCISSOR_TEST);

@@ -30,6 +30,7 @@ SET (star_frontend_HEADERS
     StarContainerInterface.hpp
     StarContainerInteractor.hpp
     StarCraftingInterface.hpp
+    StarDebugScenarioSelect.hpp
     StarErrorScreen.hpp
     StarGraphicsMenu.hpp
     StarInventory.hpp
@@ -84,6 +85,7 @@ SET (star_frontend_SOURCES
     StarContainerInterface.cpp
     StarContainerInteractor.cpp
     StarCraftingInterface.cpp
+    StarDebugScenarioSelect.cpp
     StarErrorScreen.cpp
     StarGraphicsMenu.cpp
     StarInventory.cpp

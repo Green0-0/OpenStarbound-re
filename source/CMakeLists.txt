@@ -635,6 +635,9 @@ add_subdirectory(server)
 # cmdline utilities
 add_subdirectory(utility)
 
+# sbtest_tool: headless test driver (testing/DESIGN.md). Only used by test runs.
+add_subdirectory(testing)
+
 if(STAR_BUILD_GUI)
   # Handles creating windows, keyboard / mouse / joystick input, and the 2d
   # rendering model.

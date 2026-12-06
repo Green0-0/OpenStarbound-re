@@ -1,0 +1,82 @@
+{
+  "objectName": "sandboxarenadoor",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "door",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "^red;Arena Airlock Door^reset;",
+  "description": "Interlocked airlock door: only one door of the airlock can be open at a time, and monsters cannot operate it.",
+  "inventoryIcon": "/objects/apex/apexslidingdoor1/apexslidingdoor1icon.png",
+  "orientations": [
+    {
+      "image": "/objects/apex/apexslidingdoor1/apexslidingdoor1.png:closed",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "renderLayer": "Object+5",
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          4
+        ]
+      ],
+      "anchors": [
+        "bottom",
+        "top"
+      ]
+    }
+  ],
+  "scripts": [
+    "sandboxarenadoor.lua"
+  ],
+  "scriptDelta": 5,
+  "animation": "/objects/wired/door/door.animation",
+  "animationCustom": {
+    "sounds": {
+      "open": {
+        "pool": [
+          "/sfx/objects/bunkerslidingdoor_open.ogg"
+        ],
+        "rangeMultiplier": 0.5
+      },
+      "close": {
+        "pool": [
+          "/sfx/objects/bunkerslidingdoor_close.ogg"
+        ],
+        "rangeMultiplier": 0.5
+      }
+    }
+  },
+  "animationParts": {
+    "door": "/objects/apex/apexslidingdoor1/apexslidingdoor1.png"
+  },
+  "animationPosition": [
+    0,
+    0
+  ],
+  "interactive": true,
+  "sandboxDoorSide": "armory",
+  "autoCloseTime": 2.0,
+  "partnerSearchRadius": 12
+}

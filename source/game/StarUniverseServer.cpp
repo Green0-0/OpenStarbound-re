@@ -2782,25 +2782,36 @@ Maybe<UniverseServer::WorldServerPromise> UniverseServer::celestialWorldPromise(
 Maybe<UniverseServer::WorldServerPromise> UniverseServer::instanceWorldPromise(InstanceWorldId const& instanceWorldId) {
   auto storageDirectory = m_storageDirectory;
   auto universeClock = m_universeClock;
-  return WorldServerPromise(m_workerPool.addProducer<WorldServerThreadPtr>([this, storageDirectory, instanceWorldId, universeClock]() {
-    Json worldConfig = Root::singleton().assets()->json("/instance_worlds.config").get(instanceWorldId.instance);
+  // Runtime definitions (setRuntimeInstanceWorld) take precedence over assets.
+  auto runtimeConfig = runtimeInstanceWorld(instanceWorldId.instance);
+  return WorldServerPromise(m_workerPool.addProducer<WorldServerThreadPtr>([this, storageDirectory, instanceWorldId, universeClock, runtimeConfig]() {
+    Json worldConfig = runtimeConfig ? *runtimeConfig : Root::singleton().assets()->json("/instance_worlds.config").get(instanceWorldId.instance);
     uint64_t worldSeed;
     if (worldConfig.contains("seed"))
       worldSeed = worldConfig.getUInt("seed");
     else
       worldSeed = Random::randu64();
 
-    String worldType = worldConfig.getString("type");
-
     VisitableWorldParametersPtr worldParameters;
-    if (worldType.equalsIgnoreCase("Terrestrial"))
-      worldParameters = generateTerrestrialWorldParameters(worldConfig.getString("planetType"), worldConfig.getString("planetSize"), worldSeed);
-    else if (worldType.equalsIgnoreCase("Asteroids"))
-      worldParameters = generateAsteroidsWorldParameters(worldSeed);
-    else if (worldType.equalsIgnoreCase("FloatingDungeon"))
-      worldParameters = generateFloatingDungeonWorldParameters(worldConfig.getString("dungeonWorld"));
-    else
-      throw UniverseServerException(strf("Unknown world type: '{}'\n", worldType));
+    if (auto storedParameters = worldConfig.opt("worldParameters"); storedParameters && !storedParameters->isNull()) {
+      // Complete parameters supplied by the definition (e.g. edited by a debug tool).
+      worldParameters = diskLoadVisitableWorldParameters(*storedParameters);
+    } else {
+      String worldType = worldConfig.getString("type");
+      if (worldType.equalsIgnoreCase("Terrestrial"))
+        worldParameters = generateTerrestrialWorldParameters(worldConfig.getString("planetType"), worldConfig.getString("planetSize"), worldSeed);
+      else if (worldType.equalsIgnoreCase("Asteroids"))
+        worldParameters = generateAsteroidsWorldParameters(worldSeed);
+      else if (worldType.equalsIgnoreCase("FloatingDungeon"))
+        worldParameters = generateFloatingDungeonWorldParameters(worldConfig.getString("dungeonWorld"));
+      else
+        throw UniverseServerException(strf("Unknown world type: '{}'\n", worldType));
+    }
+
+    // Partial overrides go through the parameters' Json store/load round trip,
+    // so any stored field can be overridden.
+    if (auto overrides = worldConfig.opt("worldParametersOverrides"); overrides && overrides->isType(Json::Type::Object))
+      worldParameters = diskLoadVisitableWorldParameters(jsonMerge(diskStoreVisitableWorldParameters(worldParameters), *overrides));
 
     if (instanceWorldId.level)
       worldParameters->threatLevel = *instanceWorldId.level;
@@ -2810,6 +2821,8 @@ Maybe<UniverseServer::WorldServerPromise> UniverseServer::instanceWorldPromise(I
     worldParameters->disableDeathDrops = worldConfig.getBool("disableDeathDrops", false);
 
     SkyParameters skyParameters = SkyParameters(worldConfig.get("skyParameters", Json()));
+    if (worldConfig.getBool("skyFromWorldParameters", false))
+      skyParameters = SkyParameters(skyParameters, worldParameters);
     auto worldTemplate = make_shared<WorldTemplate>(worldParameters, skyParameters, worldSeed);
     Json worldProperties = worldConfig.get("worldProperties", JsonObject{});
     bool spawningEnabled = worldConfig.getBool("spawningEnabled", true);
@@ -3062,6 +3075,21 @@ void UniverseServer::createCustomWorld(CustomWorldId const& customWorld, WorldTe
       m_worlds.add(customWorld, promise.take());
     }
   }
+}
+
+void UniverseServer::setRuntimeInstanceWorld(String const& instanceName, Json const& config) {
+  MutexLocker locker(m_runtimeInstanceWorldsMutex);
+  m_runtimeInstanceWorlds.set(instanceName, config);
+}
+
+void UniverseServer::removeRuntimeInstanceWorld(String const& instanceName) {
+  MutexLocker locker(m_runtimeInstanceWorldsMutex);
+  m_runtimeInstanceWorlds.remove(instanceName);
+}
+
+Maybe<Json> UniverseServer::runtimeInstanceWorld(String const& instanceName) const {
+  MutexLocker locker(m_runtimeInstanceWorldsMutex);
+  return m_runtimeInstanceWorlds.maybe(instanceName);
 }
 
 SystemWorldServerThreadPtr UniverseServer::createSystemWorld(Vec3I const& location) {

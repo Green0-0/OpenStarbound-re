@@ -38,6 +38,7 @@ SET (star_game_HEADERS
     StarDamageManager.hpp
     StarDamageTypes.hpp
     StarDanceDatabase.hpp
+    StarDebugWorldMap.hpp
     StarDrawable.hpp
     StarDungeonGenerator.hpp
     StarDungeonImagePart.hpp
@@ -261,6 +262,7 @@ SET (star_game_HEADERS
     scripting/StarStatusControllerLuaBindings.hpp
     scripting/StarTeamClientLuaBindings.hpp
     scripting/StarWorldLuaBindings.hpp
+    scripting/StarSbtestWorldCallbacks.hpp
     scripting/StarUniverseServerLuaBindings.hpp
     scripting/StarUniverseClientLuaBindings.hpp
     scripting/StarScriptableThread.hpp
@@ -312,6 +314,7 @@ SET (star_game_SOURCES
     StarDamageManager.cpp
     StarDamageTypes.cpp
     StarDanceDatabase.cpp
+    StarDebugWorldMap.cpp
     StarDrawable.cpp
     StarDungeonGenerator.cpp
     StarDungeonImagePart.cpp
@@ -508,6 +511,7 @@ SET (star_game_SOURCES
     scripting/StarStatusControllerLuaBindings.cpp
     scripting/StarTeamClientLuaBindings.cpp
     scripting/StarWorldLuaBindings.cpp
+    scripting/StarSbtestWorldCallbacks.cpp
     scripting/StarUniverseServerLuaBindings.cpp
     scripting/StarUniverseClientLuaBindings.cpp
     scripting/StarScriptableThread.cpp

@@ -1,0 +1,23 @@
+[
+  {
+    "op": "add",
+    "path": "/sbtest_client_arena",
+    "value": {
+      "primaryDungeon": "sbtest_client_arena",
+      "threatLevel": 1,
+      "gravity": 80,
+      "worldSize": [
+        1000,
+        1000
+      ],
+      "dungeonBaseHeight": 568,
+      "dungeonSurfaceHeight": 500,
+      "ambientLightLevel": [
+        200,
+        200,
+        200
+      ],
+      "biome": "forest"
+    }
+  }
+]

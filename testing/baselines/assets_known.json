@@ -1,0 +1,1723 @@
+{
+ "_about": "Known validate-assets failures on a clean tree, per profile. Identity = kind:name (name = failing id). Read by testing/sbtest_py/assetsdiff.py and by sbtest_tool validate-assets --baseline FILE --profile NAME. Regenerate with a full (non --fast) run per profile; see testing/docs/sim.md.",
+ "_keyFormat": "kind:name",
+ "fu": [
+  {
+   "kind": "biomes",
+   "msg": "weather pool references unknown weather 'spacedust'",
+   "name": "asteroidfield"
+  },
+  {
+   "kind": "biomes",
+   "msg": "(BiomeException) Failed to parse biome: 'frozenvolcanicunderground' | Caused by: (AssetException) Error loading asset /parallax/underground/frozenvolcanicunderground.parallax",
+   "name": "frozenvolcanicunderground"
+  },
+  {
+   "kind": "biomes",
+   "msg": "(BiomeException) Failed to parse biome: 'spacewreckage_rusted' | Caused by: (MapException) Key 'girdir' not found in Map::get()",
+   "name": "spacewreckage_rusted"
+  },
+  {
+   "kind": "biomes",
+   "msg": "(BiomeException) Failed to parse biome: 'spacewreckage_shiny' | Caused by: (MapException) Key 'ff_surface' not found in Map::get()",
+   "name": "spacewreckage_shiny"
+  },
+  {
+   "kind": "dungeons",
+   "msg": "(DungeonException) Error loading dungeon '/frackinship/ships/fu_byoslavaship.dungeon': (MapException) Key '' not found in Map::get()",
+   "name": "fu_byoslavaship"
+  },
+  {
+   "kind": "dungeons",
+   "msg": "(DungeonException) Error loading dungeon '/dungeons/DungeoneerDungeons/microdungeons/randomencounter/generic/fuminiboss.dungeon': (DungeonException) Unknown dungeon brush: water",
+   "name": "fuminibossoverground"
+  },
+  {
+   "kind": "dungeons",
+   "msg": "(DungeonException) Error loading dungeon '/dungeons/microdungeons/randomencounter/miniiceruins/miniiceruins.dungeon': (DungeonException) Exception (MapException) Key '13856456' not found in Map::get() | Stack trace (most recent call first): | #0  (inlined)          in captureBacktrace at StarExcepti",
+   "name": "miniiceruins"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerblackseed/flowerblack.png' has no frame 'default.3.0' (/objects/farmables/flowerblackseed/flowerblack.frames)",
+   "name": "flowerblack"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerblue/flowerblue.png' has no frame 'default.3.0' (/objects/farmables/flowerblue/flowerblue.frames)",
+   "name": "flowerblue"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerbrownseed/flowerbrown.png' has no frame 'default.3.0' (/objects/farmables/flowerbrownseed/flowerbrown.frames)",
+   "name": "flowerbrown"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowergreenseed/flowergreen.png' has no frame 'default.3.0' (/objects/farmables/flowergreenseed/flowergreen.frames)",
+   "name": "flowergreen"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowergreyseed/flowergrey.png' has no frame 'default.3.0' (/objects/farmables/flowergreyseed/flowergrey.frames)",
+   "name": "flowergrey"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerorangeseed/flowerorange.png' has no frame 'default.3.0' (/objects/farmables/flowerorangeseed/flowerorange.frames)",
+   "name": "flowerorange"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerorchid/flowerorchid.png' has no frame 'default.3.0' (/objects/farmables/flowerorchid/flowerorchid.frames)",
+   "name": "flowerorchid"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerorchid/flowerorchid2.png' has no frame 'default.3.0' (/objects/farmables/flowerorchid/flowerorchid2.frames)",
+   "name": "flowerorchid2"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerorchid/flowerorchid3.png' has no frame 'default.3.0' (/objects/farmables/flowerorchid/flowerorchid3.frames)",
+   "name": "flowerorchid3"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerpinkseed/flowerpink.png' has no frame 'default.3.0' (/objects/farmables/flowerpinkseed/flowerpink.frames)",
+   "name": "flowerpink"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerpurpleseed/flowerpurple.png' has no frame 'default.3.0' (/objects/farmables/flowerpurpleseed/flowerpurple.frames)",
+   "name": "flowerpurple"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerred/flowerred.png' has no frame 'default.3.0' (/objects/farmables/flowerred/flowerred.frames)",
+   "name": "flowerred"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/flowerwhiteseed/flowerwhite.png' has no frame 'default.3.0' (/objects/farmables/flowerwhiteseed/flowerwhite.frames)",
+   "name": "flowerwhite"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/objects/farmables/floweryellow/floweryellow.png' has no frame 'default.3.0' (/objects/farmables/floweryellow/floweryellow.frames)",
+   "name": "floweryellow"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/items/active/grapplinghooks/lasherhook/lasherhookbig.png' does not exist",
+   "name": "lasherhook"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/items/active/grapplinghooks/lasherhook2/lasherhookbig.png' does not exist",
+   "name": "lasherhook2"
+  },
+  {
+   "kind": "items",
+   "msg": "largeImage image '/items/active/grapplinghooks/radienhook/lasherhookbig.png' does not exist",
+   "name": "radienhook"
+  },
+  {
+   "kind": "materials",
+   "msg": "itemDrop references unknown item 'dollhouse'",
+   "name": "cuteplatform"
+  },
+  {
+   "kind": "materials",
+   "msg": "itemDrop references unknown item 'somaBridgePlatform'",
+   "name": "somaBridgePlatform"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'smallfishingtreasure'",
+   "name": "fish"
+  },
+  {
+   "kind": "monsters",
+   "msg": "(AssetException) Error loading asset /monsters/walkers/fleshleech/old/fleshleech.animation",
+   "name": "fleshleechold"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'smallfishingtreasure'",
+   "name": "fufish"
+  },
+  {
+   "kind": "monsters",
+   "msg": "(MapException) Key 'futinybeered2' not found in Map::get()",
+   "name": "futinybeered2"
+  },
+  {
+   "kind": "monsters",
+   "msg": "(AssetException) Error loading asset /monsters/space/futwigun/twigun.animation",
+   "name": "futwigunpet"
+  },
+  {
+   "kind": "monsters",
+   "msg": "monster script '/monsters/clef/boss/tentaclecomet/behavior.lua' does not exist",
+   "name": "tentaclecomet"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/apex"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/avian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/elduukhar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/fenerox"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/floran"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/fukirhos"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/fumantizi"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/fupeglaci"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/glitch"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/human"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/hylotl"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/juux"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/nightar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/novakid"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/radien"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/shadow"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/skath"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/slimeperson"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/thelusian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "npc script '/npcs/main.lua' does not exist",
+   "name": "beekeeper/veluu"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/apex"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/avian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/elduukhar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/fenerox"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/floran"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/fukirhos"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/fumantizi"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/fupeglaci"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/glitch"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/human"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/hylotl"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/juux"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/nightar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/novakid"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/radien"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/shadow"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/skath"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/slimeperson"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/thelusian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(MapException) Key 'hostilelookout' not found in Map::get()",
+   "name": "castleguardlookout/veluu"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/apex"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/avian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/elduukhar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/fenerox"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/floran"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/fukirhos"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/fumantizi"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/fupeglaci"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/glitch"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/human"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/hylotl"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/juux"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/nightar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/novakid"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/radien"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/shadow"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/skath"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/slimeperson"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/thelusian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'nothingchest'",
+   "name": "catcrewmembermedic/veluu"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/apex"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/avian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/elduukhar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/fenerox"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/floran"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/fukirhos"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/fumantizi"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/fupeglaci"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/glitch"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/human"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/hylotl"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/juux"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/nightar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/novakid"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/radien"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/shadow"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/skath"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/slimeperson"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/thelusian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "(RandomException) Empty container in randFrom",
+   "name": "corpsevendor/veluu"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/apex"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/avian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/elduukhar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/fenerox"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/floran"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/fukirhos"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/fumantizi"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/fupeglaci"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/glitch"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/human"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/hylotl"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/juux"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/nightar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/novakid"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/radien"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/shadow"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/skath"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/slimeperson"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/thelusian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/veluu"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/apex"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/avian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/elduukhar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/fenerox"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/floran"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/fukirhos"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/fumantizi"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/fupeglaci"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/glitch"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/human"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/hylotl"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/juux"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/nightar"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/novakid"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/radien"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/shadow"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/skath"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/slimeperson"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/thelusian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'chest' references unknown item 'humanier1chest'",
+   "name": "slimenpchumanguard/veluu"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/boss/guardianboss/guardianpellet/cosmicguardianpellet.png' does not exist",
+   "name": "cosmicguardianpellet"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/boss/guardianboss/guardianpellet/cosmicguardianpellet.png' does not exist",
+   "name": "cosmicguardianpelletdebris"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/explosions/energyburstexplosion/energyburstexplosion4.png' does not exist",
+   "name": "energyburstexplosion4"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/items/currency/fusmadnessresource.png' does not exist",
+   "name": "extramadness"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/lavaprojectile/lavaballoon.png' does not exist",
+   "name": "fulavaprojectile"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/guns/plasmabouncer.png' does not exist",
+   "name": "fuplasmabouncer"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/guns/widebeamshot2/widebeamchar.png' does not exist",
+   "name": "fuwidebeamchar2"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/guns/widebeamshot2/widebeamchar.png' does not exist",
+   "name": "fuwidebeamcharx2"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/guns/widebeamshot2/widebeamshot.png' does not exist",
+   "name": "fuwidebeamshot2"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/guns/widebeamshot2/widebeamshot.png' does not exist",
+   "name": "fuwidebeamshote2"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/mech/irradiumblastmech/iceplasmarocket.png' does not exist",
+   "name": "irradiumblastmechstatus"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/lavaprojectile/lavaballoon.png' does not exist",
+   "name": "lavaprojectile"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/weather/poisonstorm/sandstorm.png' does not exist",
+   "name": "poisonstorm"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "(JsonException) No such key in Json::get(\"targetRadialVelocity\")",
+   "name": "repulsorburst"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/npcs/shoggothcontrol/blankpng.png' does not exist",
+   "name": "shoggothcontrol"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/npcs/shoggothcontrol/blankpng.png' does not exist",
+   "name": "shoggothcontrolfx"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/explosions/tarexplosion/tarfist.png' does not exist",
+   "name": "tarexplosion2"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/guns/tentabane/tentabaneexplosion.png' does not exist",
+   "name": "tentabaneshot"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet1"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet2"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet3"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet4"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet5"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet6"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet7"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet8"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/explosions/vlightblockexplosion/bombblockexplosion.png' does not exist",
+   "name": "vlightblockexplosion"
+  },
+  {
+   "kind": "quests",
+   "msg": "script '/quests/scripts/tutorial/protectoratefu.lua' does not exist",
+   "name": "protectoratefu"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'ahsrockcritter' does not exist",
+   "name": "ahsrockcritter"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxautumnbop' does not exist",
+   "name": "autumnbop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxforestbop' does not exist",
+   "name": "forestbop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'fufatalcircuit' does not exist",
+   "name": "fufatalcircuit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'fufatalcircuit2' does not exist",
+   "name": "fufatalcircuit2"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'penguinTank' does not exist",
+   "name": "fupenguintank"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxhedgeleap' does not exist",
+   "name": "hedgeleap"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxaegisaltorelit' does not exist",
+   "name": "pandorasboxaegisaltorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxautumnbop' does not exist",
+   "name": "pandorasboxautumnbop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxbeetoise' does not exist",
+   "name": "pandorasboxbeetoise"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxbonebird' does not exist",
+   "name": "pandorasboxbonebird"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxcoalorelit' does not exist",
+   "name": "pandorasboxcoalorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxcoalorelit' does not exist",
+   "name": "pandorasboxcopperorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxcorefragmentorelit' does not exist",
+   "name": "pandorasboxcorefragmentorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxmagtoise' does not exist",
+   "name": "pandorasboxcoremagtoise"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxkluexsentry' does not exist",
+   "name": "pandorasboxdesertkluexsentry"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxkluextotem' does not exist",
+   "name": "pandorasboxdesertkluextotem"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxdiamondorelit' does not exist",
+   "name": "pandorasboxdiamondorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxdurasteelorelit' does not exist",
+   "name": "pandorasboxdurasteelorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxelectrix' does not exist",
+   "name": "pandorasboxelectrix"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxeyevalve' does not exist",
+   "name": "pandorasboxeyevalve"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxferoziumorelit' does not exist",
+   "name": "pandorasboxferoziumorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxforestbop' does not exist",
+   "name": "pandorasboxforestbop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxfrostix' does not exist",
+   "name": "pandorasboxfrostix"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxgoldorelit' does not exist",
+   "name": "pandorasboxgoldorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxgummi' does not exist",
+   "name": "pandorasboxgummi"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxgummini' does not exist",
+   "name": "pandorasboxgummini"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxhelmidge' does not exist",
+   "name": "pandorasboxhelmidge"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxhivetoise' does not exist",
+   "name": "pandorasboxhivetoise"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxironorelit' does not exist",
+   "name": "pandorasboxironorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxluminorb' does not exist",
+   "name": "pandorasboxluminorb"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxluminorb' does not exist",
+   "name": "pandorasboxluminorbswarm"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxmagmatop' does not exist",
+   "name": "pandorasboxmagmatop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxmagtoise' does not exist",
+   "name": "pandorasboxmagtoise"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxmamagummi' does not exist",
+   "name": "pandorasboxmamagummi"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxmoontant' does not exist",
+   "name": "pandorasboxmoontant"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxmysterix' does not exist",
+   "name": "pandorasboxmysterix"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxnocttoise' does not exist",
+   "name": "pandorasboxnocttoise"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxnocttoisenightspawn' does not exist",
+   "name": "pandorasboxnocttoisegeneralnight"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxnormix' does not exist",
+   "name": "pandorasboxnormix"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxoctotop' does not exist",
+   "name": "pandorasboxoctotop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxocueye' does not exist",
+   "name": "pandorasboxocueye"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxoculemic' does not exist",
+   "name": "pandorasboxoculemic"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxoculobber' does not exist",
+   "name": "pandorasboxoculobber"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxnormix' does not exist",
+   "name": "pandorasboxomnix"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxpebrock' does not exist",
+   "name": "pandorasboxpebrock"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxpetalbop' does not exist",
+   "name": "pandorasboxpetalbop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxrockgummi' does not exist",
+   "name": "pandorasboxrockgummi"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxminidrone' does not exist",
+   "name": "pandorasboxscorchedbiomeminidrone"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxminidrone' does not exist",
+   "name": "pandorasboxscorchedbiomepassiveminidrone"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxminidrone' does not exist",
+   "name": "pandorasboxscorchedcitybiomeminidrone"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxminidrone' does not exist",
+   "name": "pandorasboxscorchedcitybiomepassiveminidrone"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxscorchedcleaningbot' does not exist",
+   "name": "pandorasboxscorchedcleaningbot"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxshadowbonebird' does not exist",
+   "name": "pandorasboxshadowbonebird"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxshnail' does not exist",
+   "name": "pandorasboxshnail"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxsilverorelit' does not exist",
+   "name": "pandorasboxsilverorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxskullgummi' does not exist",
+   "name": "pandorasboxskullgummi"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxsluirm' does not exist",
+   "name": "pandorasboxsluirm"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxsnorktop' does not exist",
+   "name": "pandorasboxsnorktop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxsolariumorelit' does not exist",
+   "name": "pandorasboxsolariumorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxtargummi' does not exist",
+   "name": "pandorasboxtargummi"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxtitaniumorelit' does not exist",
+   "name": "pandorasboxtitaniumorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxtoxicbonebird' does not exist",
+   "name": "pandorasboxtoxicbonebird"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxtoxix' does not exist",
+   "name": "pandorasboxtoxix"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxtungstenorelit' does not exist",
+   "name": "pandorasboxtungstenorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxixoling' does not exist",
+   "name": "pandorasboxundergroundixoling"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxvioliumorelit' does not exist",
+   "name": "pandorasboxvioliumorelit"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxwinterbop' does not exist",
+   "name": "pandorasboxwinterbop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'pandorasboxpetalbop' does not exist",
+   "name": "petalbop"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'skeyejelly3' does not exist",
+   "name": "skeyejelly"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'skeyejelly2' does not exist",
+   "name": "skeyejelly2"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'skeyejelly3' does not exist",
+   "name": "skeyejelly3"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'toxicfly' does not exist",
+   "name": "toxicfly"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/fu_effects/bandage2/bandage.animation' does not exist",
+   "name": "bandage2fu"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_10"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_15"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_20"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_25"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_40"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_5"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_50"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_75"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_80"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_armor_1"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_armor_2"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_armor_3"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energy_armor_4"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/deprecated/energyrestorepercentage.animation' does not exist",
+   "name": "energyrestorepercentage"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "status effect script '/stats/effects/fu_weaponeffects/greataxebonus/greataxe.lua' does not exist",
+   "name": "greataxe"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "status effect script '/stats/effects/fu_effects/resourcerestorepercentage/resourcerestorepercentage.luwa' does not exist",
+   "name": "heal_90"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "icon image '/interface/statuses/heat.png' does not exist",
+   "name": "heatweathernew"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "icon image '/interface/statuses/heat.png' does not exist",
+   "name": "heatweathernew2"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "status effect script '/stats/effects/defenseboost/defenseboost.lua' does not exist",
+   "name": "hylotlunderwater"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "icon image '/interface/statuses/pandorasboxglitched.png' does not exist",
+   "name": "pandorasboxglitchtopglitched"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "icon image '/interface/statuses/pandorasboxglitched.png' does not exist",
+   "name": "pandorasboxglitchtopglitched2"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "animationConfig '/stats/effects/fu_effects_narcotics/aetherdust.animation' does not exist",
+   "name": "percenthealthboost5"
+  },
+  {
+   "kind": "statuseffects",
+   "msg": "icon image '/interface/statuses/underworlder.png' does not exist",
+   "name": "underworlder"
+  },
+  {
+   "kind": "tenants",
+   "msg": "npc type 'honeyciv' invalid: (MapException) Key 'honeyciv' not found in Map::get()",
+   "name": "honey"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'avianTombLore'",
+   "name": "avianTombBasicChest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'avianTombLore'",
+   "name": "avianTombSmallChest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'fucutequipment'",
+   "name": "cuteChestTreasure"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pickmeup, 5, {}]'. (ItemException) No such item 'pickmeup'",
+   "name": "dachacommissartreasure"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[geometricscreen-recipe, 1, {}]'. (ItemException) No such item 'geometricscreen-recipe'",
+   "name": "geometricTreasure"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[bee_pesterer_drone, 1, {}]'. (ItemException) No such item 'bee_pesterer_drone'",
+   "name": "hunterqueen"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[bee_pesterer_drone, 1, {}]'. (ItemException) No such item 'bee_pesterer_drone'",
+   "name": "morbidqueen"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxaqueyeaf, 1, {}]'. (ItemException) No such item 'pandorasboxaqueyeaf'",
+   "name": "pandorasboxaqueyeHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxautumnbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxautumnbopbulb'",
+   "name": "pandorasboxautumnbopHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxautumnbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxautumnbopbulb'",
+   "name": "pandorasboxautumnbopHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxbulbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxbulbopbulb'",
+   "name": "pandorasboxbulbopHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxcandycorn, 1, {}]'. (ItemException) No such item 'pandorasboxcandycorn'",
+   "name": "pandorasboxcandybopHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxsummerbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxsummerbopbulb'",
+   "name": "pandorasboxforestbopHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxgummiaf, 1, {}]'. (ItemException) No such item 'pandorasboxgummiaf'",
+   "name": "pandorasboxgummiHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxgumminiaf, 1, {}]'. (ItemException) No such item 'pandorasboxgumminiaf'",
+   "name": "pandorasboxgumminiHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxmarshmallow, 1, {}]'. (ItemException) No such item 'pandorasboxmarshmallow'",
+   "name": "pandorasboxmallowbopHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxmandraflorabulb, 1, {}]'. (ItemException) No such item 'pandorasboxmandraflorabulb'",
+   "name": "pandorasboxmandrafloraHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxpandeyeaf, 1, {}]'. (ItemException) No such item 'pandorasboxpandeyeaf'",
+   "name": "pandorasboxpandeyeHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxpandobeliskaf, 1, {}]'. (ItemException) No such item 'pandorasboxpandobeliskaf'",
+   "name": "pandorasboxpandobeliskHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxpanduffleaf, 1, {}]'. (ItemException) No such item 'pandorasboxpanduffleaf'",
+   "name": "pandorasboxpanduffleHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxspringbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxspringbopbulb'",
+   "name": "pandorasboxpetalbopHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxrockgummiaf, 1, {}]'. (ItemException) No such item 'pandorasboxrockgummiaf'",
+   "name": "pandorasboxrockgummiHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxspringbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxspringbopbulb'",
+   "name": "pandorasboxspringbopHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxsummerbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxsummerbopbulb'",
+   "name": "pandorasboxsummerbopHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'pandorasboxmonstermaskcapsuleTreasure'",
+   "name": "pandorasboxtrapogoBasicTreasure"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'pandorasboxmonstermaskcapsuleTreasure'",
+   "name": "pandorasboxtrapogoValuableTreasure"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'pandorasboxmonstermaskcapsuleTreasure'",
+   "name": "pandorasboxtrapogoWeaponTreasure"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxwinterbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxwinterbopbulb'",
+   "name": "pandorasboxwinterbopHarvest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[pandorasboxwinterbopbulb, 1, {}]'. (ItemException) No such item 'pandorasboxwinterbopbulb'",
+   "name": "pandorasboxwinterbopHunting"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[bee_pordratetch_queen, 1, {}]'. (ItemException) No such item 'bee_pordratetch_queen'",
+   "name": "plutoniumqueen"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[testbug, 1, {}]'. (ItemException) No such item 'testbug'",
+   "name": "testbug"
+  }
+ ],
+ "vanilla": [
+  {
+   "kind": "biomes",
+   "msg": "weather pool references unknown weather 'spacedust'",
+   "name": "asteroidfield"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'smallfishingtreasure'",
+   "name": "fish"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'giftMonsterBoxTreasure'",
+   "name": "giftmonster"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'smallGiftMonsterBoxTreasure'",
+   "name": "giftmonstersmall"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'brain'",
+   "name": "largebiped"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'brain'",
+   "name": "largeflying"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'brain'",
+   "name": "largequadruped"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'brain'",
+   "name": "smallbiped"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'brain'",
+   "name": "smallflying"
+  },
+  {
+   "kind": "monsters",
+   "msg": "dropPool references unknown treasure pool 'brain'",
+   "name": "smallquadruped"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/apex"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/avian"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/floran"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/glitch"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/human"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/hylotl"
+  },
+  {
+   "kind": "npcs",
+   "msg": "item slot 'legs' references unknown item 'executionerslegs'",
+   "name": "maskedguard/novakid"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/lavaprojectile/lavaballoon.png' does not exist",
+   "name": "lavaprojectile"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet1"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet2"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet3"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet4"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet5"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet6"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet7"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/uniquemonster/tentaclecomet/invisibleprojectile.png' does not exist",
+   "name": "tentaclecomet8"
+  },
+  {
+   "kind": "projectiles",
+   "msg": "image '/projectiles/explosions/vlightblockexplosion/bombblockexplosion.png' does not exist",
+   "name": "vlightblockexplosion"
+  },
+  {
+   "kind": "spawntypes",
+   "msg": "monsterType 'ahsrockcritter' does not exist",
+   "name": "ahsrockcritter"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'avianTempleLore'",
+   "name": "avianTempleBasicChest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'avianTempleLore'",
+   "name": "avianTempleSmallChest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'avianTombLore'",
+   "name": "avianTombBasicChest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "(TreasureException) Unknown treasure pool 'avianTombLore'",
+   "name": "avianTombSmallChest"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[geometricscreen-recipe, 1, {}]'. (ItemException) No such item 'geometricscreen-recipe'",
+   "name": "geometricTreasure"
+  },
+  {
+   "kind": "treasure",
+   "msg": "engine error: Could not instantiate item '[testbug, 1, {}]'. (ItemException) No such item 'testbug'",
+   "name": "testbug"
+  }
+ ]
+}
