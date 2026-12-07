@@ -94,6 +94,33 @@ public:
   void setSourceEntity(EntityId source, bool trackSource);
   EntityId sourceEntity() const;
 
+  // Number of (non passive) entities this projectile can still pass through
+  // before the next hit stops it, negative means infinite.
+  int pierceCount() const;
+  // Switches the projectile to counted piercing (see doc/combat/engine.md),
+  // negative means infinite.
+  void setPierceCount(int pierceCount);
+
+  // Uniform size multiplier applied to the sprite, damage poly, physics
+  // collision poly, light, bound box, status effect area and action offsets.
+  float scale() const;
+  void setScale(float scale);
+
+  // Becomes DamageSource::sourceData of every damage source of this projectile.
+  Json damageSourceData() const;
+  void setDamageSourceData(Json sourceData);
+
+  // Number of hits this (master) projectile has been notified of so far.
+  unsigned hitCount() const;
+
+  // Used by the DamageManager: how many more (non passive) entities this
+  // projectile may hit right now.  Nothing for projectiles using the legacy
+  // hit rules and for infinitely piercing ones.
+  Maybe<size_t> remainingHitCapacity() const;
+  // Position this projectile started the current tick at, hits within one
+  // tick are ordered by distance from here.
+  Vec2F hitOrderOrigin() const;
+
   List<PersistentStatusEffect> statusEffects() const override;
   PolyF statusEffectArea() const override;
 
@@ -126,6 +153,8 @@ private:
   void tickShared(float dt);
 
   void setup();
+
+  void applyCollisionScale();
 
   LuaCallbacks makeProjectileCallbacks();
 
@@ -173,6 +202,21 @@ private:
   Vec2F m_lastEntityPosition;
 
   int m_bounces;
+
+  // Counted piercing.  LegacyHitRules: the vanilla behaviour decided by
+  // m_legacyPiercing.  Otherwise the number of (non passive) entities this
+  // projectile can still hit: InfiniteHits or >= 0, where 0 means it has
+  // been stopped by its final hit.
+  static constexpr int64_t LegacyHitRules = -2;
+  static constexpr int64_t InfiniteHits = -1;
+  NetElementInt m_hitCapacity;
+  bool m_legacyPiercing;
+  unsigned m_hitCount;
+
+  NetElementFloat m_scale;
+  Maybe<PolyF> m_baseCollisionPoly;
+
+  NetElementData<Json> m_damageSourceData;
 
   int m_frame;
   float m_animationTimer;

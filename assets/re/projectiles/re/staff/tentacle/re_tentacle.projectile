@@ -1,0 +1,61 @@
+{
+  // Tentacle Unleash (tentacle staff secondary), the lingering part: a giant tentacle that
+  // erupts from the ground (fired straight up from the snapped ground point; the sprite's
+  // +x is "up", base at the frame centre), thrashes for 3 s and retracts.
+  //   0.0 - 0.2 s  4 wind-up frames, intangible (the stab is a separate projectile, re_tentaclestab)
+  //   0.2 - 3.2 s  tick damage every 0.55 s per enemy (6 ticks), each tick knocks up and away
+  //   3.2 - 3.4 s  4 wind-down frames, intangible
+  // HITBOX (generate_sprites.py: tentacle): 6.75 blocks tall, 2 blocks wide at the base.
+  "projectileName" : "re_tentacle",
+  "image" : "tentacle.png",
+  "windupFrames" : 4,
+  "intangibleWindup" : true,
+  "frameNumber" : 8,
+  "animationCycle" : 0.4,
+  "winddownFrames" : 4,
+  "intangibleWinddown" : true,
+  "fullbright" : false,
+  "pointLight" : false,
+  "lightColor" : [60, 25, 80],
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 3.4,
+  "power" : 3,
+  "pierceCount" : -1,
+  "damageRepeatTimeout" : 0.55,
+  "bounces" : 0,
+  // radial (away from the middle of the tentacle); vanilla actors turn any knockback above
+  // their threshold into a 45 degree up-and-away hop, so every tick throws the target off
+  "knockback" : 14,
+  "damageKind" : "poison",
+  "damagePoly" : [ [0, -8], [54, -4], [54, 4], [0, 8] ],
+
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/staff/re_staffbehaviors.lua" ],
+    "behaviors" : [ { "type" : "anchor" } ]
+  },
+
+  // particle positions are rotated with the projectile (+x = up), velocities are world space
+  "persistentAudio" : "/sfx/projectiles/tentacle_loop.ogg",
+  "periodicActions" : [
+    { "time" : 0.0, "repeat" : false, "action" : "sound", "options" : [ "/sfx/npc/boss/tentacleboss_tentacle_burst.ogg" ] },
+    { "time" : 0.0, "repeat" : false, "action" : "loop", "count" : 8, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "animated", "animation" : "/animations/dust2/dust2.animation", "size" : 1.0,
+          "timeToLive" : 0.6, "layer" : "front",
+          "initialVelocity" : [0, 3], "finalVelocity" : [0, 1], "approach" : [6, 6],
+          "variance" : { "position" : [0.3, 1.2], "initialVelocity" : [7, 4], "rotation" : 180, "angularVelocity" : 200 }
+      } }
+    ] },
+    { "time" : 0.3, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "animated", "animation" : "/animations/shards/tentacleshard.animation", "size" : 0.7,
+        "timeToLive" : 0.6, "fade" : 0.6, "layer" : "front",
+        "position" : [3, 0], "initialVelocity" : [0, 4], "finalVelocity" : [0, -30], "approach" : [3, 30],
+        "variance" : { "position" : [3, 0.8], "initialVelocity" : [6, 4], "rotation" : 180, "angularVelocity" : 240 }
+    } }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

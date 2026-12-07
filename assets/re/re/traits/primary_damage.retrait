@@ -1,0 +1,10 @@
+{
+  // SPEC common: "Primary Damage +30%". Basic and charged attacks (stat primaryDamage).
+  "id" : "primary_damage",
+  "name" : "Honed Edge",
+  "description" : "Primary attack damage +30%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/primary_damage.png",
+  "stats" : { "primaryDamage" : 0.3 }
+}

@@ -1,0 +1,12 @@
+{
+  // SPEC uncommon: "Hit enemies are marked and emit light for 5 seconds".
+  "id" : "mark",
+  "name" : "Beacon",
+  "description" : "Hit enemies are marked and emit light for 5 seconds.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/mark.png",
+  "onHit" : [
+    { "type" : "statusEffect", "effect" : "re_trait_mark", "duration" : 5 }
+  ]
+}

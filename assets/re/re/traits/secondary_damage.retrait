@@ -1,0 +1,10 @@
+{
+  // SPEC common: "Secondary (Energy Ability) Damage +50%" (stat secondaryDamage).
+  "id" : "secondary_damage",
+  "name" : "Focused Power",
+  "description" : "Secondary (energy ability) damage +50%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/secondary_damage.png",
+  "stats" : { "secondaryDamage" : 0.5 }
+}

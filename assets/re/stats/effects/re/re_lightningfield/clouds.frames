@@ -1,0 +1,11 @@
+{
+  "frameGrid" : {
+    "size" : [72, 24],
+    "dimensions" : [4, 3],
+    "names" : [
+      [ "form.1", "form.2", "form.3", "form.4" ],
+      [ "loop.1", "loop.2", "loop.3", "loop.4" ],
+      [ "fade.1", "fade.2", "fade.3", "fade.4" ]
+    ]
+  }
+}

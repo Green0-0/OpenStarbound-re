@@ -198,7 +198,9 @@ void MerchantPane::buildItemList() {
 
   auto itemDatabase = Root::singleton().itemDatabase();
   filter(m_itemList, [&](Json const& itemConfig) {
-      if (!itemDatabase->hasItem(ItemDescriptor(itemConfig.get("item")).name()))
+      // "item" is absent when the merchant script's root.createItem returned nil
+      // (item removed by re limbo, doc/combat/limbo.md)
+      if (!itemDatabase->hasItem(ItemDescriptor(itemConfig.get("item", Json())).name()))
         return false;
 
       if (auto prerequisite = itemConfig.optString("prerequisiteQuest")) {

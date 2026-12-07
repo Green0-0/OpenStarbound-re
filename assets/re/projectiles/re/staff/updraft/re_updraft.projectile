@@ -1,0 +1,45 @@
+{
+  // Updraft (wind staff secondary), the gust under the caster: a column of rising wind
+  // (fired straight up; the sprite's +x is "up", base at the frame centre) that hits every
+  // enemy in it once and throws it up and away. The caster's own launch is done by the ability.
+  // HITBOX (generate_sprites.py: updraft): 6.5 blocks wide, from 1 block below the base to
+  // 6.5 blocks above it.
+  "projectileName" : "re_updraft",
+  "image" : "updraft.png",
+  "frameNumber" : 6,
+  "animationCycle" : 0.36,
+  "animationLoops" : false,
+  "timeToLive" : 0.36,
+  "fullbright" : true,
+  "pointLight" : false,
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "power" : 4,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  // radial; actors turn it into a 45 degree hop up and away from the column
+  "knockback" : 36,
+  "damageKind" : "default",
+  "damagePoly" : [ [-8, -26], [52, -22], [52, 22], [-8, 26] ],
+
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/staff/re_staffbehaviors.lua" ],
+    "behaviors" : [ { "type" : "anchor" } ]
+  },
+
+  // particle positions are rotated with the projectile (+x = up), velocities are world space
+  "periodicActions" : [
+    { "time" : 0.0, "repeat" : false, "action" : "loop", "count" : 10, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "animated", "animation" : "/animations/dust2/dust2.animation", "size" : 1.0,
+          "timeToLive" : 0.6, "layer" : "front",
+          "initialVelocity" : [0, 6], "finalVelocity" : [0, 14], "approach" : [12, 20],
+          "variance" : { "position" : [0.4, 3.0], "initialVelocity" : [9, 5], "rotation" : 180, "angularVelocity" : 240 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

@@ -4,6 +4,7 @@
 #include "StarRoot.hpp"
 #include "StarJson.hpp"
 #include "StarJsonExtra.hpp"
+#include "StarItemDatabase.hpp"
 
 namespace Star {
 
@@ -27,7 +28,10 @@ QuestTemplate::QuestTemplate(Json const& config) {
   for (auto options : config.getArray("rewards", {})) {
     List<ItemDescriptor> rewardOption;
     for (auto entry : options.iterateArray()) {
-      rewardOption.append(ItemDescriptor(entry));
+      ItemDescriptor reward(entry);
+      // re limbo (doc/combat/limbo.md): removed items are not rewarded
+      if (!Root::singleton().itemDatabase()->isRemovedItem(reward.name()))
+        rewardOption.append(std::move(reward));
     }
     rewards.append(rewardOption);
   }

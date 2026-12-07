@@ -1,0 +1,41 @@
+{
+  // Lightning Field strike (secondary of re_test_stormhammer): a bolt from the sky that
+  // ends at the projectile position. Spawned by lightningfield.lua on top of an enemy
+  // the weapon just hit, with sourceData.only = that enemy and noProc, so it is exactly
+  // one extra hit on that enemy and never triggers itself.
+  // The damage poly (1.5 block radius) is live from the first tick; the sprite is 18
+  // blocks tall with the bolt in its upper half.
+  "projectileName" : "re_lightningstrike",
+  "image" : "lightningstrike.png",
+  "frameNumber" : 4,
+  "animationCycle" : 0.2,
+  "animationLoops" : false,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [110, 150, 235],
+  "orientationLocked" : true,
+  "physics" : "illusion",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 0.2,
+  "power" : 5,
+  "knockback" : 0,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "damageKind" : "electric",
+  "damagePoly" : [ [-12, 0], [-8.5, -8.5], [0, -12], [8.5, -8.5], [12, 0], [8.5, 8.5], [0, 12], [-8.5, 8.5] ],
+  "periodicActions" : [
+    { "time" : 0, "repeat" : false, "action" : "sound", "options" : [ "/sfx/gun/lightningcoil1.ogg", "/sfx/gun/lightningcoil2.ogg", "/sfx/gun/lightningcoil3.ogg" ] },
+    { "time" : 0, "repeat" : false, "action" : "loop", "count" : 6, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "ember", "size" : 1.5, "color" : [190, 226, 255, 255], "fullbright" : true,
+          "light" : [50, 80, 130], "timeToLive" : 0.35, "destructionAction" : "shrink", "destructionTime" : 0.25,
+          "initialVelocity" : [0, 4], "finalVelocity" : [0, -20], "approach" : [6, 30],
+          "variance" : { "initialVelocity" : [10, 8], "timeToLive" : 0.15 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

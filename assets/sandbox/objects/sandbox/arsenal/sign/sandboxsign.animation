@@ -1,0 +1,14 @@
+{
+  "animatedParts": {
+    "parts": {
+      "sign": {
+        "properties": {
+          "centered": true,
+          "fullbright": true,
+          "zLevel": 0,
+          "image": "<partImage>"
+        }
+      }
+    }
+  }
+}

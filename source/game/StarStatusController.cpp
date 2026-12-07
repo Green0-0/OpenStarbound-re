@@ -50,7 +50,25 @@ StatusController::StatusController(Json const& config) : m_statCollection(config
   m_environmentStatusEffectUpdateTimer = GameTimer(config.getFloat("environmentStatusEffectUpdateTimer", 0.15f));
 
   m_primaryAnimationConfig = config.optString("primaryAnimationConfig");
-  m_primaryScript.setScripts(jsonToStringList(config.get("primaryScriptSources", JsonArray())));
+  auto primaryScriptSources = jsonToStringList(config.get("primaryScriptSources", JsonArray()));
+  {
+    // Global primary script hooks: scripts listed in the optional asset
+    // /re/statushooks.config are loaded after the entity's own primary scripts
+    // (in the same lua context) for every status controller.  The asset
+    // system caches the config and drops it again on reload.
+    static String const StatusHooksConfig = "/re/statushooks.config";
+    auto assets = Root::singleton().assets();
+    if (assets->assetExists(StatusHooksConfig)) {
+      for (auto const& hookScript : assets->json(StatusHooksConfig).getArray("primaryScriptSources", JsonArray())) {
+        if (!hookScript.isType(Json::Type::String))
+          continue;
+        String script = hookScript.toString();
+        if (!primaryScriptSources.contains(script) && assets->assetExists(script))
+          primaryScriptSources.append(std::move(script));
+      }
+    }
+  }
+  m_primaryScript.setScripts(primaryScriptSources);
   m_primaryScript.setUpdateDelta(config.getUInt("primaryScriptDelta", 1));
 
   uint64_t keepDamageSteps = config.getUInt("keepDamageNotificationSteps", 120);

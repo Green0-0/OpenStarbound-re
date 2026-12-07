@@ -1,0 +1,20 @@
+{
+  "projectileName" : "sbtest_bouncer",
+  "image" : "/projectiles/guns/bullets/standardbullet/standardbullet.png",
+  "physics" : "laser",
+  "movementSettings" : {
+    "stopOnFirstBounce" : false,
+    "bounceFactor" : 1.0
+  },
+  "animationCycle" : 0.25,
+  "frameNumber" : 1,
+  "damageKind" : "standardbullet",
+  "damageType" : "IgnoresDef",
+  "pointLight" : false,
+  "flippable" : true,
+  "power" : 10.0,
+  "speed" : 40,
+  "timeToLive" : 4,
+  "bounces" : 1,
+  "knockback" : 0
+}

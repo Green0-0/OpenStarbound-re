@@ -1,0 +1,10 @@
+{
+  "name" : "re_overhaul",
+  "friendlyName" : "OpenStarbound-re overhaul content",
+  "description" : "Combat and movement overhaul: re-weapon framework, traits, movement tuning. See doc/combat/DESIGN.md.",
+  "author" : "OpenStarbound-re",
+  "version" : "0.1",
+  "priority" : 500,
+  "requires" : ["base"],
+  "includes" : ["opensb_base"]
+}

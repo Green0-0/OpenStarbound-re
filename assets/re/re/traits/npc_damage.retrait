@@ -1,0 +1,13 @@
+{
+  // SPEC common: "Damage Against Hostile NPC/Bandit +40%". Any NPC the weapon can damage is
+  // hostile by definition (target type "npc").
+  "id" : "npc_damage",
+  "name" : "Bandit Hunter",
+  "description" : "Damage against hostile NPCs and bandits +40%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/npc_damage.png",
+  "target" : [
+    { "type" : "targetType", "is" : "npc", "multiplier" : 1.4 }
+  ]
+}

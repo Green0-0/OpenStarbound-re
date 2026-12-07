@@ -5,6 +5,7 @@
 #include "StarLogging.hpp"
 #include "StarColor.hpp"
 #include "StarWorld.hpp"
+#include "StarProjectile.hpp"
 
 namespace Star {
 
@@ -77,6 +78,18 @@ void DamageManager::update(float dt) {
   }
 
   m_world->forAllEntities([&](EntityPtr const& causingEntity) {
+    // Projectiles with counted piercing ("pierceCount") can only hit a limited
+    // number of entities, even when several are touched within one tick.  For
+    // every other entity hitCapacity is unset and nothing changes.
+    Maybe<size_t> hitCapacity;
+    Vec2F hitOrderOrigin;
+    if (causingEntity->entityType() == EntityType::Projectile) {
+      if (auto projectile = as<Projectile>(causingEntity)) {
+        hitCapacity = projectile->remainingHitCapacity();
+        hitOrderOrigin = projectile->hitOrderOrigin();
+      }
+    }
+
     for (auto& damageSource : causingEntity->damageSources()) {
       if (damageSource.trackSourceEntity)
         damageSource.translate(causingEntity->position());
@@ -86,9 +99,30 @@ void DamageManager::update(float dt) {
       else if (auto line = damageSource.damageArea.ptr<Line2F>())
         SpatialLogger::logLine("world", *line, Color::Orange.toRgba());
 
-      for (auto const& hitResultPair : queryHit(damageSource, causingEntity->entityId())) {
+      auto hitResults = queryHit(damageSource, causingEntity->entityId());
+      if (hitCapacity && hitResults.size() > 1) {
+        // nearest first, so that the entities hit are the first ones in the
+        // projectile's path
+        auto geometry = m_world->geometry();
+        auto hitDistance = [&](pair<EntityId, HitType> const& hit) {
+          auto entity = m_world->entity(hit.first);
+          return entity ? geometry.diff(entity->position(), hitOrderOrigin).magnitudeSquared() : 0.0f;
+        };
+        std::stable_sort(hitResults.begin(), hitResults.end(), [&](auto const& a, auto const& b) {
+            return hitDistance(a) < hitDistance(b);
+          });
+      }
+
+      for (auto const& hitResultPair : hitResults) {
         auto targetEntity = m_world->entity(hitResultPair.first);
         if (!isAuthoritative(causingEntity, targetEntity))
+          continue;
+
+        // Passive and environment entities never use up a pierce (see
+        // Projectile::hitOther).
+        auto targetTeamType = targetEntity->getTeam().type;
+        bool usesHitCapacity = hitCapacity && targetTeamType != TeamType::Passive && targetTeamType != TeamType::Environment;
+        if (usesHitCapacity && *hitCapacity == 0)
           continue;
 
         auto& eventList = m_recentEntityDamages[hitResultPair.first];
@@ -105,6 +139,9 @@ void DamageManager::update(float dt) {
           }
         }
         if (allowDamage) {
+          if (usesHitCapacity)
+            --*hitCapacity;
+
           float timeout = damageSource.damageRepeatTimeout.value(DefaultDamageTimeout);
           if (damageSource.damageRepeatGroup)
             eventList.append({*damageSource.damageRepeatGroup, timeout});
@@ -114,6 +151,8 @@ void DamageManager::update(float dt) {
           auto damageRequest = DamageRequest(hitResultPair.second, damageSource.damageType, damageSource.damage,
               damageSource.knockbackMomentum(m_world->geometry(), targetEntity->position()),
               damageSource.sourceEntityId, damageSource.damageSourceKind, damageSource.statusEffects);
+          damageRequest.sourceData = damageSource.sourceData;
+          damageRequest.sourcePosition = causingEntity->position();
           addHitRequest({causingEntity->entityId(), targetEntity->entityId(), damageRequest});
 
           if (damageSource.damageType != NoDamage)

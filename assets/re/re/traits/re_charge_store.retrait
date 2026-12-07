@@ -1,0 +1,20 @@
+{
+  "id": "re_charge_store",
+  "name": "Stored Charge",
+  "description": "The charge is stored when it is interrupted or cancelled: the next charge resumes from it. Stored charge does not decay.",
+  "rarity": "rare",
+  "categories": [
+    "melee",
+    "staff"
+  ],
+  "icon": "/re/traits/icons_projectile/re_charge_store.png",
+  "script": "/re/traits/re_charge_store.lua",
+  "animationScript": "/re/traits/re_charge_store.draw.lua",
+  "config": {
+    "color": [
+      120,
+      200,
+      255
+    ]
+  }
+}

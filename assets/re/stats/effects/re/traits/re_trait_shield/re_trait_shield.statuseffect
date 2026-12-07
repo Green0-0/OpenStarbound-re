@@ -1,0 +1,18 @@
+{
+  // Visual of the shield traits (kill_shield, hit_shield; helper /re/traits/shield.lua).
+  // The shield itself is the vanilla "damageAbsorption" resource: player_primary.lua takes
+  // incoming damage from it before health. This effect only shows it: a cyan outline whose
+  // strength follows the pool, a soft light and sparkles. It keeps itself alive while the
+  // pool is positive and ends with a short flicker when the pool is used up.
+  "name" : "re_trait_shield",
+  "effectConfig" : {
+    "fullFraction" : 0.5,          // pool (fraction of max health) at which the outline is strongest
+    "breakTime" : 0.25,
+    "borderColor" : "59c8ff",
+    "minAlpha" : 96,
+    "maxAlpha" : 224
+  },
+  "defaultDuration" : 5,
+  "scripts" : [ "re_trait_shield.lua" ],
+  "animationConfig" : "re_trait_shield.animation"
+}

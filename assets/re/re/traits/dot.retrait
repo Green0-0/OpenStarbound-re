@@ -1,0 +1,14 @@
+{
+  // SPEC uncommon: "All attacks inflict DOT equal to 30% of attack damage over 5 seconds.
+  // Stacks." Every hit adds its own instance: 10 ticks, one every 0.5 s, 3% of the hit each.
+  // Ticks ignore armour, are attributed to the attacker and never trigger on-hit traits.
+  "id" : "dot",
+  "name" : "Festering Wounds",
+  "description" : "All attacks inflict damage over time equal to 30% of the hit over 5 seconds. Stacks.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/dot.png",
+  "onHit" : [
+    { "type" : "dot", "fraction" : 0.3, "duration" : 5, "interval" : 0.5, "tag" : "dot" }
+  ]
+}

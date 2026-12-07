@@ -1,0 +1,14 @@
+{
+  // SPEC rare: "Upon being hit for the first time, enemies receive fear and will run away for 2
+  // seconds". Once per enemy and weapon; monsters and NPCs only, bosses are immune.
+  "id" : "fear",
+  "name" : "Dread",
+  "description" : "The first time an enemy is hit it is struck with fear and runs away for 2 seconds. Ineffective on bosses.",
+  "rarity" : "rare",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/fear.png",
+  "targetScript" : "/re/traits/fear.target.lua",
+  "onHit" : [
+    { "type" : "trait_fear", "effect" : "re_trait_fear", "duration" : 2, "bossImmune" : true, "targetTypes" : ["creature", "npc"] }
+  ]
+}

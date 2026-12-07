@@ -1,0 +1,11 @@
+{
+  // SPEC uncommon: "Upon defeating an enemy, heal 20% of HP" (any kill by this weapon).
+  "id" : "kill_heal",
+  "name" : "Victory Rush",
+  "description" : "Defeating an enemy heals you for 20% of your max health.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/kill_heal.png",
+  "script" : "/re/traits/kill_heal.lua",
+  "config" : { "fraction" : 0.2 }
+}

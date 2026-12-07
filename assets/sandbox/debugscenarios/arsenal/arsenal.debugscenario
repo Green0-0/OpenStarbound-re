@@ -1,0 +1,47 @@
+{
+  "id": "arsenal",
+  "name": "Arsenal & Movement Lab",
+  "description": "Hands-on lab for the new combat and movement systems. HUB: racks with every re-weapon (enumerated at runtime, by category), the trait bench, a card dispenser listing every registered trait (named cards, random cards, extractors), a debug trait editor for the held weapon, the weapon debug console (refill, infinite energy / ammo, live weapon state, level, god mode) and the enemy spawner for the isolated ARENA behind the airlock. TRAINING RANGE (left): dummies at 3 / 10 / 20 / 30 tiles, creature / NPC / boss / 1-HP and elemental-weakness dummies, a cluster of five, wall cover tests and an attacking dummy with a configurable cadence. Every dummy shows DPS, last hit and peak on its board; the range console lists totals. MOVEMENT COURSE (below, drop through the hatch): sprint strip, jump ruler, gap series, coyote ledge, jump buffer strip, corner correction slabs, slopes, platforms, water and a fall tower, with a live movement HUD and a tuning panel that overrides the player's movement parameters and prints a player.config.patch snippet. Keys: F5 weapon console, F6 movement tuning, F7 movement HUD, F8 teleport, F9 range readouts. You are NOT an admin here (admins take no damage): casual difficulty, no item loss, you respawn in the hub; god mode is a toggle in the weapon console.",
+  "category": "Combat",
+  "order": 30,
+  "icon": "/debugscenarios/arsenal/icon.png",
+  "player": {
+    "mode": "temporary",
+    "species": "human",
+    "admin": false,
+    "invulnerable": false,
+    "difficulty": "casual",
+    "name": "Arsenal Tester"
+  },
+  "universe": {
+    "persistent": false
+  },
+  "world": {
+    "type": "instance",
+    "name": "sandbox_arsenal",
+    "spawn": [
+      103.5,
+      343
+    ]
+  },
+  "scripts": [
+    "/debugscenarios/arsenal/arsenal.lua"
+  ],
+  "hud": true,
+  "config": {
+    "layoutFile": "/dungeons/sandbox/arsenal/sandbox_arsenal_layout.json",
+    "keys": {
+      "weaponconsole": "F5",
+      "movement": "F6",
+      "movehud": "F7",
+      "teleport": "F8",
+      "range": "F9"
+    },
+    "autoHud": true,
+    "starterItems": [
+      "re_ref_sword",
+      "re_ref_staff",
+      "re_ref_gun"
+    ]
+  }
+}

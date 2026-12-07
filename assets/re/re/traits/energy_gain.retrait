@@ -1,0 +1,10 @@
+{
+  // SPEC common: "Energy Gain +30%" (stat energyGain: energy granted by hits).
+  "id" : "energy_gain",
+  "name" : "Conductive",
+  "description" : "Energy gained from hitting enemies +30%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/energy_gain.png",
+  "stats" : { "energyGain" : 0.3 }
+}

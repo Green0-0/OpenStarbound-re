@@ -1,0 +1,11 @@
+{
+  // Reference trait 1/3: purely declarative stat trait. "hidden" keeps reference traits
+  // out of random trait card rolls (reTraits.candidates).
+  "id" : "re_ref_power",
+  "name" : "Reference: Power",
+  "description" : "Primary damage +30%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "hidden" : true,
+  "stats" : { "primaryDamage" : 0.3 }
+}

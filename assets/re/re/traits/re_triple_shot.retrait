@@ -1,0 +1,17 @@
+{
+  "id": "re_triple_shot",
+  "name": "Triple Shot",
+  "description": "Fires three times in a shotgun arc. Damage of each projectile -50%.",
+  "rarity": "rare",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_triple_shot.png",
+  "script": "/re/traits/re_triple_shot.lua",
+  "config": {
+    "count": 3,
+    "arcStep": 0.12,
+    "damageMultiplier": 0.5
+  }
+}

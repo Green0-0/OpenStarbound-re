@@ -1,0 +1,15 @@
+{
+  // SPEC common: "[Per element] Anti-Element Effectiveness +50%" (ice).
+  // Interpretation: an enemy is attuned to an element when its iceResistance stat is positive
+  // (vanilla elemental monsters and the elemental guardians have +0.5 against their own element).
+  // All damage of the weapon against such a target is multiplied by 1.5, whatever its own element.
+  "id" : "anti_ice",
+  "name" : "Frostbane",
+  "description" : "Anti-Ice effectiveness +50%: +50% damage against ice-attuned enemies (enemies that resist ice damage).",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/anti_ice.png",
+  "target" : [
+    { "type" : "stat", "stat" : "iceResistance", "above" : 0, "multiplier" : 1.5 }
+  ]
+}

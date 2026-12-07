@@ -1,0 +1,12 @@
+{
+  // SPEC common: "Damage Against Creatures +40%". Creatures = monsters (target type "creature").
+  "id" : "creature_damage",
+  "name" : "Beast Slayer",
+  "description" : "Damage against creatures +40%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/creature_damage.png",
+  "target" : [
+    { "type" : "targetType", "is" : "creature", "multiplier" : 1.4 }
+  ]
+}

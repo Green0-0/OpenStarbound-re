@@ -1,0 +1,50 @@
+{
+  // Ammo pickup dropped by gun hits (ReWeapon:dropAmmo). Pops out of the enemy, settles on
+  // the ground, magnetizes to its owner and messages the owner's weapon ("re.ammoPickup").
+  // Behaviour: /projectiles/re/reammopickup.lua, tuning: /re/combat.config:pickup,
+  // protocol: doc/combat/framework.md section 12. Sprite: generate_ammopickup.py.
+  "projectileName" : "re_ammopickup",
+  "image" : "ammopickup.png",
+  // 2 windup frames (pop), 6 loop frames (pulse), 4 winddown frames (expiry fade: the engine
+  // plays them over the last winddownFrames * animationCycle / frameNumber = 0.48 s)
+  "frameNumber" : 6,
+  "windupFrames" : 2,
+  "winddownFrames" : 4,
+  "animationCycle" : 0.72,
+  "animationLoops" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [120, 96, 40],
+  "speed" : 0,
+  "timeToLive" : 20,
+  "power" : 0,
+  "damageType" : "NoDamage",
+  "damageKind" : "default",
+  "onlyHitTerrain" : true,
+  "bounces" : -1,
+  "orientationLocked" : true,
+  "physics" : "default",
+  "movementSettings" : {
+    "gravityMultiplier" : 0.8,
+    "bounceFactor" : 0.3,
+    "stopOnFirstBounce" : false,
+    "ignorePlatformCollision" : false,
+    "groundFriction" : 20,
+    "airFriction" : 1.2,
+    "collisionPoly" : [ [-0.25, -0.375], [0.25, -0.375], [0.25, 0.25], [-0.25, 0.25] ]
+  },
+  // readable from a distance: a small twinkle now and then
+  "periodicActions" : [
+    { "time" : 0.9, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "ember", "size" : 1.0, "color" : [255, 240, 170, 255], "fullbright" : true,
+        "position" : [0, 0.25], "initialVelocity" : [0, 2.5], "finalVelocity" : [0, 0.5], "approach" : [4, 4],
+        "timeToLive" : 0.35, "destructionAction" : "shrink", "destructionTime" : 0.25, "layer" : "front",
+        "variance" : { "position" : [0.35, 0.2], "initialVelocity" : [1.2, 1], "timeToLive" : 0.1 }
+    } }
+  ],
+  // expiry is the winddown fade only; the collect flash is spawned by the script
+  "actionOnReap" : [ ],
+
+  "scripts" : [ "/projectiles/re/reammopickup.lua" ],
+  "scriptDelta" : 1
+}

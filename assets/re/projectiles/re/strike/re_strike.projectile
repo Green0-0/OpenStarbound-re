@@ -1,0 +1,17 @@
+{
+  // Invisible instant area hit used by ReWeapon:strike (chain hits, on-hit explosions,
+  // procs). Radius 1 block at scale 1: the pipeline sets "scale" to the wanted radius.
+  "projectileName" : "re_strike",
+  "image" : "strike.png",
+  "frameNumber" : 1,
+  "animationCycle" : 1,
+  "speed" : 0,
+  "timeToLive" : 0.1,
+  "power" : 0,
+  "damageKind" : "default",
+  "pierceCount" : -1,
+  "pointLight" : false,
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "damagePoly" : [ [-8, 0], [-5.7, -5.7], [0, -8], [5.7, -5.7], [8, 0], [5.7, 5.7], [0, 8], [-5.7, 5.7] ]
+}

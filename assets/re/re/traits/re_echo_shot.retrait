@@ -1,0 +1,16 @@
+{
+  "id": "re_echo_shot",
+  "name": "Echo Shot",
+  "description": "Every projectile fires again from the same position and direction after 0.2 seconds. Damage of all projectiles -40%.",
+  "rarity": "rare",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_echo_shot.png",
+  "script": "/re/traits/re_echo_shot.lua",
+  "config": {
+    "delay": 0.2,
+    "damageMultiplier": 0.6
+  }
+}

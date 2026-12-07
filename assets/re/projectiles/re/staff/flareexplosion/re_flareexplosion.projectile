@@ -1,0 +1,29 @@
+{
+  // Explosion of the Flare Bomb (child projectile: inherits the bomb's damageSourceData and
+  // scale, so it is a hit of the same cast). Vanilla fire explosion art (80 px frames, the
+  // blast fills a 37 px radius) at scale 0.85: radius 31.5 px = 3.9 blocks, same as the poly.
+  // Each entity is hit once (counted piercing without a repeat timeout).
+  "projectileName" : "re_flareexplosion",
+  "image" : "/projectiles/explosions/regularexplosion2/fireexplosion.png",
+  "frameNumber" : 6,
+  "animationCycle" : 0.3,
+  "animationLoops" : false,
+  "timeToLive" : 0.3,
+  "scale" : 0.85,
+  "orientationLocked" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [200, 110, 40],
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "power" : 5,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "knockback" : 25,
+  "damageKind" : "fireplasma",
+  "damagePoly" : [ [-37, 0], [-26, -26], [0, -37], [26, -26], [37, 0], [26, 26], [0, 37], [-26, 26] ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

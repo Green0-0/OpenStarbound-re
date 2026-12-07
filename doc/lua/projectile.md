@@ -65,3 +65,67 @@ Immediately performs the specified action. Action should be specified in a forma
 #### 'void' projectile.setReferenceVelocity(Maybe<`Vec2F`> velocity)
 
 Sets the projectile's reference velocity (a base velocity to which movement is relative)
+
+
+---
+
+#### `int` projectile.pierceCount()
+
+Returns how many more (non passive) entities the projectile can pass through before the next hit stops it. `-1` means infinite. For projectiles without a `pierceCount` (legacy rules) this is `-1` when `piercing` is `true` and `0` otherwise. See `doc/combat/engine.md`.
+
+---
+
+#### `void` projectile.setPierceCount(`int` pierceCount)
+
+Sets the number of remaining pierces (negative = infinite) and switches the projectile to counted piercing if it was using the legacy `piercing` flag.
+
+---
+
+#### `float` projectile.scale()
+
+Returns the projectile's size multiplier (config / parameter `scale`, default `1`).
+
+---
+
+#### `void` projectile.setScale(`float` scale)
+
+Sets the projectile's size multiplier (minimum 0.01). Scales the sprite, damage poly, physics collision poly, light, bound box, status effect area and the offsets of `projectile` / `particle` actions. Networked to slaves.
+
+---
+
+#### `Json` projectile.sourceData()
+
+Returns the projectile's `damageSourceData` (the `sourceData` of the damage sources it produces), or `nil`.
+
+---
+
+#### `void` projectile.setSourceData(`Json` sourceData)
+
+Replaces the projectile's `damageSourceData`. Networked to slaves.
+
+---
+
+#### `unsigned` projectile.hitCount()
+
+Returns how many times this projectile has hit an entity so far (every call of the `hit` script callback counts, including hits on passive entities).
+
+---
+
+#### `int` projectile.bounces()
+
+Returns the remaining number of tile bounces (negative = infinite).
+
+---
+
+#### `void` projectile.setBounces(`int` bounces)
+
+Sets the remaining number of tile bounces (negative = infinite). The projectile's movement settings need a `bounceFactor` for it to actually bounce.
+
+---
+
+### Script callbacks
+
+Besides `init()`, `update(dt)`, `uninit()`, `destroy()` and `shouldDestroy()`, the engine calls (master only):
+
+* `hit(EntityId entityId, DamageRequest damageRequest)`: the projectile hit an entity. `damageRequest` is the request sent to the target (`damage`, `damageType`, `hitType`, `knockbackMomentum`, `sourceEntityId`, `damageSourceKind`, `statusEffects`, `sourceData`, `sourcePosition`). Called after the pierce count was updated, so `projectile.pierceCount()` is the number of pierces left after this hit.
+* `bounce()`: the projectile collided with a tile and had bounces left.

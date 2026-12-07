@@ -1,0 +1,21 @@
+{
+  // Reference trait 3/3: behaviour trait with a weapon-side script and a client draw
+  // handler. A wisp orbits the holder; every Nth enemy hit it strikes the target.
+  "id" : "re_ref_wisp",
+  "name" : "Reference: Wisp",
+  "description" : "A wisp orbits you. Every 4th hit it strikes the target for 40% of that hit.",
+  "rarity" : "rare",
+  "categories" : ["melee", "staff", "gun"],
+  "hidden" : true,
+  "script" : "/re/traits/re_ref_wisp.lua",
+  "animationScript" : "/re/traits/re_ref_wisp.draw.lua",
+  "config" : {
+    "hitsPerStrike" : 4,
+    "damageFraction" : 0.4,
+    "strikeRadius" : 1.5,
+    "orbitRadius" : 2.25,
+    "orbitSpeed" : 2.6,
+    "image" : "/projectiles/re/refbolt/refbolt.png",
+    "lightColor" : [50, 110, 170]
+  }
+}

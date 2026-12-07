@@ -1,0 +1,141 @@
+{
+  // Fire staff: Flare Bomb (charged) + Ember Ring (secondary).
+  //
+  // Test staff of the re-combat framework (doc/combat/framework.md). No basic attack: hold
+  // to charge (cannot move, a hit interrupts, air freeze once per airtime: all by the core),
+  // release at full to cast from the orb in the aim direction. Mid-range on purpose.
+  //
+  // Numbers (energy gain is 5/s of base cycle time, so a cast that connects pays
+  // 5 * (charge + release) energy):
+  //   Flare Bomb   charge 1.2 s + release 0.4 s = 1.6 s cycle -> 10 dps * 1.6 * 1.2 = 19.2 damage:
+  //                the bomb carries 40% (7.68, direct hit only), its explosion 60% (11.52, radius
+  //                3.9 blocks). Slowest charge of the four: it is the only area burst. Stops
+  //                after 16.5 blocks. hitSlots 2 (direct hit + explosion): 4 energy each.
+  //   Ember Ring   35 of 100 energy (about 5 connecting casts, 8 s): the panic button has to
+  //                be there when something reaches you mid-charge, and the gauge holds almost
+  //                three. 9 damage, up to +60% at point blank (-12% per block), +60% of the
+  //                hit again as a 3 s burn, strong knockback. Radius 5.5 blocks.
+  "itemName" : "re_test_firestaff",
+  "price" : 600,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "Lobs a fireball that brakes and bursts. Its ember ring scorches whatever got too close.",
+  "shortdescription" : "Test Fire Staff",
+  "category" : "staff",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "staff"],
+  "tooltipKind" : "reweapon",
+
+  // handle + crown + stone flattened by /projectiles/re/staff/generate_sprites.py
+  "inventoryIcon" : "/items/active/reweapons/test/staff/art/firestaff.png",
+
+  // vanilla generated-staff animation: parts handle / crown / stone / chargeEffect, state
+  // type "charge" (idle, charge, spark, charged, discharge), sounds "<element>charge" etc.
+  "animation" : "/items/active/weapons/staff/generated/generatedstaff.animation",
+  "animationParts" : {
+    "handle" : "/items/active/weapons/staff/generated/handle/9.png",
+    "crown" : "/items/active/weapons/staff/generated/crown/1.png",
+    "stone" : "/items/active/weapons/staff/generated/stone/fire.png",
+    "chargeEffect" : "/items/active/weapons/staff/generated/glow/fire.png"
+  },
+  "animationCustom" : {
+    // the vanilla glow grows over 13 frames: stretch it over exactly the charge time, so the
+    // orb is full when the bar is (the core then switches to "spark" -> "charged")
+    "animatedParts" : { "stateTypes" : { "charge" : { "states" : { "charge" : { "cycle" : 1.2 } } } } },
+    "lights" : { "glow" : { "color" : [70, 28, 10] } },
+    "particleEmitters" : {
+      "castburst" : {
+        "active" : false, "transformationGroups" : ["weapon"],
+        "emissionRate" : 1, "burstCount" : 10,
+        "offsetRegion" : [-0.35, 1.35, 0.35, 2.05],
+        "particles" : [
+          { "particle" : "fireswoosh1" },
+          { "particle" : "fireswoosh2" },
+          { "particle" : "fireswoosh3" }
+        ]
+      }
+    },
+    "sounds" : {
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ],
+      "swing" : [ "/sfx/melee/charge_full_swing1.ogg", "/sfx/melee/charge_full_swing2.ogg" ],
+      "ringcast" : [ "/sfx/gun/fireblast.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "staff",
+    "element" : "fire",
+    "baseDps" : 10,
+    "energyMax" : 100,
+    "sprite" : "/items/active/reweapons/test/staff/art/firestaff.png",
+    // the orb, in item space (stone part: 1.19 blocks above the sprite centre + part offset 0.5);
+    // spellcast.lua rotates it with the stance, so spells leave from the orb as drawn
+    "muzzleOffset" : [0, 1.7],
+    "aimOffset" : 0,
+    "transformationGroups" : { "weapon" : { } },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : 0, "twoHanded" : false, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // charging: staff raised in front, fixed pose (the aim only decides the facing)
+      "charge" : { "armRotation" : 20, "weaponRotation" : -20, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "charged" : { "armRotation" : 30, "weaponRotation" : -15, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // release: the staff snaps down along the aim line, orb first
+      "cast" : { "duration" : 0.18, "armRotation" : -5, "weaponRotation" : -80, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "recover" : { "duration" : 0.22, "armRotation" : -45, "weaponRotation" : -30, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // secondary: "swings the staff" (abilities/staff/staffswing.lua)
+      "windup" : { "duration" : 0.08, "armRotation" : 65, "weaponRotation" : -5, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "swing" : { "duration" : 0.15, "armRotation" : -50, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : false }
+    },
+
+    "abilities" : {
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/staff/spellcast.lua",
+        "name" : "Flare Bomb",
+        "charge" : {
+          "time" : 1.2,
+          "sound" : "<elementalType>charge",
+          "fullSound" : "<elementalType>fullcharge",
+          "loopSound" : "<elementalType>chargedloop",
+          "particleEmitter" : "<elementalType>charge",
+          "animationStates" : { "charge" : "charge" },
+          "fullAnimationStates" : { "charge" : "spark" },
+          "endAnimationStates" : { "charge" : "discharge" }
+        },
+        // release sequence only (cast + recover stance); the core adds the charge time
+        "cycleTime" : 0.4,
+        "hitSlots" : 2,
+        "castSound" : "fireactivate",
+        "castEmitter" : "castburst",
+        "glowColor" : [235, 110, 35],
+        "glowIdle" : 0.3,
+        // per projectile: the bomb's direct hit; the explosion is 1.5 x that (re_flarebomb.projectile)
+        "damageShare" : 0.4,
+        "projectile" : { "type" : "re_flarebomb" }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/staff/emberring.lua",
+        "name" : "Ember Ring",
+        "description" : "A ring of fire bursts out from you: knocks enemies back and burns them. Hits harder the closer they are.",
+        "energyCost" : 35,
+        "baseDamage" : 9,
+        "closeBonus" : { "base" : 0.6, "perBlock" : -0.12, "max" : 0.6 },
+        "burn" : { "fraction" : 0.6, "duration" : 3.0, "interval" : 0.5 },
+        "impactSound" : "ringcast",
+        "impactEmitter" : "castburst",
+        // radius 5.5 blocks at scale 1 (damage poly and sprite)
+        "projectile" : { "type" : "re_emberring" }
+      }
+    }
+  }
+}

@@ -22,5 +22,29 @@
       ],
       "musicTrack": "/music/i-was-the-sun.ogg"
     }
+  },
+  {
+    "op": "add",
+    "path": "/sandbox_arsenal",
+    "value": {
+      "primaryDungeon": "sandbox_arsenal",
+      "threatLevel": 6,
+      "gravity": 80,
+      "worldSize": [
+        1000,
+        600
+      ],
+      "dungeonBaseHeight": 383,
+      "dungeonSurfaceHeight": 300,
+      "ambientLightLevel": [
+        190,
+        190,
+        190
+      ],
+      "environmentStatusEffects": [
+        "dontstarve"
+      ],
+      "musicTrack": "/music/i-was-the-sun.ogg"
+    }
   }
 ]

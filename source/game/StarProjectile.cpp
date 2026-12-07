@@ -17,6 +17,7 @@
 #include "StarEntityLuaBindings.hpp"
 #include "StarMovementControllerLuaBindings.hpp"
 #include "StarParticleDatabase.hpp"
+#include "StarLuaGameConverters.hpp"
 
 namespace Star {
 
@@ -142,6 +143,9 @@ Vec2F Projectile::position() const {
 }
 
 RectF Projectile::metaBoundBox() const {
+  float scale = m_scale.get();
+  if (scale > 1.0f)
+    return RectF(m_config->boundBox.min() * scale, m_config->boundBox.max() * scale);
   return m_config->boundBox;
 }
 
@@ -211,10 +215,22 @@ List<DamageSource> Projectile::damageSources() const {
   else
     knockback = knockbackMagnitude;
 
+  // With counted piercing a projectile damages each entity once, unless the
+  // config asks for repeated damage through damageRepeatTimeout (or uses a
+  // shared damageRepeatGroup, which keeps the standard timeout).
+  static float const NoRepeatDamageTimeout = 1.0e6f;
+  Maybe<float> damageRepeatTimeout = m_damageRepeatTimeout;
+  if (m_hitCapacity.get() != LegacyHitRules && !damageRepeatTimeout && !m_damageRepeatGroup)
+    damageRepeatTimeout = NoRepeatDamageTimeout;
+
+  Json sourceData = m_damageSourceData.get();
+  float scale = m_scale.get();
+
   List<DamageSource> res;
   auto addDamageSource = [&](DamageSource::DamageArea damageArea) {
     res.append(DamageSource(m_damageType, damageArea, m_power * m_powerMultiplier, true, m_sourceEntity, sourceTeam,
-        m_damageRepeatGroup, m_damageRepeatTimeout, m_damageKind, statusEffects, knockback, m_rayCheckToSource));
+        m_damageRepeatGroup, damageRepeatTimeout, m_damageKind, statusEffects, knockback, m_rayCheckToSource));
+    res.last().sourceData = sourceData;
   };
 
   Vec2F positionDelta = world()->geometry().diff(m_travelLine.min(), m_travelLine.max());
@@ -225,6 +241,8 @@ List<DamageSource> Projectile::damageSources() const {
 
   if (!m_config->damagePoly.isNull()) {
     PolyF damagePoly = m_config->damagePoly;
+    if (scale != 1.0f)
+      damagePoly.scale(scale);
     if (m_config->flippable) {
       auto angleSide = getAngleSide(m_movementController->rotation(), true);
       if (angleSide.second == Direction::Left)
@@ -241,10 +259,26 @@ List<DamageSource> Projectile::damageSources() const {
   return res;
 }
 
-void Projectile::hitOther(EntityId entity, DamageRequest const&) {
-  if (!m_parameters.getBool("piercing", m_config->piercing)) {
-    auto victimEntity = world()->entity(entity);
-    if (!victimEntity || (victimEntity->getTeam().type != TeamType::Passive && victimEntity->getTeam().type != TeamType::Environment)) {
+void Projectile::hitOther(EntityId entity, DamageRequest const& damageRequest) {
+  ++m_hitCount;
+
+  // Passive and environment entities never stop a projectile and never use up
+  // a pierce.
+  bool stop = false;
+  auto victimEntity = world()->entity(entity);
+  if (!victimEntity || (victimEntity->getTeam().type != TeamType::Passive && victimEntity->getTeam().type != TeamType::Environment)) {
+    auto hitCapacity = m_hitCapacity.get();
+    if (hitCapacity == LegacyHitRules) {
+      stop = !m_legacyPiercing;
+    } else if (hitCapacity != InfiniteHits) {
+      if (hitCapacity > 0)
+        m_hitCapacity.set(--hitCapacity);
+      stop = hitCapacity == 0;
+    }
+  }
+
+  if (stop) {
+    {
       if (victimEntity) {
         if (auto hitPoly = victimEntity->hitPoly()) {
           auto geometry = world()->geometry();
@@ -259,7 +293,7 @@ void Projectile::hitOther(EntityId entity, DamageRequest const&) {
       m_timeToLive = 0.0f;
     }
   }
-  m_scriptComponent.invoke("hit", entity);
+  m_scriptComponent.invoke("hit", entity, damageRequest);
 }
 
 void Projectile::update(float dt, uint64_t) {
@@ -372,6 +406,8 @@ void Projectile::render(RenderCallback* renderCallback) {
 
   String image = strf("{}:{}{}", m_config->image, m_frame, m_imageSuffix);
   Drawable drawable = Drawable::makeImage(image, 1.0f / TilePixels, true, Vec2F());
+  if (m_scale.get() != 1.0f)
+    drawable.scale(m_scale.get());
   drawable.imagePart().addDirectives(m_imageDirectives, true);
   if (m_config->flippable) {
     auto angleSide = getAngleSide(m_movementController->rotation(), true);
@@ -391,7 +427,10 @@ void Projectile::renderLightSources(RenderCallback* renderCallback) {
     if (renderable.is<LightSource>())
       renderCallback->addLightSource(renderable.get<LightSource>());
   }
-  renderCallback->addLightSource({position(), m_config->lightColor.toRgbF(), m_config->lightType, 0.0f, 0.0f, 0.0f});
+  auto lightColor = m_config->lightColor.toRgbF();
+  if (m_scale.get() != 1.0f)
+    lightColor *= m_scale.get();
+  renderCallback->addLightSource({position(), lightColor, m_config->lightType, 0.0f, 0.0f, 0.0f});
 }
 
 Maybe<ChainableJsonMessageResponse> Projectile::receiveMessage(ConnectionId sendingConnection, String const& message, JsonArray const& args) {
@@ -471,7 +510,64 @@ List<PersistentStatusEffect> Projectile::statusEffects() const {
 }
 
 PolyF Projectile::statusEffectArea() const {
+  if (m_scale.get() != 1.0f) {
+    PolyF area = m_config->statusEffectArea;
+    area.scale(m_scale.get());
+    return area;
+  }
   return m_config->statusEffectArea;
+}
+
+int Projectile::pierceCount() const {
+  auto hitCapacity = m_hitCapacity.get();
+  if (hitCapacity == LegacyHitRules)
+    return m_legacyPiercing ? -1 : 0;
+  else if (hitCapacity == InfiniteHits)
+    return -1;
+  else
+    return max<int>(hitCapacity - 1, 0);
+}
+
+void Projectile::setPierceCount(int pierceCount) {
+  if (pierceCount < 0)
+    m_hitCapacity.set(InfiniteHits);
+  else
+    m_hitCapacity.set((int64_t)pierceCount + 1);
+}
+
+float Projectile::scale() const {
+  return m_scale.get();
+}
+
+void Projectile::setScale(float scale) {
+  scale = max(scale, 0.01f);
+  if (scale != m_scale.get()) {
+    m_scale.set(scale);
+    applyCollisionScale();
+  }
+}
+
+Json Projectile::damageSourceData() const {
+  return m_damageSourceData.get();
+}
+
+void Projectile::setDamageSourceData(Json sourceData) {
+  m_damageSourceData.set(std::move(sourceData));
+}
+
+unsigned Projectile::hitCount() const {
+  return m_hitCount;
+}
+
+Maybe<size_t> Projectile::remainingHitCapacity() const {
+  auto hitCapacity = m_hitCapacity.get();
+  if (hitCapacity < 0)
+    return {};
+  return (size_t)hitCapacity;
+}
+
+Vec2F Projectile::hitOrderOrigin() const {
+  return m_travelLine.min();
 }
 
 List<PhysicsForceRegion> Projectile::forceRegions() const {
@@ -682,6 +778,10 @@ void Projectile::processAction(Json const& action) {
 
     String type = parameters.getString("type");
     auto projectileParameters = parameters.get("config", JsonObject());
+    if (parameters.getBool("inheritSourceData", true) && !projectileParameters.contains("damageSourceData")) {
+      if (auto sourceData = m_damageSourceData.get())
+        projectileParameters = projectileParameters.set("damageSourceData", sourceData);
+    }
     if (!projectileParameters.contains("damageTeam")) {
       if (m_damageTeam)
         projectileParameters = projectileParameters.set("damageTeam", m_damageTeam);
@@ -692,6 +792,8 @@ void Projectile::processAction(Json const& action) {
       projectileParameters = projectileParameters.set("speed", (m_movementController->velocity() - m_referenceVelocity.value()).magnitude() * parameters.getFloat("inheritSpeedFactor"));
 
     auto projectile = Root::singleton().projectileDatabase()->createProjectile(type, projectileParameters);
+    if (m_scale.get() != 1.0f && parameters.getBool("inheritScale", true))
+      projectile->setScale(projectile->scale() * m_scale.get());
     Vec2F offset;
     if (parameters.contains("offset")) {
       offset = jsonToVec2F(parameters.getArray("offset", {0.0f, 0.0f}));
@@ -701,6 +803,8 @@ void Projectile::processAction(Json const& action) {
     }
     if (m_referenceVelocity)
       projectile->setReferenceVelocity(m_referenceVelocity);
+    if (m_scale.get() != 1.0f)
+      offset *= m_scale.get();
     projectile->setInitialPosition(position() + offset);
     if (parameters.contains("direction")) {
       projectile->setInitialDirection(jsonToVec2F(parameters.get("direction")));
@@ -757,6 +861,8 @@ void Projectile::processAction(Json const& action) {
       return;
 
     Particle particle = Root::singleton().particleDatabase()->particle(parameters.get("specification"));
+    if (m_scale.get() != 1.0f)
+      particle.position *= m_scale.get();
     particle.position = particle.position.rotate(m_movementController->rotation());
     if (parameters.getBool("rotate", false)) {
       particle.rotation = m_movementController->rotation();
@@ -966,6 +1072,31 @@ void Projectile::setup() {
   m_trackSourceEntity = false;
   m_bounces = m_parameters.getInt("bounces", m_config->bounces);
 
+  // Parameters override the config; within one of them "pierceCount" wins
+  // over the legacy "piercing" flag.  Only a "pierceCount" key switches the
+  // projectile to counted piercing, without it the vanilla rules apply.
+  m_hitCount = 0;
+  m_legacyPiercing = m_config->piercing;
+  int64_t hitCapacity = LegacyHitRules;
+  if (m_config->hasPierceCount)
+    hitCapacity = m_config->pierceCount < 0 ? InfiniteHits : (int64_t)m_config->pierceCount + 1;
+  if (auto pierceCount = m_parameters.optInt("pierceCount")) {
+    hitCapacity = *pierceCount < 0 ? InfiniteHits : *pierceCount + 1;
+  } else if (auto piercing = m_parameters.optBool("piercing")) {
+    hitCapacity = LegacyHitRules;
+    m_legacyPiercing = *piercing;
+  }
+  m_hitCapacity.set(hitCapacity);
+  m_hitCapacity.setCompatibilityVersion(22);
+
+  m_scale.set(max(m_parameters.getFloat("scale", m_config->scale), 0.01f));
+  m_scale.setCompatibilityVersion(22);
+  m_baseCollisionPoly = m_movementController->parameters().collisionPoly;
+  applyCollisionScale();
+
+  m_damageSourceData.set(m_parameters.get("damageSourceData", m_config->damageSourceData));
+  m_damageSourceData.setCompatibilityVersion(22);
+
   m_frame = 0;
 
   m_animationTimer = 0.0f;
@@ -997,6 +1128,23 @@ void Projectile::setup() {
   m_netGroup.addNetElement(&m_collisionEvent);
   m_netGroup.addNetElement(m_movementController.get());
   m_netGroup.addNetElement(m_effectEmitter.get());
+
+  // Not interpolated, and only sent to peers that know stream version 22.
+  m_netGroup.addNetElement(&m_hitCapacity, false);
+  m_netGroup.addNetElement(&m_scale, false);
+  m_netGroup.addNetElement(&m_damageSourceData, false);
+}
+
+void Projectile::applyCollisionScale() {
+  // The collision poly is part of the movement controller's net state, so
+  // slaves receive the scaled poly from the master.
+  float scale = m_scale.get();
+  if (!m_baseCollisionPoly || (scale == 1.0f && m_movementController->collisionPoly() == *m_baseCollisionPoly))
+    return;
+  MovementParameters parameters;
+  parameters.collisionPoly = *m_baseCollisionPoly;
+  parameters.collisionPoly->scale(scale);
+  m_movementController->applyParameters(parameters);
 }
 
 LuaCallbacks Projectile::makeProjectileCallbacks() {
@@ -1019,6 +1167,15 @@ LuaCallbacks Projectile::makeProjectileCallbacks() {
   callbacks.registerCallback("power", [this]() { return m_power; });
   callbacks.registerCallback("setPower", [this](float const& power) { m_power = power; });
   callbacks.registerCallback("setReferenceVelocity", [this](Maybe<Vec2F> const& referenceVelocity) { setReferenceVelocity(referenceVelocity); });
+  callbacks.registerCallback("pierceCount", [this]() { return pierceCount(); });
+  callbacks.registerCallback("setPierceCount", [this](int pierceCount) { setPierceCount(pierceCount); });
+  callbacks.registerCallback("scale", [this]() { return scale(); });
+  callbacks.registerCallback("setScale", [this](float scale) { setScale(scale); });
+  callbacks.registerCallback("sourceData", [this]() { return damageSourceData(); });
+  callbacks.registerCallback("setSourceData", [this](Json const& sourceData) { setDamageSourceData(sourceData); });
+  callbacks.registerCallback("hitCount", [this]() { return hitCount(); });
+  callbacks.registerCallback("bounces", [this]() { return m_bounces; });
+  callbacks.registerCallback("setBounces", [this](int bounces) { m_bounces = bounces; });
   return callbacks;
 }
 

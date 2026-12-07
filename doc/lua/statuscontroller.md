@@ -221,7 +221,7 @@ notifications,lastStep = status.damageTakenSince(lastStep) -- Get the damage not
 #### `List<pair<EntityId,DamageRequest>>`, `unsigned` status.inflictedHitsSince([`unsigned` since = 0]])
 
 Returns two values:
-* A list {{entityId, damageRequest}} for the entity's inflicted hits since the specified heartbeat.
+* A list {{entityId, damageRequest}} for the entity's inflicted hits since the specified heartbeat. Each damage request also carries `sourceData` (the `sourceData` of the damage source that hit, or absent), `sourcePosition` and `targetEntityId`.
 * The most recent heartbeat to be passed into the function again to get the inflicted hits since this function call.
 
 ---
@@ -231,6 +231,10 @@ Returns two values:
 Returns two values:
 * A list of damage notifications for damage inflicted by the entity.
 * The most recent heartbeat to be passed into the function again to get the list of damage notifications since the last call.
+
+A damage notification is a table with `sourceEntityId`, `targetEntityId`, `position`, `damageDealt`, `healthLost`, `hitType`, `damageSourceKind`, `targetMaterialKind`, `sourceData` (Json, may be absent) plus every extra key the script that produced it (the target's `applyDamageRequest`) put into the table. Extra keys survive the trip over the network. See `doc/combat/engine.md`.
+
+Notifications are delivered to the entity named by the damage request's `sourceEntityId`, so damage dealt by a player's projectiles shows up here on the player. `status.inflictedHitsSince` on the other hand only lists hits of the entity's own damage sources (a projectile's hits are reported to the projectile's `hit` callback).
 
 ---
 
@@ -261,3 +265,9 @@ Sets the primary set of image processing directives that should be applied to th
 #### `void` status.applySelfDamageRequest(`DamageRequest` damageRequest)
 
 Directly applies the specified damage request to the entity using this status controller.
+
+---
+
+### Global primary script hooks
+
+Every status controller (players, monsters, NPCs) also loads the scripts listed under `primaryScriptSources` in the optional asset `/re/statushooks.config`, after its own `primaryScriptSources` and in the same Lua context. See `doc/combat/engine.md`.

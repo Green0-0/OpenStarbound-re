@@ -1,0 +1,26 @@
+{
+  // Pistol round of re_test_pistol: fast, accurate, stops at the first enemy. Range speed * timeToLive = 110 blocks.
+  "projectileName" : "re_gunbullet",
+  "image" : "gunbullet.png",
+  "frameNumber" : 1,
+  "animationCycle" : 0.25,
+  "physics" : "laser",
+  "flippable" : true,
+  "fullbright" : true,
+  "pointLight" : false,
+  "lightColor" : [0, 0, 0],
+  "speed" : 125,
+  "timeToLive" : 0.9,
+  "power" : 5,
+  "knockback" : 6,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "damageKind" : "standardbullet",
+  "actionOnReap" : [
+    { "action" : "config", "file" : "/projectiles/explosions/bulletexplosion/bulletexplosion.config" }
+  ],
+
+  // every re-weapon projectile runs the behaviour script so traits can add homing etc.
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

@@ -1,0 +1,59 @@
+{
+  // SPEC melee legendary: "Up to 5 swords respawn over time that spin around the player.
+  // If the player performs an attack but doesn't hit anything while there is an enemy near
+  // the cursor, one of the swords (if any) will fly out until it reaches that point and
+  // then performs a circular swing, dealing 50% of the sword's damage. [...] The flying
+  // swords will not go through walls."
+  //
+  // Decisions:
+  // - "attack" = a primary attack (basic or charged). It counts as missed when its melee
+  //   hitbox has been gone for missDelay without a single hit (attacks without a hitbox
+  //   and without projectiles are judged when the core resolves them).
+  // - damage = damageFraction of what the missed attack would have dealt (so it follows
+  //   the combo step, the charge bonus and every damage trait), as damage kind "trait".
+  // - the blade's hit is a real hit: on-hit traits apply and it grants energy, modestly:
+  //   energyFraction of the missed attack's energy budget (1.25 for a 0.5 s swing).
+  // - a blade that meets terrain stops there and is spent.
+  "id" : "legend_orbiting_blades",
+  "name" : "Orbiting Blades",
+  "description" : "Up to 5 blades circle you, one forming every 2.5 seconds. When a primary attack hits nothing while an enemy is within 4 blocks of the cursor, a blade flies to it and sweeps a full circle for 50% of that attack's damage. Blades cannot pass through walls.",
+  "rarity" : "legendary",
+  "categories" : ["melee"],
+  "icon" : "/re/traits/icons_legendary/legend_orbiting_blades.png",
+  "script" : "/re/traits/legend_orbiting_blades.lua",
+  "animationScript" : "/re/traits/legend_orbiting_blades.draw.lua",
+  "config" : {
+    "maxBlades" : 5,
+    "initialBlades" : 0,          // a weapon that never held blades starts empty; afterwards the count is kept in the item
+    "respawnInterval" : 2.5,
+    "damageFraction" : 0.5,
+    "energyFraction" : 0.5,
+    "cursorRadius" : 4.0,         // "enemy near the cursor"
+    "maxRange" : 30.0,            // from the holder to that enemy
+    "missDelay" : 0.12,           // seconds without a hitbox before a swing counts as missed
+    "kinds" : ["basic", "charged"],
+
+    "orbit" : {
+      "radiusX" : 3.5,
+      "radiusY" : 0.9,            // flattened ring = seen slightly from above
+      "center" : [0, 0.5],
+      "speed" : 2.3,              // rad/s
+      "lean" : 0.2,               // blades tilt outward at the sides (radians)
+      "bobAmplitude" : 0.12,
+      "bobSpeed" : 2.6,
+      "fadeIn" : 0.45,
+      "backTint" : [165, 165, 190],
+      "lightColor" : [9, 6, 2]    // per blade
+    },
+
+    "projectile" : "re_legendblade",
+    "flight" : { "speed" : 70, "spin" : 26, "trackRadius" : 6 },
+    "swing" : { "type" : "re_legendbladeswing", "time" : 0.3, "turns" : 1, "knockback" : 14 },
+
+    // the launched blade shows the weapon's own sprite on a white canvas; sprites that
+    // cannot be used that way (directives, larger than the canvas) use the fallback
+    "canvasSize" : 128,
+    "fallbackSprite" : "/projectiles/re/traits/legend_blade/spectralblade.png",
+    "fx" : "/re/traits/legend_fx/"
+  }
+}

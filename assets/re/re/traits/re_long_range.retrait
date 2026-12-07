@@ -1,0 +1,21 @@
+{
+  "id": "re_long_range",
+  "name": "Marksman",
+  "description": "Up to +40% damage against faraway enemies (+2% per block of distance beyond 20 blocks from the firing point).",
+  "rarity": "uncommon",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_long_range.png",
+  "target": [
+    {
+      "type": "distance",
+      "base": 0,
+      "perBlock": 0.02,
+      "start": 20,
+      "min": 0,
+      "max": 0.4
+    }
+  ]
+}

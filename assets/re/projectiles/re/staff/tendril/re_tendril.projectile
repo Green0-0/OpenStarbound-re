@@ -1,0 +1,52 @@
+{
+  // Tendril Shot pellet (tentacle staff charged cast): fast, stops at the first enemy,
+  // range = speed * timeToLive = 18 blocks. The sprite is a long tentacle trailing BEHIND
+  // the projectile position (frame 96 px wide, head at the centre); 2 wind-up frames grow it
+  // out of the staff, and fading goo particles keep the trail visible for a moment.
+  "projectileName" : "re_tendril",
+  "image" : "tendril.png",
+  "windupFrames" : 2,
+  "frameNumber" : 4,
+  "animationCycle" : 0.16,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [70, 30, 90],
+  "physics" : "default",
+  "speed" : 75,
+  "timeToLive" : 0.24,
+  "power" : 3,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "knockback" : 6,
+  "damageKind" : "poison",
+  // HITBOX (generate_sprites.py: tendril): the head
+  "damagePoly" : [ [-5, -2.5], [2, -2.5], [2, 2.5], [-5, 2.5] ],
+
+  "periodicActions" : [
+    { "time" : 0.015, "repeat" : true, "action" : "particle", "rotate" : true, "specification" : {
+        "type" : "ember", "size" : 2, "color" : [150, 80, 195, 230], "fullbright" : true,
+        "position" : [-2.5, 0], "timeToLive" : 0.28, "destructionAction" : "shrink", "destructionTime" : 0.28,
+        "initialVelocity" : [0, 0], "finalVelocity" : [0, 0], "approach" : [0, 0],
+        "variance" : { "position" : [0.4, 0.15] }
+    } },
+    { "time" : 0.03, "repeat" : true, "action" : "particle", "rotate" : true, "specification" : {
+        "type" : "ember", "size" : 1, "color" : [255, 170, 230, 230], "fullbright" : true,
+        "position" : [-4, 0], "timeToLive" : 0.4, "destructionAction" : "fade", "destructionTime" : 0.3,
+        "initialVelocity" : [0, 0], "finalVelocity" : [0, -4], "approach" : [0, 8],
+        "variance" : { "position" : [0.6, 0.25], "initialVelocity" : [1, 1] }
+    } }
+  ],
+  "actionOnReap" : [
+    { "action" : "loop", "count" : 3, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "animated", "animation" : "/animations/shards/tentacleshard.animation", "size" : 0.7,
+          "timeToLive" : 0.5, "fade" : 0.5, "layer" : "middle",
+          "initialVelocity" : [0, 5], "finalVelocity" : [0, -40], "approach" : [2, 40],
+          "variance" : { "initialVelocity" : [7, 6], "rotation" : 180, "angularVelocity" : 240 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

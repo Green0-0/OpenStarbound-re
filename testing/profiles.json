@@ -11,14 +11,22 @@
     "description": "Vanilla Starbound + OpenStarbound assets only",
     "assetDirectories": [],
     "assetSources": [],
-    "lintDirs": [],
+    "lintDirs": [
+      "{repo}/assets/re",
+      "{repo}/assets/sandbox"
+    ],
     "memoryMB": 1600
   },
   "fu": {
     "description": "Vanilla + Frackin' Universe (workspace Mods/ directory)",
-    "assetDirectories": ["{workspace}/Mods/"],
+    "assetDirectories": [
+      "{workspace}/Mods/"
+    ],
     "assetSources": [],
-    "lintDirs": [],
+    "lintDirs": [
+      "{repo}/assets/re",
+      "{repo}/assets/sandbox"
+    ],
     "memoryMB": 3000,
     "startupSeconds": 30
   },
@@ -26,7 +34,10 @@
     "description": "The project's own overhaul mod dirs (add them here as they are created, e.g. {repo}/mods/overhaul)",
     "assetDirectories": [],
     "assetSources": [],
-    "lintDirs": [],
+    "lintDirs": [
+      "{repo}/assets/re",
+      "{repo}/assets/sandbox"
+    ],
     "memoryMB": 1800
   }
 }

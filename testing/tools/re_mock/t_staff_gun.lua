@@ -1,0 +1,75 @@
+dofile("mock.lua") dofile("weapon_env.lua")
+print("== staff")
+local E = newWeaponEnv("/items/active/reweapons/ref/re_ref_staff.activeitem", { reEnergy = 60, reTraits = { { id = "re_ref_power", source = "bound" }, { id = "re_ref_mark", source = "random" }, { id = "re_ref_wisp", source = "random" } } })
+local w = E.w
+check(w.energy == 60, "energy loaded from instance", w.energy)
+check(near(w:stat("primaryDamage"), 1.3), "trait stat", w:stat("primaryDamage"))
+check(E.config.tooltipFields.trait1Label ~= nil, "tooltip traits", E.config.tooltipFields.trait1Label)
+print("   tooltip:", E.config.tooltipFields.primaryLabel, "|", E.config.tooltipFields.secondaryLabel, "|", E.config.tooltipFields.energyLabel, "|", E.config.tooltipFields.trait2Label, "|", E.config.tooltipFields.subtitle)
+check(E.anim.reDraw_re_ref_wisp ~= nil, "wisp draw data", E.anim.reDraw_re_ref_wisp and E.anim.reDraw_re_ref_wisp.count)
+E.fire = "primary" E.tick(1)
+check(w.state == "charging", "staff charges on press", w.state)
+check(E.states.charge == "charge", "charge anim state", E.states.charge)
+E.tick(30) E.fire = "none" E.tick(1)
+check(w.state == "recovery", "early release cancels")
+E.tick(20)
+E.fire = "primary" E.tick(65)
+check(w.charge and w.charge.full and E.states.charge == "charged", "full")
+E.fire = "none" E.tick(1)
+check(w.state == "charged" and #E.projectiles == 3, "cast 3 bolts", #E.projectiles)
+local p = E.projectiles[1]
+check(near(p.params.power, 10 * 1.4 * 1.2 * 1.3 / 3, 1e-4), "bolt damage", p.params.power)
+local sd = p.params.damageSourceData
+check(sd.re and sd.kind == "charged" and sd.target and sd.target[1].type == "targetHealth" and sd.onHit[1].type == "re_ref_mark" and sd.onHit[1].script == "/re/traits/re_ref_mark.target.lua", "sourceData target/onHit from trait")
+check(sd.target[1].when == nil, "when stripped")
+print("   dirs:", p.dir[1], p.dir[2], E.projectiles[3].dir[1], E.projectiles[3].dir[2])
+-- 4 hits -> wisp strike
+for i = 1, 4 do E.hit({ sourceData = sd, damage = 5 }) end
+E.tick(1)
+check(#E.projectiles == 4 and E.projectiles[4].type == "re_strike", "wisp strike spawned", #E.projectiles)
+local sp = E.projectiles[4].params
+check(sp.damageSourceData.noProc == true and sp.damageSourceData.kind == "trait" and sp.damageSourceData.onHit == nil and near(sp.scale, 1.5) and near(sp.power, 2), "strike params", sp.power)
+check(near(w.energy, 60 + 7), "energy 2 slots of 3.5", w.energy)
+E.tick(60)
+-- secondary
+E.fire = "alt" E.tick(1) E.fire = "none" E.tick(2)
+check(#E.projectiles == 14 and near(w.energy, 27), "nova 10 bolts, cost 40", #E.projectiles .. " " .. w.energy)
+check(near(E.projectiles[5].params.power, 5), "nova flat damage (no primary bonus)", E.projectiles[5].params.power)
+check(E.projectiles[5].params.damageSourceData.target == nil, "primary-only target entry not on secondary")
+E.tick(60)
+uninit()
+
+print("== gun")
+E = newWeaponEnv("/items/active/reweapons/ref/re_ref_gun.activeitem")
+w = E.w
+check(w.ammo == 8 and w.ammoMax == 8, "ammo init", w.ammo)
+check(near(w.muzzleOffset[1], 1.9), "muzzle offset incl. baseOffset", w.muzzleOffset[1])
+E.fire = "primary" E.tick(1)
+check(w.state == "attack" and #E.projectiles == 1 and w.ammo == 7, "shot on press", w.state)
+check(near(E.projectiles[1].params.power, 9 * 0.4), "bullet damage", E.projectiles[1].params.power)
+E.tick(60)
+check(#E.projectiles == 3 and w.ammo == 5, "auto fire while held (0.4 s cycle)", #E.projectiles)
+E.fire = "none" E.tick(30)
+-- hit -> energy + ammo drop
+local n0 = #E.projectiles
+E.hit({ sourceData = E.projectiles[1].params.damageSourceData, damage = 3 }) E.tick(1)
+check(near(w.energy, 2.0), "gun energy 5*0.4", w.energy)
+check(#E.projectiles == n0 + 1 and E.projectiles[#E.projectiles].type == "re_ammopickup", "ammo pickup dropped")
+local pk = E.projectiles[#E.projectiles].params
+check(pk.reOwner == 1 and pk.reWeapon == w.uid and pk.reAmount == 1, "pickup params")
+local r = E.handlers["re.ammoPickup"](nil, true, w.uid, 1)
+check(r == 1 and w.ammo == 6, "pickup restores ammo", w.ammo)
+w:setAmmo(8)
+check(E.handlers["re.ammoPickup"](nil, true, w.uid, 1) == 0, "pickup refused when full")
+-- empty
+w:setAmmo(0) local c = #E.projectiles
+E.fire = "primary" E.tick(10) E.fire = "none" E.tick(5)
+check(#E.projectiles == c and w.state == "idle", "no ammo: no shot")
+w:setEnergy(40) E.fire = "alt" E.tick(1) E.fire = "none" E.tick(30)
+check(#E.projectiles == c + 3 and near(w.energy, 5), "overdrive 3 shots", #E.projectiles - c)
+check(E.projectiles[#E.projectiles].params.pierceCount == 2, "pierce param", E.projectiles[#E.projectiles].params.pierceCount)
+local st = E.handlers["re.weaponState"]()
+check(st.ammo == 0 and st.category == "gun", "weaponState message")
+uninit()
+check(E.instance.reAmmo == 0, "ammo persisted", E.instance.reAmmo)
+print("FAILS", FAILS or 0, "LOG", #LOG)

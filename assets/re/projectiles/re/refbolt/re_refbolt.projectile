@@ -1,0 +1,32 @@
+{
+  // Reference staff bolt: mid-range, stops at the first enemy.
+  "projectileName" : "re_refbolt",
+  "image" : "refbolt.png",
+  "frameNumber" : 4,
+  "animationCycle" : 0.3,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [60, 130, 200],
+  "physics" : "default",
+  "speed" : 42,
+  "timeToLive" : 0.55,
+  "power" : 5,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "damageKind" : "electricplasma",
+  "damagePoly" : [ [-5, 0], [-3.5, -3.5], [0, -5], [3.5, -3.5], [5, 0], [3.5, 3.5], [0, 5], [-3.5, 3.5] ],
+  "actionOnReap" : [
+    { "action" : "sound", "options" : [ "/sfx/projectiles/plasma3.ogg" ] },
+    { "action" : "loop", "count" : 5, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "ember", "size" : 1.5, "color" : [150, 225, 255, 255], "fullbright" : true,
+          "light" : [40, 90, 140], "timeToLive" : 0.3, "destructionAction" : "shrink", "destructionTime" : 0.2,
+          "initialVelocity" : [0, 0], "finalVelocity" : [0, 0], "approach" : [20, 20],
+          "variance" : { "initialVelocity" : [9, 9], "timeToLive" : 0.15 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

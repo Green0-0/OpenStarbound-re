@@ -1,0 +1,11 @@
+{
+  // SPEC uncommon: "Gain 20 energy upon taking damage (activates at most once per sec)".
+  "id" : "hurt_energy",
+  "name" : "Spite",
+  "description" : "Gain 20 energy when you take damage (at most once per second).",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/hurt_energy.png",
+  "script" : "/re/traits/hurt_energy.lua",
+  "config" : { "energy" : 20, "cooldown" : 1.0 }
+}

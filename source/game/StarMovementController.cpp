@@ -593,6 +593,27 @@ void MovementController::tickMaster(float dt) {
           Vec2F correctionDirection = correction / correctionMagnitude;
 
           if (*m_parameters.bounceFactor != 0.0f) {
+            // re: tile collision bodies are per-tile boxes, so a body that hits a flat wall
+            // or floor across a tile seam gets a diagonal (corner) correction and bounces off
+            // at a skewed angle. Probe one axis at a time: if only one axis is blocked the
+            // surface is flat and the bounce normal is that axis. Real outer corners (both or
+            // neither axis blocked) keep the corner normal.
+            if (abs(correctionDirection[0]) > 0.01f && abs(correctionDirection[1]) > 0.01f) {
+              CollisionSet probeSet = ignorePlatforms ? CollisionSet{CollisionKind::Block, CollisionKind::Dynamic, CollisionKind::Slippery} : DefaultCollisionSet;
+              PolyF probeBody = collisionBody();
+              float const probeStep = 0.05f;
+              PolyF xProbe = probeBody;
+              xProbe.translate(Vec2F(-copysign(probeStep, correctionDirection[0]), 0.0f));
+              PolyF yProbe = probeBody;
+              yProbe.translate(Vec2F(0.0f, -copysign(probeStep, correctionDirection[1])));
+              bool xBlocked = world()->polyCollision(xProbe, probeSet);
+              bool yBlocked = world()->polyCollision(yProbe, probeSet);
+              if (xBlocked && !yBlocked)
+                correctionDirection = Vec2F(copysign(1.0f, correctionDirection[0]), 0.0f);
+              else if (yBlocked && !xBlocked)
+                correctionDirection = Vec2F(0.0f, copysign(1.0f, correctionDirection[1]));
+            }
+
             Vec2F adjustment = correctionDirection * (velocityMagnitude * (correctionDirection * -velocityDirection));
             relativeVelocity += adjustment + *m_parameters.bounceFactor * adjustment;
             if (*m_parameters.stopOnFirstBounce) {

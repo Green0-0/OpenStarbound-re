@@ -1,0 +1,30 @@
+{
+  // Fixture for sim/item/limbo_removed (doc/combat/limbo.md): pools whose entries are items
+  // removed by /items/re_limbo.config. They must roll nothing for those entries.
+  "sbtestLimboShieldOnly" : [
+    [0, {
+      "fill" : [
+        {"item" : "startershield"}
+      ],
+      "pool" : [
+        {"weight" : 1.0, "item" : "startershield"},
+        {"weight" : 1.0, "item" : ["bow", 1]}
+      ],
+      "poolRounds" : [
+        [1.0, 4]
+      ],
+      "allowDuplication" : true
+    }]
+  ],
+
+  // one removed fill entry, one live fill entry, a nested pool of removed items
+  "sbtestLimboMixed" : [
+    [0, {
+      "fill" : [
+        {"item" : "tungstenbow"},
+        {"item" : ["torch", 3]},
+        {"pool" : "sbtestLimboShieldOnly"}
+      ]
+    }]
+  ]
+}

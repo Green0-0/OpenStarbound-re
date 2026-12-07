@@ -1,0 +1,11 @@
+{
+  // Generic movement slow of the re-combat framework. Turns the entity's "reSlow" stat
+  // (0.2 == 20% slower, summed from every source, capped at 0.9) into a speed modifier
+  // every tick. The stat comes from elsewhere: a damage pipeline "stack" entry
+  // (stats: { reSlow: 0.2 }), another status effect, an ability. Does nothing while the
+  // stat is 0. Not blocked for bosses here: the applier decides (bossImmune).
+  "name" : "re_slow",
+  "effectConfig" : { "maxSlow" : 0.9 },
+  "defaultDuration" : 2,
+  "scripts" : [ "re_slow.lua" ]
+}

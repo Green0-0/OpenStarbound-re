@@ -1,0 +1,21 @@
+{
+  // Trait "fear": the entity stops what it is doing and runs (or flies) away from whoever
+  // applied the effect for the duration (2 s).
+  //
+  // How it overrides any AI without touching behaviour trees: the vanilla "stunned"
+  // resource makes monster.lua / bmain.lua skip their behaviour and drop their own
+  // movement controls every tick, and this script's own controls (every script component
+  // holds its own set, the engine applies them all) then steer the entity: controlMove +
+  // controlFace for walkers, controlFly for entities without gravity. The entity moves
+  // with its own run / fly speed and faces where it runs.
+  // Only monsters and NPCs get it; boss immunity and "first hit only" are decided by the
+  // applier (/re/traits/fear.target.lua).
+  "name" : "re_trait_fear",
+  "effectConfig" : {
+    "directives" : "fade=8a5cff=0.3",
+    "stuckTime" : 0.15            // walkers hop when they made no way for this long
+  },
+  "defaultDuration" : 2,
+  "scripts" : [ "re_trait_fear.lua" ],
+  "animationConfig" : "re_trait_fear.animation"
+}

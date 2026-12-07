@@ -1,0 +1,13 @@
+{
+  // SPEC uncommon: "Upon defeating an enemy, generate a shield equal to 10% of max HP (max 50%
+  // of max HP)". The shield is the vanilla damageAbsorption resource (shared pool, see
+  // /re/traits/shield.lua); this trait never raises the pool above 50% of max health.
+  "id" : "kill_shield",
+  "name" : "Trophy Guard",
+  "description" : "Defeating an enemy grants a shield of 10% of your max health (up to 50% of max health).",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/kill_shield.png",
+  "script" : "/re/traits/kill_shield.lua",
+  "config" : { "fraction" : 0.1, "cap" : 0.5 }
+}

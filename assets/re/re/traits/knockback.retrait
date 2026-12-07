@@ -1,0 +1,10 @@
+{
+  // SPEC common: "Knockback +100%". Melee damage sources and projectiles (stat knockback).
+  "id" : "knockback",
+  "name" : "Heavy Impact",
+  "description" : "Knockback +100%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/knockback.png",
+  "stats" : { "knockback" : 1.0 }
+}

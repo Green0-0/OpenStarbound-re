@@ -1,0 +1,21 @@
+{
+  // Lightning Field buff (secondary of re_test_stormhammer, lightningfield.lua).
+  // On the holder: movement speed x speedModifier and the visible state of the field: a
+  // storm cloud that follows the entity, sparks, a status bar icon with the remaining
+  // time. The cloud blinks during the last fadeTime seconds.
+  // The other half of the field (attack speed, lightning on hit) lives in the weapon.
+  "name" : "re_lightningfield",
+  "effectConfig" : {
+    "speedModifier" : 1.25,
+    "fadeTime" : 1.5
+  },
+  "defaultDuration" : 7,
+
+  "scripts" : [ "re_lightningfield.lua" ],
+  "scriptDelta" : 1,
+
+  "animationConfig" : "re_lightningfield.animation",
+
+  "label" : "Lightning Field",
+  "icon" : "/stats/effects/re/re_lightningfield/re_lightningfield_icon.png"
+}

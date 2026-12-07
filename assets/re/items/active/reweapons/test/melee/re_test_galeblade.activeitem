@@ -1,0 +1,180 @@
+{
+  // Melee test weapon 2/4: shortsword. Fast, short reach, quick 3-hit combo, the most
+  // mobile of the four.
+  //   basic     : Quick Combo (reference combo.lua, short cycles)
+  //   charged   : Plunge (vanilla broadsword alt Pogo Sword as a fixed leap-dive-impact)
+  //   secondary : Spin Jump (spinning slash that launches the holder, works in mid-air)
+  // Energy: limit 60, Spin Jump costs 20. A jump is earned in 4 s of fighting and three
+  // fit in the tank (three chained air jumps from full); the small limit keeps it a
+  // combat mobility tool and not free flight, since nothing regenerates out of combat.
+  // Spin Jump into an air charge into Plunge is the intended loop.
+  "itemName" : "re_test_galeblade",
+  "price" : 800,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "Light enough to carry its wielder along. Whoever swings it rarely stays on the ground.",
+  "shortdescription" : "Gale Blade",
+  "category" : "shortsword",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "melee", "shortsword"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/protectorate/ironshortsword.png",
+
+  // vanilla shortsword animation (parts blade / handle / swoosh, swoosh states fire, fire2)
+  // plus the spin swoosh of the vanilla Spin Slash ability
+  "animation" : "/items/active/weapons/melee/shortsword/comboshortsword.animation",
+  "animationParts" : {
+    "handle" : "",
+    "blade" : "/items/active/weapons/protectorate/ironshortsword.png"
+  },
+  "animationCustom" : {
+    "animatedParts" : {
+      "stateTypes" : {
+        "spinSwoosh" : {
+          "default" : "idle",
+          "states" : {
+            "idle" : { },
+            "fire" : { "frames" : 3, "cycle" : 0.07, "mode" : "transition", "transition" : "idle" }
+          }
+        }
+      },
+      "parts" : {
+        "spinSwoosh" : {
+          "properties" : {
+            "zLevel" : -1,
+            "centered" : true,
+            // the broadsword spin swoosh sits at [0, 0.75]; this undoes the shortsword's
+            // weaponOffset [0, 2.25] (applied after the swoosh group's 90 degree turn)
+            "offset" : [-2.25, 0.75],
+            "transformationGroups" : ["swoosh"],
+            "rotationCenter" : [0, 0]
+          },
+          "partStates" : {
+            "spinSwoosh" : {
+              "idle" : { "properties" : { "image" : "" } },
+              "fire" : {
+                "properties" : {
+                  "image" : "/items/active/weapons/melee/abilities/broadsword/spinslash/spinswoosh.png:<frame>",
+                  "damageArea" : [ [-1.5, 0.875], [2.75, 0.875], [4.125, 0.5], [5.0, 0], [5.0, -0.5], [4.625, -0.875], [3.5, -1.375], [-1.5, -1.375] ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sounds" : {
+      "fire" : [ "/sfx/melee/swing_shortsword.ogg" ],
+      "fire2" : [ "/sfx/melee/swing_spear.ogg" ],
+      "leap" : [ "/sfx/melee/leap1.ogg" ],
+      "plunge" : [ "/sfx/melee/swing_spear.ogg" ],
+      "spinjump" : [ "/sfx/melee/flip_slash.ogg" ],
+      "charge" : [ "/sfx/melee/charge_up3.ogg" ],
+      "chargeFull" : [ "/sfx/melee/elemental_aura_activate.ogg" ],
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "melee",
+    "element" : "physical",
+    "baseDps" : 10,
+    "energyMax" : 60,
+    "damageSourceKind" : "shortsword",
+    "globalTags" : { "bladeDirectives" : "" },
+    "transformationGroups" : {
+      "weapon" : { },
+      "swoosh" : { "rotation" : 90 }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : -10, "weaponOffset" : [0, 2.25], "allowRotate" : false, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/melee/combo.lua",
+        "name" : "Quick Combo",
+        "comboWindow" : 0.25,
+        "hitStop" : 0.03,
+        "steps" : [
+          { "cycleTime" : 0.32, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 6 },
+          { "cycleTime" : 0.32, "swoosh" : "fire2", "damageShare" : 1.0, "knockback" : 6 },
+          { "cycleTime" : 0.46, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 18 }
+        ],
+        "stances" : {
+          "windup1" : { "duration" : 0.05, "armRotation" : -15, "weaponRotation" : -60, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire1" : { "duration" : 0.12, "armRotation" : -135, "weaponRotation" : 40, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait1" : { "armRotation" : -135, "weaponRotation" : 40, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup2" : { "duration" : 0.05, "armRotation" : -135, "weaponRotation" : 40, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire2" : { "duration" : 0.14, "armRotation" : 0, "weaponRotation" : -90, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait2" : { "armRotation" : 0, "weaponRotation" : -90, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup3" : { "duration" : 0.08, "armRotation" : 20, "weaponRotation" : -70, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire3" : { "duration" : 0.15, "armRotation" : -135, "weaponRotation" : 40, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait3" : { "armRotation" : -135, "weaponRotation" : 40, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true }
+        }
+      },
+
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/melee/plunge.lua",
+        "name" : "Plunge",
+        "charge" : {
+          "time" : 0.6,
+          "sound" : "charge",
+          "fullSound" : "chargeFull",
+          "fullGlobalTags" : { "bladeDirectives" : "fade=FFFFFF=0.35" }
+        },
+        // leap ~0.25 s, dive ~0.1 s, landing 0.2 s
+        "cycleTime" : 0.6,
+        "hitSlots" : 2,
+        "hitStop" : 0.05,
+        "leapSpeed" : 30,
+        "leapTime" : 0.3,
+        "hangTime" : 0.08,
+        "diveSpeed" : 38,
+        "maxDiveTime" : 0.9,
+        "diveShare" : 0.5,
+        "diveKnockback" : 12,
+        "impactProjectile" : "re_plungeimpact",
+        "impactKnockback" : 30,
+        "stances" : {
+          "charge" : { "armRotation" : 60, "weaponRotation" : 100, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "charged" : { "armRotation" : 70, "weaponRotation" : 110, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "leap" : { "armRotation" : 80, "weaponRotation" : 115, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "stab" : { "armRotation" : -50, "weaponRotation" : -130, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "land" : { "duration" : 0.2, "armRotation" : -60, "weaponRotation" : -120, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/melee/spinjump.lua",
+        "name" : "Spin Jump",
+        "description" : "A spinning slash that launches you upward. Works in mid-air.",
+        "energyCost" : 20,
+        "jumpSpeed" : 40,
+        "hangTime" : 0.05,
+        "rotations" : 2,
+        "baseDamage" : 6,
+        "knockback" : 10,
+        "sound" : "spinjump",
+        "stances" : {
+          "windup" : { "armRotation" : -30, "weaponRotation" : -70, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "spinWindup" : { "duration" : 0.04, "armRotation" : 0, "weaponRotation" : -80, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "slash" : { "duration" : 0.07, "armRotation" : -45, "weaponRotation" : -45, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.12, "armRotation" : -70, "weaponRotation" : -30, "weaponOffset" : [0, 2.25], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true }
+        }
+      }
+    }
+  }
+}

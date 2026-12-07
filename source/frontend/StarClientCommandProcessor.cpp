@@ -395,6 +395,8 @@ String ClientCommandProcessor::giveEssentialItem(String const& argumentsString) 
 
   try {
     auto item = Root::singleton().itemDatabase()->item(ItemDescriptor(arguments.at(0)));
+    if (!item) // removed by re limbo (doc/combat/limbo.md)
+      return strf("Item '{}' has been removed from the game (see /items/re_limbo.config)", arguments.at(0));
     auto slot = EssentialItemNames.getLeft(arguments.at(1));
     m_universeClient->mainPlayer()->inventory()->setEssentialItem(slot, item);
     return strf("Put {} in player slot {}", item->name(), arguments.at(1));

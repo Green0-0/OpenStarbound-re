@@ -1,0 +1,48 @@
+{
+  "objectName": "sandboxteleportpad",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "decorative",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "^#5adcff;Teleport Pad^reset;",
+  "description": "Jump to any station of the lab.",
+  "inventoryIcon": "sandboxteleportpadicon.png",
+  "orientations": [
+    {
+      "image": "sandboxteleportpad.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "lightColor": [
+    30,
+    70,
+    85
+  ],
+  "interactive": true,
+  "interactAction": "ScriptPane",
+  "interactData": "/debugscenarios/arsenal/ui/teleport.config"
+}

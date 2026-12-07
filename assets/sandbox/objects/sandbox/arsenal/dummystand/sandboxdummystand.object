@@ -1,0 +1,55 @@
+{
+  "objectName": "sandboxdummystand",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "decorative",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "^#ff4646;Training Dummy Stand^reset;",
+  "description": "Keeps a training dummy standing here and shows its DPS (D), last hit (L) and peak DPS (P). Interact to reset.",
+  "inventoryIcon": "sandboxdummystandicon.png",
+  "orientations": [
+    {
+      "image": "sandboxdummystand.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ]
+      ],
+      "anchors": [
+        "bottom"
+      ],
+      "renderLayer": "Object+1"
+    }
+  ],
+  "interactive": true,
+  "animation": "sandboxdummystand.animation",
+  "animationPosition": [
+    0,
+    0
+  ],
+  "scripts": [
+    "sandboxdummystand.lua"
+  ],
+  "scriptDelta": 6,
+  "dummyId": "dummy",
+  "dummyLabel": "Dummy",
+  "dummyKind": "creature",
+  "dummyBoss": false,
+  "dummyFragile": false,
+  "dpsWindow": 5.0,
+  "respawnTime": 1.5,
+  "npcSpecies": "human",
+  "boardOffset": [
+    0,
+    0
+  ]
+}

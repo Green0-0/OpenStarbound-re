@@ -1,0 +1,4665 @@
+{
+ "metadata": {
+  "name": "sandbox_arsenal",
+  "species": "generic",
+  "rules": [],
+  "anchor": [
+   "building"
+  ],
+  "gravity": 80,
+  "breathable": true,
+  "maxRadius": 1000000,
+  "maxParts": 1,
+  "protected": true
+ },
+ "tiles": [
+  {
+   "value": [
+    53,
+    137,
+    231,
+    255
+   ],
+   "comment": "untouched (void outside the building)",
+   "brush": []
+  },
+  {
+   "value": [
+    106,
+    234,
+    126,
+    255
+   ],
+   "comment": "concrete / lightmetal",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "front",
+     "lightmetal"
+    ]
+   ]
+  },
+  {
+   "value": [
+    159,
+    75,
+    21,
+    255
+   ],
+   "comment": "smoothmetal / - + liquid water",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "liquid",
+     "water"
+    ]
+   ]
+  },
+  {
+   "value": [
+    212,
+    172,
+    172,
+    255
+   ],
+   "comment": "concrete / hazard",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "front",
+     "hazard"
+    ]
+   ]
+  },
+  {
+   "value": [
+    9,
+    13,
+    67,
+    255
+   ],
+   "comment": "concrete / concrete",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "front",
+     "concrete"
+    ]
+   ]
+  },
+  {
+   "value": [
+    62,
+    110,
+    218,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxmovementconsole",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxmovementconsole",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    115,
+    207,
+    113,
+    255
+   ],
+   "comment": "smoothmetal / -",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ]
+   ]
+  },
+  {
+   "value": [
+    168,
+    48,
+    8,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/ruler.png"
+       },
+       "animationPosition": [
+        38.0,
+        44.5
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    221,
+    145,
+    159,
+    255
+   ],
+   "comment": "smoothmetal / lightmetal",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "front",
+     "lightmetal"
+    ]
+   ]
+  },
+  {
+   "value": [
+    18,
+    242,
+    54,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxteleportpad",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxteleportpad",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    71,
+    83,
+    205,
+    255
+   ],
+   "comment": "concrete / -",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ]
+   ]
+  },
+  {
+   "value": [
+    124,
+    180,
+    100,
+    255
+   ],
+   "comment": "concrete / - + object sandboxteleportpad",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxteleportpad",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    177,
+    21,
+    251,
+    255
+   ],
+   "comment": "smoothmetal / modernplatform",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "front",
+     "modernplatform"
+    ]
+   ]
+  },
+  {
+   "value": [
+    230,
+    118,
+    146,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hatch_a_up.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    27,
+    215,
+    41,
+    255
+   ],
+   "comment": "concrete / - + object sandboxlightpanel",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxlightpanel",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    80,
+    56,
+    192,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/pool.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    133,
+    153,
+    87,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxlightpanel",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxlightpanel",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    186,
+    250,
+    238,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint0.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    239,
+    91,
+    133,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint5.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    36,
+    188,
+    28,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint10.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    89,
+    29,
+    179,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint15.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    142,
+    126,
+    74,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint20.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    195,
+    223,
+    225,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint25.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    248,
+    64,
+    120,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint30.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    45,
+    161,
+    15,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint35.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    98,
+    2,
+    166,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint40.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    151,
+    99,
+    61,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint45.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    204,
+    196,
+    212,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint50.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    1,
+    37,
+    107,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint55.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    54,
+    134,
+    2,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint60.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    107,
+    231,
+    153,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/tower.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    160,
+    72,
+    48,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/tower_arrow.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    213,
+    169,
+    199,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/ruler_title.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    10,
+    10,
+    94,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/sprint.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    63,
+    107,
+    245,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/slopes.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    116,
+    204,
+    140,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/practice.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    169,
+    45,
+    35,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/pstairs.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    222,
+    142,
+    186,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/lanea.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    19,
+    239,
+    81,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall10.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    72,
+    80,
+    232,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall15.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    125,
+    177,
+    127,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hatch_b.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    178,
+    18,
+    22,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hatch_a.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    231,
+    115,
+    173,
+    255
+   ],
+   "comment": "smoothmetal / hazard",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "front",
+     "hazard"
+    ]
+   ]
+  },
+  {
+   "value": [
+    28,
+    212,
+    68,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/lip0l.png"
+       },
+       "animationPosition": [
+        8,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    81,
+    53,
+    219,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/lip0r.png"
+       },
+       "animationPosition": [
+        0,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    134,
+    150,
+    114,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/lip1l.png"
+       },
+       "animationPosition": [
+        8,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    187,
+    247,
+    9,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/lip1r.png"
+       },
+       "animationPosition": [
+        0,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    240,
+    88,
+    160,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/lip2l.png"
+       },
+       "animationPosition": [
+        8,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    37,
+    185,
+    55,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/lip2r.png"
+       },
+       "animationPosition": [
+        0,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    90,
+    26,
+    206,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gap3.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    143,
+    123,
+    101,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gap5.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    196,
+    220,
+    252,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gap7.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    249,
+    61,
+    147,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gap9.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    46,
+    158,
+    42,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gap10.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    99,
+    255,
+    193,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gap11.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    152,
+    96,
+    88,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gap12.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    205,
+    193,
+    239,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall20.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    2,
+    34,
+    134,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/buffer.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    55,
+    131,
+    29,
+    255
+   ],
+   "comment": "smoothmetal / concrete",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "front",
+     "concrete"
+    ]
+   ]
+  },
+  {
+   "value": [
+    108,
+    228,
+    180,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall24.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    161,
+    69,
+    75,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/coyote.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    214,
+    166,
+    226,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/platforms.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    11,
+    7,
+    121,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/corner.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    64,
+    104,
+    16,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/gaps.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    117,
+    201,
+    167,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall26.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    170,
+    42,
+    62,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/laneb.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    223,
+    139,
+    213,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall30.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    20,
+    236,
+    108,
+    255
+   ],
+   "comment": "darksmoothstone / -",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ]
+   ]
+  },
+  {
+   "value": [
+    73,
+    77,
+    3,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxturret",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxturret",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    126,
+    174,
+    154,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "creature",
+       "dummyLabel": "Creature"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    179,
+    15,
+    49,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "npc",
+       "dummyLabel": "NPC (hostile)",
+       "dummyKind": "npc",
+       "boardOffset": [
+        0,
+        2.75
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    232,
+    112,
+    200,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "boss",
+       "dummyLabel": "BOSS (immune to boss-immune effects)",
+       "dummyBoss": true
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    29,
+    209,
+    95,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "fragile",
+       "dummyLabel": "Fragile (1 HP, respawns): on-kill",
+       "dummyFragile": true,
+       "boardOffset": [
+        0,
+        2.75
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    82,
+    50,
+    246,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "weak_fire",
+       "dummyLabel": "Weak: fire",
+       "dummyWeakness": "fire"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    135,
+    147,
+    141,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "weak_ice",
+       "dummyLabel": "Weak: ice",
+       "dummyWeakness": "ice",
+       "boardOffset": [
+        0,
+        2.75
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    188,
+    244,
+    36,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "weak_electric",
+       "dummyLabel": "Weak: electric",
+       "dummyWeakness": "electric"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    241,
+    85,
+    187,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "weak_poison",
+       "dummyLabel": "Weak: poison",
+       "dummyWeakness": "poison",
+       "boardOffset": [
+        0,
+        2.75
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    38,
+    182,
+    82,
+    255
+   ],
+   "comment": "darksmoothstone / lightmetal",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "front",
+     "lightmetal"
+    ]
+   ]
+  },
+  {
+   "value": [
+    91,
+    23,
+    233,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "d10",
+       "dummyLabel": "10 tiles"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    144,
+    120,
+    128,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "melee",
+       "dummyLabel": "Melee range (3)"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    197,
+    217,
+    23,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxrangeconsole",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxrangeconsole",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    250,
+    58,
+    174,
+    255
+   ],
+   "comment": "smoothmetal / - + playerstart ",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "playerstart"
+    ]
+   ]
+  },
+  {
+   "value": [
+    47,
+    155,
+    69,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxarsenallocker",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxarsenallocker",
+     {
+      "direction": "right",
+      "parameters": {
+       "sandboxLockerKind": "melee",
+       "shortdescription": "^yellow;Re-weapon Rack: Melee^reset;"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    100,
+    252,
+    220,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxarsenallocker",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxarsenallocker",
+     {
+      "direction": "right",
+      "parameters": {
+       "sandboxLockerKind": "staff",
+       "shortdescription": "^yellow;Re-weapon Rack: Staff^reset;"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    153,
+    93,
+    115,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxarsenallocker",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxarsenallocker",
+     {
+      "direction": "right",
+      "parameters": {
+       "sandboxLockerKind": "gun",
+       "shortdescription": "^yellow;Re-weapon Rack: Gun^reset;",
+       "sandboxLockerExtra": true
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    206,
+    190,
+    10,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxtraitbench",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxtraitbench",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    3,
+    31,
+    161,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxcarddispenser",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxcarddispenser",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    56,
+    128,
+    56,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxtraiteditor",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxtraiteditor",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    109,
+    225,
+    207,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxweaponconsole",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxweaponconsole",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    162,
+    66,
+    102,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxenemymachine",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxenemymachine",
+     {
+      "direction": "right",
+      "parameters": {
+       "layoutFile": "/dungeons/sandbox/arsenal/sandbox_arsenal_layout.json"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    215,
+    163,
+    253,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxarenadoor",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxarenadoor",
+     {
+      "direction": "right",
+      "parameters": {
+       "sandboxDoorSide": "armory"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    12,
+    4,
+    148,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxarenadoor",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxarenadoor",
+     {
+      "direction": "left",
+      "parameters": {
+       "sandboxDoorSide": "arena"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    65,
+    101,
+    43,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_creature.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    118,
+    198,
+    194,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_npc.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    171,
+    39,
+    89,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_boss.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    224,
+    136,
+    240,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_fragile.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    21,
+    233,
+    135,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_weak_fire.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    74,
+    74,
+    30,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_weak_ice.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    127,
+    171,
+    181,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_weak_electric.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    180,
+    12,
+    76,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_weak_poison.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    233,
+    109,
+    227,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_d10.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    30,
+    206,
+    122,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_melee.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    83,
+    47,
+    17,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hub_pad.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    136,
+    144,
+    168,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/locker_melee.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    189,
+    241,
+    63,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/locker_staff.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    242,
+    82,
+    214,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/locker_gun.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    39,
+    179,
+    109,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "d20",
+       "dummyLabel": "20 tiles"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    92,
+    20,
+    4,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hub_course.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    145,
+    117,
+    155,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/turret_spot.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    198,
+    214,
+    50,
+    255
+   ],
+   "comment": "darksmoothstone / modernplatform",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "front",
+     "modernplatform"
+    ]
+   ]
+  },
+  {
+   "value": [
+    251,
+    55,
+    201,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_d20.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    48,
+    152,
+    96,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/range_console.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    101,
+    249,
+    247,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/machine_trait_bench.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    154,
+    90,
+    142,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/machine_card_dispenser.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    207,
+    187,
+    37,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/machine_trait_editor.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    4,
+    28,
+    188,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/machine_weapon_console.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    57,
+    125,
+    83,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/machine_enemy_machine.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    110,
+    222,
+    234,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/armory.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    163,
+    63,
+    129,
+    255
+   ],
+   "comment": "- / glass",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "front",
+     "glass"
+    ]
+   ]
+  },
+  {
+   "value": [
+    216,
+    160,
+    24,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hub_range.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    13,
+    1,
+    175,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxlightpanel",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxlightpanel",
+     {
+      "direction": "right"
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    66,
+    98,
+    70,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "d30",
+       "dummyLabel": "30 tiles"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    119,
+    195,
+    221,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hub_arena.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    172,
+    36,
+    116,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall40.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    225,
+    133,
+    11,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/turret.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    22,
+    230,
+    162,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_d30.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    75,
+    71,
+    57,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/firing_line.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    128,
+    168,
+    208,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/types.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    181,
+    9,
+    103,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/weak.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    234,
+    106,
+    254,
+    255
+   ],
+   "comment": "smoothmetal / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "smoothmetal"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/hub_title.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    31,
+    203,
+    149,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "cluster1",
+       "dummyLabel": "Cluster 1",
+       "dummyGroup": "cluster"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    84,
+    44,
+    44,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "cluster2",
+       "dummyLabel": "Cluster 2",
+       "dummyGroup": "cluster",
+       "boardOffset": [
+        0,
+        2.75
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    137,
+    141,
+    195,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "cluster3",
+       "dummyLabel": "Cluster 3",
+       "dummyGroup": "cluster"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    190,
+    238,
+    90,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "cluster4",
+       "dummyLabel": "Cluster 4",
+       "dummyGroup": "cluster",
+       "boardOffset": [
+        0,
+        2.75
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    243,
+    79,
+    241,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "cluster5",
+       "dummyLabel": "Cluster 5",
+       "dummyGroup": "cluster"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    40,
+    176,
+    136,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "platform",
+       "dummyLabel": "Under a platform",
+       "dummyGroup": "cover",
+       "boardOffset": [
+        0,
+        2.75
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    93,
+    17,
+    31,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "wall",
+       "dummyLabel": "Behind a wall",
+       "dummyGroup": "cover"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    146,
+    114,
+    182,
+    255
+   ],
+   "comment": "darksmoothstone / concrete",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "front",
+     "concrete"
+    ]
+   ]
+  },
+  {
+   "value": [
+    199,
+    211,
+    77,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxdummystand",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxdummystand",
+     {
+      "direction": "right",
+      "parameters": {
+       "dummyId": "lowwall",
+       "dummyLabel": "Behind a low wall",
+       "dummyGroup": "cover"
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    252,
+    52,
+    228,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_platform.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    49,
+    149,
+    123,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_wall.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    102,
+    246,
+    18,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxfloorsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxfloorsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/dlabel_lowwall.png"
+       },
+       "animationPosition": [
+        4,
+        -16
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    155,
+    87,
+    169,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall50.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    208,
+    184,
+    64,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/range_dist.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    5,
+    25,
+    215,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/cluster.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    58,
+    122,
+    110,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/cover.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    111,
+    219,
+    5,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/range_title.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    164,
+    60,
+    156,
+    255
+   ],
+   "comment": "darksmoothstone / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "darksmoothstone"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/arena_title.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  },
+  {
+   "value": [
+    217,
+    157,
+    51,
+    255
+   ],
+   "comment": "concrete / - + object sandboxsign",
+   "brush": [
+    [
+     "clear"
+    ],
+    [
+     "back",
+     "concrete"
+    ],
+    [
+     "object",
+     "sandboxsign",
+     {
+      "direction": "right",
+      "parameters": {
+       "animationParts": {
+        "sign": "/objects/sandbox/arsenal/sign/images/fall60.png"
+       },
+       "animationPosition": [
+        4,
+        4
+       ]
+      }
+     }
+    ]
+   ]
+  }
+ ],
+ "parts": [
+  {
+   "name": "building",
+   "rules": [],
+   "def": [
+    "image",
+    [
+     "sandbox_arsenal.png"
+    ]
+   ]
+  }
+ ]
+}

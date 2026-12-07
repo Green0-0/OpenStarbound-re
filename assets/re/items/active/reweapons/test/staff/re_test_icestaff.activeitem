@@ -1,0 +1,135 @@
+{
+  // Ice staff: Icicle Wave (charged) + Ice Field (secondary).
+  //
+  // Test staff of the re-combat framework (doc/combat/framework.md). No basic attack: hold
+  // to charge (cannot move, a hit interrupts, air freeze once per airtime: all by the core),
+  // release at full to cast from the orb in the aim direction. Mid-range on purpose.
+  //
+  // Numbers (energy gain is 5/s of base cycle time, so a cast that connects pays
+  // 5 * (charge + release) energy):
+  //   Icicle Wave  charge 0.9 s + release 0.4 s = 1.3 s cycle -> 10 dps * 1.3 * 1.2 = 15.6 damage
+  //                to EVERY enemy the wave passes (one hit each, hitSlots 1), range 15 blocks,
+  //                6.5 energy per cast that hits.
+  //   Ice Field    60 of 100 energy: about nine connecting casts (12 s of clean combat) for a
+  //                6 s field, so it cannot be kept up permanently and a full gauge holds one
+  //                field plus most of the next. +35% on 15.6 = 21.06 per wave inside it.
+  "itemName" : "re_test_icestaff",
+  "price" : 600,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "Casts a widening wave of icicles. Its ice field slows whatever stands in it and makes ice bite harder.",
+  "shortdescription" : "Test Ice Staff",
+  "category" : "staff",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "staff"],
+  "tooltipKind" : "reweapon",
+
+  // handle + crown + stone flattened by /projectiles/re/staff/generate_sprites.py
+  "inventoryIcon" : "/items/active/reweapons/test/staff/art/icestaff.png",
+
+  // vanilla generated-staff animation: parts handle / crown / stone / chargeEffect, state
+  // type "charge" (idle, charge, spark, charged, discharge), sounds "<element>charge" etc.
+  "animation" : "/items/active/weapons/staff/generated/generatedstaff.animation",
+  "animationParts" : {
+    "handle" : "/items/active/weapons/staff/generated/handle/1.png",
+    "crown" : "/items/active/weapons/staff/generated/crown/3.png",
+    "stone" : "/items/active/weapons/staff/generated/stone/ice.png",
+    "chargeEffect" : "/items/active/weapons/staff/generated/glow/ice.png"
+  },
+  "animationCustom" : {
+    // the vanilla glow grows over 13 frames: stretch it over exactly the charge time, so the
+    // orb is full when the bar is (the core then switches to "spark" -> "charged")
+    "animatedParts" : { "stateTypes" : { "charge" : { "states" : { "charge" : { "cycle" : 0.9 } } } } },
+    "lights" : { "glow" : { "color" : [12, 40, 70] } },
+    "particleEmitters" : {
+      "castburst" : {
+        "active" : false, "transformationGroups" : ["weapon"],
+        "emissionRate" : 1, "burstCount" : 10,
+        "offsetRegion" : [-0.35, 1.35, 0.35, 2.05],
+        "particles" : [
+          { "particle" : "iceswoosh1" },
+          { "particle" : "iceswoosh2" },
+          { "particle" : "iceswoosh3" }
+        ]
+      }
+    },
+    "sounds" : {
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ],
+      "swing" : [ "/sfx/melee/charge_full_swing1.ogg", "/sfx/melee/charge_full_swing2.ogg" ],
+      "fieldcast" : [ "/sfx/melee/barrier_create_ice.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "staff",
+    "element" : "ice",
+    "baseDps" : 10,
+    "energyMax" : 100,
+    "sprite" : "/items/active/reweapons/test/staff/art/icestaff.png",
+    // the orb, in item space (stone part: 1.19 blocks above the sprite centre + part offset 0.5);
+    // spellcast.lua rotates it with the stance, so spells leave from the orb as drawn
+    "muzzleOffset" : [0, 1.7],
+    "aimOffset" : 0,
+    "transformationGroups" : { "weapon" : { } },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : 0, "twoHanded" : false, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // charging: staff raised in front, fixed pose (the aim only decides the facing)
+      "charge" : { "armRotation" : 20, "weaponRotation" : -20, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "charged" : { "armRotation" : 30, "weaponRotation" : -15, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // release: the staff snaps down along the aim line, orb first
+      "cast" : { "duration" : 0.18, "armRotation" : -5, "weaponRotation" : -80, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "recover" : { "duration" : 0.22, "armRotation" : -45, "weaponRotation" : -30, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // secondary: "swings the staff" (abilities/staff/staffswing.lua)
+      "windup" : { "duration" : 0.08, "armRotation" : 65, "weaponRotation" : -5, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "swing" : { "duration" : 0.15, "armRotation" : -50, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : false }
+    },
+
+    "abilities" : {
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/staff/spellcast.lua",
+        "name" : "Icicle Wave",
+        "charge" : {
+          "time" : 0.9,
+          "sound" : "<elementalType>charge",
+          "fullSound" : "<elementalType>fullcharge",
+          "loopSound" : "<elementalType>chargedloop",
+          "particleEmitter" : "<elementalType>charge",
+          "animationStates" : { "charge" : "charge" },
+          "fullAnimationStates" : { "charge" : "spark" },
+          "endAnimationStates" : { "charge" : "discharge" }
+        },
+        // release sequence only (cast + recover stance); the core adds the charge time
+        "cycleTime" : 0.4,
+        "hitSlots" : 1,
+        "castSound" : "iceactivate",
+        "castEmitter" : "castburst",
+        "glowColor" : [40, 135, 235],
+        "glowIdle" : 0.3,
+        "projectile" : { "type" : "re_iciclewave" }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/staff/icefield.lua",
+        "name" : "Ice Field",
+        "description" : "A field of ice spreads around you. Enemies inside are slowed by 50% and take 35% more ice damage.",
+        "energyCost" : 60,
+        "duration" : 6.0,
+        "impactSound" : "fieldcast",
+        "impactEmitter" : "castburst",
+        // radius 7 blocks at scale 1 (projectile "fieldEffect" behaviour and sprite)
+        "projectile" : { "type" : "re_icefield" }
+      }
+    }
+  }
+}

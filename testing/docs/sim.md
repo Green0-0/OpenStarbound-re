@@ -248,7 +248,7 @@ Player (player mode only):
 - `playerGive(item)`, `playerEquip(slot, item)` with slot `primary` / `alt`
   (item goes to the bag and is linked to action bar slot 1), `swap`, or an
   equipment slot (`head`, `chest`, `legs`, `back`, cosmetics)
-- `playerEquipTech(name)`, `playerSetPosition(pos)`, `playerAim(pos)`
+- `playerEquipTech(name)`, `playerSetPosition(pos)` (pos = FEET position, `Player::moveTo`; `playerInfo().position` is the body centre, 2.5 higher), `playerAim(pos)`
 - `playerControl(controls, ticks)`: hold `{left, right, up, down, jump, walk,
   primary, alt, special=n, aim={x,y}}` for `ticks` ticks then release all (fire
   buttons get begin/end edges exactly like mouse down/up). Call `t.wait(ticks)`

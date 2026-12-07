@@ -1,0 +1,14 @@
+{
+  "id": "re_charge_guard",
+  "name": "Guarded Charge",
+  "description": "Damage taken while charging -50%.",
+  "rarity": "rare",
+  "categories": [
+    "melee",
+    "staff"
+  ],
+  "icon": "/re/traits/icons_projectile/re_charge_guard.png",
+  "stats": {
+    "chargeDamageTaken": -0.5
+  }
+}

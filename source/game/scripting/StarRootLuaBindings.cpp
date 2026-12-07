@@ -483,6 +483,8 @@ Json LuaBindings::RootCallbacks::itemConfig(Root* root, Json const& descJson, Ma
 
 Json LuaBindings::RootCallbacks::createItem(Root* root, Json const& descriptor, Maybe<float> const& level, Maybe<uint64_t> const& seed) {
   auto item = root->itemDatabase()->item(ItemDescriptor(descriptor), level, seed);
+  if (!item) // null descriptor, or item removed by re limbo (doc/combat/limbo.md): nil
+    return {};
   return item->descriptor().toJson();
 }
 

@@ -1,0 +1,14 @@
+{
+  // SPEC rare: "Hit enemies are slowed by 20% (max 1 stack per sec, stacks up to 3 times, stacks
+  // all disappear after 2 seconds of not being hit), ineffective on bosses".
+  "id" : "slow",
+  "name" : "Hamstring",
+  "description" : "Hit enemies are slowed by 20% per stack (one stack per second, up to 3; all stacks vanish 2 seconds after the last hit). Ineffective on bosses.",
+  "rarity" : "rare",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/slow.png",
+  "onHit" : [
+    { "type" : "stack", "id" : "trait_slow", "max" : 3, "interval" : 1, "duration" : 2, "bossImmune" : true,
+      "stats" : { "reSlow" : 0.2 }, "effect" : "re_slow" }
+  ]
+}

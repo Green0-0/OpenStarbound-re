@@ -1,0 +1,11 @@
+{
+  // SPEC common: "Attack / Charging Speed +40%". attackSpeed: basic attack sequences and gun
+  // fire rate take 1 / 1.4 of their time; chargeSpeed: charge time = base / 1.4.
+  "id" : "attack_speed",
+  "name" : "Quick Hands",
+  "description" : "Attack speed and charging speed +40%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/attack_speed.png",
+  "stats" : { "attackSpeed" : 0.4, "chargeSpeed" : 0.4 }
+}

@@ -1,0 +1,24 @@
+{
+  // Reference gun bullet. Uses the vanilla standard bullet sprite.
+  "projectileName" : "re_refbullet",
+  "image" : "/projectiles/guns/bullets/standardbullet/standardbullet.png",
+  "frameNumber" : 1,
+  "animationCycle" : 0.25,
+  "physics" : "laser",
+  "flippable" : true,
+  "pointLight" : false,
+  "speed" : 110,
+  "timeToLive" : 1.2,
+  "power" : 5,
+  "knockback" : 4,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "damageKind" : "standardbullet",
+  "actionOnReap" : [
+    { "action" : "spark" },
+    { "action" : "sound", "options" : [ "/sfx/gun/impact_bullet.ogg" ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

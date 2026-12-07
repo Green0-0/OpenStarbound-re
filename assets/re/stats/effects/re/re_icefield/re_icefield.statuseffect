@@ -1,0 +1,18 @@
+{
+  // Standing in an Ice Field (ice staff secondary, projectile re_icefield): 50% slower and
+  // +35% damage taken from ice attacks of re-weapons. Kept alive by the field's
+  // "fieldEffect" behaviour (re-applied every 0.2 s for 0.6 s), so it ends shortly after
+  // the entity leaves the field or the field fades.
+  //   slow            -> stat reSlow (the generic re_slow effect turns it into a speed
+  //                      modifier; this effect keeps re_slow alive). Not applied to bosses.
+  //   iceVulnerability -> stat reDamageTaken_ice (read by /scripts/re/damagepipeline.lua for
+  //                      requests whose sourceData.element is "ice"). Bosses included.
+  "name" : "re_icefield",
+  "effectConfig" : {
+    "slow" : 0.5,
+    "iceVulnerability" : 0.35,
+    "bossImmuneToSlow" : true
+  },
+  "defaultDuration" : 0.6,
+  "scripts" : [ "re_icefield.lua" ]
+}

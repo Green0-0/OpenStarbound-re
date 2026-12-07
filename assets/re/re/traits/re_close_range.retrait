@@ -1,0 +1,20 @@
+{
+  "id": "re_close_range",
+  "name": "Point Blank",
+  "description": "Up to +50% damage against close enemies (-5% per block of distance from the firing point).",
+  "rarity": "uncommon",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_close_range.png",
+  "target": [
+    {
+      "type": "distance",
+      "base": 0.5,
+      "perBlock": -0.05,
+      "min": 0,
+      "max": 0.5
+    }
+  ]
+}

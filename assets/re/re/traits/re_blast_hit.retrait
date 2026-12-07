@@ -1,0 +1,18 @@
+{
+  "id": "re_blast_hit",
+  "name": "Blast Impact",
+  "description": "Every enemy hit bursts in a 2.5 block radius, hitting other nearby enemies for 100% of that hit's damage.",
+  "rarity": "uncommon",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_blast_hit.png",
+  "script": "/re/traits/re_blast_hit.lua",
+  "config": {
+    "radius": 2.5,
+    "damageFraction": 1.0,
+    "projectile": "re_traitblast",
+    "projectileRadius": 2.5
+  }
+}

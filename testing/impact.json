@@ -82,6 +82,8 @@
   {"paths": ["**/*.ogg", "**/*.wav", "**/sfx/**", "**/music/**"], "tiers": ["assets"], "why": "audio"},
   {"paths": ["**/*.lua"], "tiers": ["sim"], "tags": {"sim": ["*"]}, "why": "Lua scripts (any scenario may run them)"},
   {"paths": ["**/*.patch", "**/*.patch?", "**/*.patchlist", "**/*.patch.lua"], "tiers": ["assets", "sim"], "tags": {"sim": ["smoke"]}, "why": "asset patches"},
+  {"paths": ["assets/re/**"], "tiers": ["static", "assets", "sim", "client"], "tags": {"sim": ["combat", "item", "projectile", "status"], "client": ["combat"]}, "why": "re-combat overhaul content: weapon framework, traits, projectiles, status hooks loaded into every status controller"},
+  {"paths": ["assets/sandbox/**"], "tiers": ["static", "assets", "sim", "client"], "tags": {"sim": ["sandbox"], "client": ["sandbox"]}, "why": "debug scenario content: sandbox worlds, objects, training dummies, panes"},
   {"paths": ["assets/opensb/**"], "tiers": ["assets", "sim"], "tags": {"sim": ["smoke"]}, "why": "OpenStarbound base assets"},
   {"paths": ["testing/assets/sbtest/lua/**"], "tiers": ["sim", "client"], "tags": {"sim": ["*"], "client": ["smoke"]}, "why": "sbtest Lua library / host drivers"},
   {"paths": ["testing/assets/sbtest/fixtures/**"], "tiers": ["assets", "sim", "client"], "tags": {"sim": ["*"], "client": ["*"]}, "why": "test fixtures"},

@@ -388,6 +388,10 @@ String CommandProcessor::spawnItem(ConnectionId connectionId, String const& argu
     if (arguments.size() >= 5)
       seed = lexicalCast<uint64_t>(arguments.at(4));
 
+    // re limbo (doc/combat/limbo.md)
+    if (Root::singleton().itemDatabase()->isRemovedItem(kind))
+      return strf("Item '{}' has been removed from the game (see /items/re_limbo.config)", kind);
+
     bool done = m_universe->executeForClient(connectionId, [&](WorldServer* world, PlayerPtr const& player) {
         auto itemDatabase = Root::singleton().itemDatabase();
         world->addEntity(ItemDrop::createRandomizedDrop(itemDatabase->item(ItemDescriptor(kind, amount, parameters), level, seed, true), player->aimPosition()));

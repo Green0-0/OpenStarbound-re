@@ -1,0 +1,12 @@
+{
+  // SPEC uncommon: "Enemies at max hp are hit for +100% damage" (health >= 99.9% before the hit).
+  "id" : "max_hp_strike",
+  "name" : "Opening Strike",
+  "description" : "Enemies at full health are hit for +100% damage.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/max_hp_strike.png",
+  "target" : [
+    { "type" : "targetHealth", "above" : 0.999, "multiplier" : 2.0 }
+  ]
+}

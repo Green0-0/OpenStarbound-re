@@ -58,6 +58,153 @@ EnumMap<ItemType> ItemTypeNames{
   {ItemType::AugmentItem, "augmentitem"}
 };
 
+// ---- re limbo (doc/combat/limbo.md) ------------------------------------------
+// Data-driven rules from /items/re_limbo.config, evaluated once per item when
+// the database is built.
+
+namespace {
+  // Case-insensitive wildcard match on lowercased utf8: '*' any run, '?' any one byte.
+  bool limboGlobMatch(std::string const& pattern, std::string const& text) {
+    size_t p = 0, t = 0, star = NPos, mark = 0;
+    while (t < text.size()) {
+      if (p < pattern.size() && (pattern[p] == '?' || pattern[p] == text[t])) {
+        ++p;
+        ++t;
+      } else if (p < pattern.size() && pattern[p] == '*') {
+        star = p++;
+        mark = t;
+      } else if (star != NPos) {
+        p = star + 1;
+        t = ++mark;
+      } else {
+        return false;
+      }
+    }
+    while (p < pattern.size() && pattern[p] == '*')
+      ++p;
+    return p == pattern.size();
+  }
+
+  List<std::string> limboPatterns(Json const& value) {
+    List<std::string> res;
+    if (value.isType(Json::Type::Array)) {
+      for (auto const& v : value.iterateArray())
+        res.append(v.toString().toLower().utf8());
+    } else {
+      res.append(value.toString().toLower().utf8());
+    }
+    return res;
+  }
+
+  bool limboAnyMatch(List<std::string> const& patterns, std::string const& text) {
+    for (auto const& pattern : patterns)
+      if (limboGlobMatch(pattern, text))
+        return true;
+    return false;
+  }
+}
+
+struct ItemDatabase::LimboRules {
+  // Everything lowercased
+  struct Subject {
+    std::string name;
+    std::string category;
+    std::string type;
+    std::string path;
+    std::string builder;
+    List<std::string> itemTags;
+    bool twoHanded = false;
+  };
+
+  struct Rule {
+    // Matchers present in the rule must all match (AND); inside one matcher any
+    // of the listed patterns may match (OR).  A rule without matchers never
+    // matches.
+    Maybe<List<std::string>> name;
+    Maybe<List<std::string>> category;
+    Maybe<List<std::string>> itemTags;
+    Maybe<List<std::string>> type;
+    Maybe<List<std::string>> path;
+    Maybe<List<std::string>> builder;
+    Maybe<bool> twoHanded;
+    List<Rule> except;
+
+    Rule(Json const& config, String const& where) {
+      for (auto const& pair : config.iterateObject()) {
+        String const& key = pair.first;
+        if (key == "name")
+          name = limboPatterns(pair.second);
+        else if (key == "category")
+          category = limboPatterns(pair.second);
+        else if (key == "itemTags")
+          itemTags = limboPatterns(pair.second);
+        else if (key == "type")
+          type = limboPatterns(pair.second);
+        else if (key == "path")
+          path = limboPatterns(pair.second);
+        else if (key == "builder")
+          builder = limboPatterns(pair.second);
+        else if (key == "twoHanded")
+          twoHanded = pair.second.toBool();
+        else if (key == "except") {
+          for (auto const& e : pair.second.iterateArray())
+            except.append(Rule(e, where));
+        } else if (key != "comment")
+          Logger::warn("ItemDatabase: unknown key '{}' in {} rule of /items/re_limbo.config", key, where);
+      }
+      if (!hasMatchers())
+        Logger::warn("ItemDatabase: {} rule of /items/re_limbo.config has no matchers and is ignored", where);
+    }
+
+    bool hasMatchers() const {
+      return name || category || itemTags || type || path || builder || twoHanded;
+    }
+
+    bool matches(Subject const& subject) const {
+      if (!hasMatchers())
+        return false;
+      if (type && !limboAnyMatch(*type, subject.type))
+        return false;
+      if (twoHanded && *twoHanded != subject.twoHanded)
+        return false;
+      if (category && !limboAnyMatch(*category, subject.category))
+        return false;
+      if (name && !limboAnyMatch(*name, subject.name))
+        return false;
+      if (itemTags) {
+        bool any = false;
+        for (auto const& tag : subject.itemTags) {
+          if (limboAnyMatch(*itemTags, tag)) {
+            any = true;
+            break;
+          }
+        }
+        if (!any)
+          return false;
+      }
+      if (path && !limboAnyMatch(*path, subject.path))
+        return false;
+      if (builder && !limboAnyMatch(*builder, subject.builder))
+        return false;
+      for (auto const& e : except)
+        if (e.matches(subject))
+          return false;
+      return true;
+    }
+  };
+
+  static bool anyMatches(List<Rule> const& rules, Subject const& subject) {
+    for (auto const& rule : rules)
+      if (rule.matches(subject))
+        return true;
+    return false;
+  }
+
+  List<Rule> removed;
+  List<Rule> forceTwoHanded;
+  size_t forcedCount = 0;
+};
+
 uint64_t ItemDatabase::getCountOfItem(List<ItemPtr> const& bag, ItemDescriptor const& item, bool exactMatch) {
   auto normalizedBag = normalizeBag(bag);
   return getCountOfItem(normalizedBag, item, exactMatch);
@@ -135,11 +282,18 @@ bool ItemDatabase::canMakeRecipe(ItemRecipe const& recipe, HashMap<ItemDescripto
 
 ItemDatabase::ItemDatabase()
   : m_luaRoot(make_shared<LuaRoot>()), m_rebuilder(make_shared<Rebuilder>("item")) {
+  loadLimboRules();
   scanItems();
   addObjectItems();
   addCodexes();
   scanRecipes();
   addBlueprints();
+  if (m_limboRules) {
+    Logger::info("ItemDatabase: re limbo removed {} items and forces {} items two-handed (/items/re_limbo.config)",
+        m_removedItems.size(), m_limboRules->forcedCount);
+    // only needed while scanning
+    m_limboRules.reset();
+  }
 }
 
 void ItemDatabase::cleanup() {
@@ -181,6 +335,20 @@ bool ItemDatabase::hasItem(String const& itemName) const {
   return m_items.contains(itemName);
 }
 
+bool ItemDatabase::isRemovedItem(String const& itemName) const {
+  return m_removedItems.contains(itemName);
+}
+
+StringList ItemDatabase::removedItems() const {
+  return m_removedItems.keys();
+}
+
+bool ItemDatabase::isForcedTwoHanded(String const& itemName) const {
+  if (auto p = m_items.ptr(itemName))
+    return p->forceTwoHanded;
+  return false;
+}
+
 ItemType ItemDatabase::itemType(String const& itemName) const {
   return itemData(itemName).type;
 }
@@ -203,6 +371,10 @@ ItemDatabase::ItemConfig ItemDatabase::itemConfig(String const& itemName, Json p
   itemConfig.config = jsonMerge(itemConfig.config, data.customConfig);
   itemConfig.parameters = parameters;
 
+  // re limbo: the build script sees the item as two-handed already...
+  if (data.forceTwoHanded)
+    itemConfig.config = itemConfig.config.set("twoHanded", true);
+
   if (auto builder = itemConfig.config.optString("builder")) {
     RecursiveMutexLocker locker(m_luaMutex);
     auto context = m_luaRoot->createContext(*builder);
@@ -210,6 +382,22 @@ ItemDatabase::ItemConfig ItemDatabase::itemConfig(String const& itemName, Json p
     context.setCallbacks("sb", LuaBindings::makeUtilityCallbacks());
     luaTie(itemConfig.config, itemConfig.parameters) = context.invokePath<LuaTupleReturn<Json, Json>>(
         "build", itemConfig.directory, itemConfig.config, itemConfig.parameters, level, seed);
+
+    // ...and whatever the build script returned still is.  This is the single
+    // point every item config passes through (Item reads twoHanded with
+    // instanceValue, i.e. parameters first, then config).
+    if (data.forceTwoHanded) {
+      if (itemConfig.config.isType(Json::Type::Object) && itemConfig.config.get("twoHanded", Json()) != Json(true))
+        itemConfig.config = itemConfig.config.set("twoHanded", true);
+    }
+  }
+
+  // An explicit per-instance "twoHanded": false (saved items, script-made
+  // descriptors) must not win over the rule either.
+  if (data.forceTwoHanded && itemConfig.parameters.isType(Json::Type::Object)) {
+    auto parameter = itemConfig.parameters.get("twoHanded", Json());
+    if (!parameter.isNull() && parameter != Json(true))
+      itemConfig.parameters = itemConfig.parameters.set("twoHanded", true);
   }
 
   return itemConfig;
@@ -235,6 +423,8 @@ ItemPtr ItemDatabase::itemShared(ItemDescriptor descriptor, Maybe<float> level, 
     locker.unlock();
 
     ItemPtr item = tryCreateItem(descriptor, level, seed);
+    if (!item) // removed by re limbo
+      return {};
     get<2>(entry) = item->parameters().optUInt("seed"); // Seed could've been changed by the buildscript
 
     locker.lock();
@@ -354,6 +544,9 @@ ItemRecipe ItemDatabase::getPreciseRecipeForMaterials(String const& group, List<
 
 ItemRecipe ItemDatabase::parseRecipe(Json const& config) const {
   ItemRecipe res;
+  // re limbo: a recipe that makes or needs a removed item does not exist
+  if (recipeUsesRemovedItem(config))
+    return res;
   try {
     res.currencyInputs = jsonToMapV<StringMap<uint64_t>>(config.get("currencyInputs", JsonObject()), mem_fn(&Json::toUInt));
 
@@ -413,8 +606,11 @@ ItemPtr ItemDatabase::applyAugment(ItemPtr const item, AugmentItem* augment) con
 
     if (luaResult) {
       if (!get<0>(*luaResult).isNull()) {
+        auto augmented = ItemDatabase::item(ItemDescriptor(get<0>(*luaResult)));
+        if (!augmented) // result was removed by re limbo: leave item and augment alone
+          return item;
         augment->take(get<1>(*luaResult).value(1));
-        return ItemDatabase::item(ItemDescriptor(get<0>(*luaResult)));
+        return augmented;
       }
     }
   }
@@ -442,8 +638,10 @@ bool ItemDatabase::ageItem(ItemPtr& item, double aging) const {
   locker.unlock();
 
   if (aged && *aged != original) {
-    item = ItemDatabase::item(*aged);
-    return true;
+    if (auto agedItem = ItemDatabase::item(*aged)) {
+      item = agedItem;
+      return true;
+    }
   }
 
   return false;
@@ -517,6 +715,13 @@ ItemPtr ItemDatabase::tryCreateItem(ItemDescriptor const& descriptor, Maybe<floa
   try {
     if (newDescriptor.name() == "perfectlygenericitem" && newDescriptor.parameters().contains("genericItemStorage"))
       newDescriptor = ItemDescriptor(descriptor.parameters().get("genericItemStorage"));
+    // re limbo: removed items yield nothing.  This is not an error: no log, no
+    // rebuild scripts, no perfectlygenericitem stand-in.
+    if (m_removedItems.contains(newDescriptor.name())) {
+      if (ignoreInvalid)
+        throw ItemException::format("Item '{}' has been removed from the game (/items/re_limbo.config)", newDescriptor.name());
+      return {};
+    }
     result = createItem(m_items.get(newDescriptor.name()).type, itemConfig(newDescriptor.name(), newDescriptor.parameters(), level, seed));
     result->setCount(descriptor.count());
   } catch (std::exception const& e) {
@@ -524,6 +729,10 @@ ItemPtr ItemDatabase::tryCreateItem(ItemDescriptor const& descriptor, Maybe<floa
       bool success = m_rebuilder->rebuild(descriptor.toJson(), strf("{}", outputException(e, false)), [&](Json const& store) -> String {
         try {
           ItemDescriptor newDescriptor(store);
+          if (m_removedItems.contains(newDescriptor.name())) {
+            result.reset();
+            return {};
+          }
           result = createItem(m_items.get(newDescriptor.name()).type, itemConfig(newDescriptor.name(), newDescriptor.parameters(), level, seed));
           result->setCount(newDescriptor.count());
         }
@@ -556,6 +765,9 @@ ItemPtr ItemDatabase::tryCreateItem(ItemDescriptor const& descriptor, Maybe<floa
 
 ItemDatabase::ItemData const& ItemDatabase::itemData(String const& name) const {
   if (auto p = m_items.ptr(name))
+    return *p;
+  // re limbo: metadata of removed items stays available
+  if (auto p = m_removedItems.ptr(name))
     return *p;
   throw ItemException::format("No such item '{}'", name);
 }
@@ -593,11 +805,75 @@ void ItemDatabase::addItemSet(ItemType type, String const& extension) {
       throw ItemException(strf("Could not load item asset {}", file), e);
     }
 
-    if (m_items.contains(data.name))
+    if (m_items.contains(data.name) || m_removedItems.contains(data.name))
       throw ItemException(strf("Duplicate item name '{}' found", data.name));
 
-    m_items[data.name] = data;
+    registerItem(std::move(data), assets->json(file), file);
   }
+}
+
+void ItemDatabase::loadLimboRules() {
+  auto assets = Root::singleton().assets();
+  String const path = "/items/re_limbo.config";
+  if (!assets->assetExists(path))
+    return;
+
+  try {
+    auto config = assets->json(path);
+    auto rules = make_shared<LimboRules>();
+    for (auto const& rule : config.getArray("removed", {}))
+      rules->removed.append(LimboRules::Rule(rule, "removed"));
+    for (auto const& rule : config.getArray("forceTwoHanded", {}))
+      rules->forceTwoHanded.append(LimboRules::Rule(rule, "forceTwoHanded"));
+    if (!rules->removed.empty() || !rules->forceTwoHanded.empty())
+      m_limboRules = std::move(rules);
+  } catch (std::exception const& e) {
+    Logger::error("ItemDatabase: could not load {}, no limbo rules applied: {}", path, outputException(e, false));
+  }
+}
+
+void ItemDatabase::registerItem(ItemData data, Json const& config, String const& assetPath) {
+  if (m_limboRules) {
+    LimboRules::Subject subject;
+    subject.name = data.name.toLower().utf8();
+    subject.type = ItemTypeNames.getRight(data.type).toLower().utf8();
+    subject.path = assetPath.toLower().utf8();
+    if (auto category = config.get("category", Json()); category.isType(Json::Type::String))
+      subject.category = category.toString().toLower().utf8();
+    if (auto builder = config.get("builder", Json()); builder.isType(Json::Type::String))
+      subject.builder = AssetPath::relativeTo(data.directory, builder.toString()).toLower().utf8();
+    if (auto twoHanded = config.get("twoHanded", Json()); twoHanded.isType(Json::Type::Bool))
+      subject.twoHanded = twoHanded.toBool();
+    for (auto const& tag : data.itemTags)
+      subject.itemTags.append(tag.toLower().utf8());
+
+    if (LimboRules::anyMatches(m_limboRules->removed, subject)) {
+      m_removedItems[data.name] = std::move(data);
+      return;
+    }
+    if (LimboRules::anyMatches(m_limboRules->forceTwoHanded, subject)) {
+      data.forceTwoHanded = true;
+      ++m_limboRules->forcedCount;
+    }
+  }
+
+  String name = data.name;
+  m_items[name] = std::move(data);
+}
+
+bool ItemDatabase::recipeUsesRemovedItem(Json const& recipeConfig) const {
+  if (m_removedItems.empty())
+    return false;
+  try {
+    if (m_removedItems.contains(ItemDescriptor(recipeConfig.get("output", Json())).name()))
+      return true;
+    for (auto const& input : recipeConfig.getArray("input", {}))
+      if (m_removedItems.contains(ItemDescriptor(input).name()))
+        return true;
+  } catch (std::exception const&) {
+    // malformed recipes are reported by parseRecipe
+  }
+  return false;
 }
 
 void ItemDatabase::addObjectDropItem(String const& objectPath, Json const& objectConfig) {
@@ -630,10 +906,11 @@ void ItemDatabase::addObjectDropItem(String const& objectPath, Json const& objec
 
   data.customConfig = std::move(customConfig);
 
-  if (m_items.contains(data.name))
+  if (m_items.contains(data.name) || m_removedItems.contains(data.name))
     throw ItemException(strf("Object drop '{}' shares name with existing item", data.name));
 
-  m_items[data.name] = std::move(data);
+  // objectConfig, not customConfig: data.customConfig was moved from above
+  registerItem(std::move(data), objectConfig, objectPath);
 }
 
 void ItemDatabase::scanItems() {
@@ -691,7 +968,10 @@ void ItemDatabase::scanRecipes() {
   assets->queueJsons(files);
   for (auto& file : files) {
     try {
-      m_recipes.add(parseRecipe(assets->json(file)));
+      auto recipe = parseRecipe(assets->json(file));
+      // null: the recipe makes or needs an item removed by re limbo
+      if (!recipe.isNull())
+        m_recipes.add(std::move(recipe));
     } catch (std::exception const& e) {
       Logger::error("Could not load recipe {}: {}", file, outputException(e, false));
     }
@@ -704,6 +984,8 @@ void ItemDatabase::addBlueprints() {
   for (auto const& recipe : m_recipes) {
     auto baseDesc = recipe.output;
     auto baseItem = itemShared(baseDesc);
+    if (!baseItem)
+      continue;
 
     String blueprintName = strf("{}-recipe", baseItem->name());
     if (m_items.contains(blueprintName))

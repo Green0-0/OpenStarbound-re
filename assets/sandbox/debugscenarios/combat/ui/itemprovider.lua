@@ -77,6 +77,9 @@ end
 function provider.indexOne(unit)
   local c = root.assetJson(unit.path)
   if type(c) ~= "table" or type(c.itemName) ~= "string" or not included(unit, c) then return nil end
+  -- Items removed by /items/re_limbo.config (doc/combat/limbo.md) still have an asset file but
+  -- are not in the item database: root.itemFile is nil for them. Do not list what cannot be spawned.
+  if root.itemFile and root.itemFile(c.itemName) == nil then return nil end
   local rarity = lower(c.rarity or "common")
   local title = tostring(c.shortdescription or c.itemName)
   local tags = {}

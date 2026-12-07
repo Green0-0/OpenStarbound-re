@@ -1,0 +1,21 @@
+{
+  "id": "re_seeker",
+  "name": "Chain Seeker",
+  "description": "Penetration +1. After hitting an enemy the projectile redirects towards the closest next enemy within 20 blocks.",
+  "rarity": "rare",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_seeker.png",
+  "stats": {
+    "pierce": 1
+  },
+  "script": "/re/traits/re_seeker.lua",
+  "config": {
+    "behavior": {
+      "type": "re_redirect",
+      "range": 20
+    }
+  }
+}

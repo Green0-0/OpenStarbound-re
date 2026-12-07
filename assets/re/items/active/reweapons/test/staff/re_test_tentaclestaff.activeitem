@@ -1,0 +1,154 @@
+{
+  // Tentacle staff: Tendril Shot (charged) + Tentacle Unleash (secondary).
+  //
+  // Test staff of the re-combat framework (doc/combat/framework.md). No basic attack: hold
+  // to charge (cannot move, a hit interrupts, air freeze once per airtime: all by the core),
+  // release at full to cast from the orb in the aim direction. Mid-range on purpose.
+  //
+  // Numbers (energy gain is 5/s of base cycle time, so a cast that connects pays
+  // 5 * (charge + release) energy):
+  //   Tendril Shot charge 0.7 s + release 0.35 s = 1.05 s cycle -> 10 dps * 1.05 * 1.2 = 12.6
+  //                damage over 5 pellets (2.52 each) in a 0.36 rad (20.6 degree) fan, range 18
+  //                blocks, no pierce. Fastest charge: all five only land up close (the fan is
+  //                3.6 blocks wide at 10 blocks), so hitSlots 3: 1.75 energy per pellet hit.
+  //   Tentacle Unleash  50 of 120 energy (10 connecting casts, 10 s): the one secondary that
+  //                is mostly damage, so it is the most expensive per second of combat. Stab 12,
+  //                then 3 per tick for 3 s (6 ticks = 30 in total on a target that cannot get
+  //                away; every tick knocks it up and away, so in the open it is the stab, a
+  //                tick or two and 3 s of a lane the enemy cannot walk through). Range 14 blocks.
+  "itemName" : "re_test_tentaclestaff",
+  "price" : 600,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "Spits a spread of grasping tendrils. Can call a giant tentacle out of the ground.",
+  "shortdescription" : "Test Tentacle Staff",
+  "category" : "staff",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "staff"],
+  "tooltipKind" : "reweapon",
+
+  // handle + crown + stone flattened by /projectiles/re/staff/generate_sprites.py
+  "inventoryIcon" : "/items/active/reweapons/test/staff/art/tentaclestaff.png",
+
+  // vanilla generated-staff animation: parts handle / crown / stone / chargeEffect, state
+  // type "charge" (idle, charge, spark, charged, discharge), sounds "<element>charge" etc.
+  "animation" : "/items/active/weapons/staff/generated/generatedstaff.animation",
+  "animationParts" : {
+    "handle" : "/items/active/weapons/staff/generated/handle/7.png",
+    "crown" : "/items/active/weapons/staff/generated/crown/4.png",
+    "stone" : "/items/active/reweapons/test/staff/art/stone_tentacle.png",
+    "chargeEffect" : "/items/active/reweapons/test/staff/art/glow_tentacle.png"
+  },
+  "animationCustom" : {
+    // the vanilla glow grows over 13 frames: stretch it over exactly the charge time, so the
+    // orb is full when the bar is (the core then switches to "spark" -> "charged")
+    "animatedParts" : { "stateTypes" : { "charge" : { "states" : { "charge" : { "cycle" : 0.7 } } } } },
+    "lights" : { "glow" : { "color" : [48, 20, 66] } },
+    "particleEmitters" : {
+      "poisoncharge" : {
+        "active" : false, "transformationGroups" : ["weapon"],
+        "emissionRate" : 10,
+        "offsetRegion" : [-0.5, 1.0, 0.5, 2.5],
+        "particles" : [
+          { "particle" : { "type" : "ember", "size" : 1.5, "color" : [203, 140, 232, 230], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [6, 6], "timeToLive" : 0.2 } } },
+          { "particle" : { "type" : "ember", "size" : 2, "color" : [128, 62, 168, 230], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [6, 6], "timeToLive" : 0.2 } } },
+          { "particle" : { "type" : "ember", "size" : 1, "color" : [255, 170, 230, 230], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [6, 6], "timeToLive" : 0.2 } } }
+        ]
+      },
+      "castburst" : {
+        "active" : false, "transformationGroups" : ["weapon"],
+        "emissionRate" : 1, "burstCount" : 12,
+        "offsetRegion" : [-0.35, 1.35, 0.35, 2.05],
+        "particles" : [
+          { "particle" : { "type" : "ember", "size" : 1.5, "color" : [203, 140, 232, 240], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [14, 14], "timeToLive" : 0.2 } } },
+          { "particle" : { "type" : "ember", "size" : 2, "color" : [255, 170, 230, 240], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [14, 14], "timeToLive" : 0.2 } } }
+        ]
+      }
+    },
+    "sounds" : {
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ],
+      "swing" : [ "/sfx/melee/charge_full_swing1.ogg", "/sfx/melee/charge_full_swing2.ogg" ],
+      "tendrilcast" : [ "/sfx/gun/tentaclegun1.ogg", "/sfx/gun/tentaclegun2.ogg", "/sfx/gun/tentaclegun3.ogg" ],
+      "unleashcast" : [ "/sfx/npc/boss/tentacleboss_tentacle_windup.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "staff",
+    "element" : "poison",
+    "baseDps" : 10,
+    "energyMax" : 120,
+    "sprite" : "/items/active/reweapons/test/staff/art/tentaclestaff.png",
+    // the orb, in item space (stone part: 1.19 blocks above the sprite centre + part offset 0.5);
+    // spellcast.lua rotates it with the stance, so spells leave from the orb as drawn
+    "muzzleOffset" : [0, 1.7],
+    "aimOffset" : 0,
+    "transformationGroups" : { "weapon" : { } },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : 0, "twoHanded" : false, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // charging: staff raised in front, fixed pose (the aim only decides the facing)
+      "charge" : { "armRotation" : 20, "weaponRotation" : -20, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "charged" : { "armRotation" : 30, "weaponRotation" : -15, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // release: the staff snaps down along the aim line, orb first
+      "cast" : { "duration" : 0.15, "armRotation" : -5, "weaponRotation" : -80, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "recover" : { "duration" : 0.2, "armRotation" : -45, "weaponRotation" : -30, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // secondary: "swings the staff" (abilities/staff/staffswing.lua)
+      "windup" : { "duration" : 0.08, "armRotation" : 65, "weaponRotation" : -5, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "swing" : { "duration" : 0.15, "armRotation" : -50, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : false }
+    },
+
+    "abilities" : {
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/staff/spellcast.lua",
+        "name" : "Tendril Shot",
+        "charge" : {
+          "time" : 0.7,
+          "sound" : "<elementalType>charge",
+          "fullSound" : "<elementalType>fullcharge",
+          "loopSound" : "<elementalType>chargedloop",
+          "particleEmitter" : "<elementalType>charge",
+          "animationStates" : { "charge" : "charge" },
+          "fullAnimationStates" : { "charge" : "spark" },
+          "endAnimationStates" : { "charge" : "discharge" }
+        },
+        // release sequence only (cast + recover stance); the core adds the charge time
+        "cycleTime" : 0.35,
+        "hitSlots" : 3,
+        "castSound" : "tendrilcast",
+        "castEmitter" : "castburst",
+        "glowColor" : [165, 75, 225],
+        "glowIdle" : 0.3,
+        "projectile" : { "type" : "re_tendril", "count" : 5, "spread" : 0.36 }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/staff/tentacleunleash.lua",
+        "name" : "Tentacle Unleash",
+        "description" : "A giant tentacle erupts from the ground at the target, stabs upward and thrashes for 3 seconds.",
+        "energyCost" : 50,
+        "range" : 14,
+        "maxDrop" : 10,
+        "stabDamage" : 12,
+        "tickDamage" : 3,
+        "stabDelay" : 0.1,
+        "duration" : 3.0,
+        "lockMovement" : true,
+        "impactSound" : "unleashcast",
+        "impactEmitter" : "castburst",
+        "tentacle" : { "type" : "re_tentacle" },
+        "stab" : { "type" : "re_tentaclestab" }
+      }
+    }
+  }
+}

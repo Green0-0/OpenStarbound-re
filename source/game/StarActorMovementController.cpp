@@ -8,6 +8,19 @@
 
 namespace Star {
 
+// Slack on the coyote time comparison, so that a coyoteTime of N ticks is not
+// cut to N - 1 ticks by float accumulation.
+static float const CoyoteTimeTolerance = 0.004f;
+// How far above the ambulation speed limit (tiles/s) an actor must be moving
+// before it counts as carrying outside momentum (dash, knockback, launch).
+static float const CarriedMomentumTolerance = 0.5f;
+// Below this speed (tiles/s) carried momentum is considered spent.
+static float const CarriedMomentumMinimumSpeed = 1.0f;
+// Step (tiles) of the sideways search for ceiling corner correction, and how
+// much the test body is narrowed so that walls it merely touches don't count.
+static float const CeilingCornerCorrectionStep = 0.0625f;
+static float const CeilingCornerSideMargin = 0.03f;
+
 ActorJumpProfile::ActorJumpProfile() {}
 
 ActorJumpProfile::ActorJumpProfile(Json const& config) {
@@ -20,6 +33,9 @@ ActorJumpProfile::ActorJumpProfile(Json const& config) {
   reJumpDelay = config.optFloat("reJumpDelay");
   autoJump = config.optBool("autoJump");
   collisionCancelled = config.optBool("collisionCancelled");
+  coyoteTime = config.optFloat("coyoteTime");
+  jumpBufferTime = config.optFloat("jumpBufferTime");
+  jumpReleaseVelocityFactor = config.optFloat("jumpReleaseVelocityFactor");
 }
 
 Json ActorJumpProfile::toJson() const {
@@ -32,7 +48,10 @@ Json ActorJumpProfile::toJson() const {
     {"multiJump", jsonFromMaybe(multiJump)},
     {"reJumpDelay", jsonFromMaybe(reJumpDelay)},
     {"autoJump", jsonFromMaybe(autoJump)},
-    {"collisionCancelled", jsonFromMaybe(collisionCancelled)}
+    {"collisionCancelled", jsonFromMaybe(collisionCancelled)},
+    {"coyoteTime", jsonFromMaybe(coyoteTime)},
+    {"jumpBufferTime", jsonFromMaybe(jumpBufferTime)},
+    {"jumpReleaseVelocityFactor", jsonFromMaybe(jumpReleaseVelocityFactor)}
   };
 }
 
@@ -48,6 +67,9 @@ ActorJumpProfile ActorJumpProfile::merge(ActorJumpProfile const& rhs) const {
   merged.reJumpDelay = rhs.reJumpDelay.orMaybe(reJumpDelay);
   merged.autoJump = rhs.autoJump.orMaybe(autoJump);
   merged.collisionCancelled = rhs.collisionCancelled.orMaybe(collisionCancelled);
+  merged.coyoteTime = rhs.coyoteTime.orMaybe(coyoteTime);
+  merged.jumpBufferTime = rhs.jumpBufferTime.orMaybe(jumpBufferTime);
+  merged.jumpReleaseVelocityFactor = rhs.jumpReleaseVelocityFactor.orMaybe(jumpReleaseVelocityFactor);
 
   return merged;
 }
@@ -62,6 +84,11 @@ DataStream& operator>>(DataStream& ds, ActorJumpProfile& movementParameters) {
   ds.read(movementParameters.reJumpDelay);
   ds.read(movementParameters.autoJump);
   ds.read(movementParameters.collisionCancelled);
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds.read(movementParameters.coyoteTime);
+    ds.read(movementParameters.jumpBufferTime);
+    ds.read(movementParameters.jumpReleaseVelocityFactor);
+  }
 
   return ds;
 }
@@ -76,6 +103,11 @@ DataStream& operator<<(DataStream& ds, ActorJumpProfile const& movementParameter
   ds.write(movementParameters.reJumpDelay);
   ds.write(movementParameters.autoJump);
   ds.write(movementParameters.collisionCancelled);
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds.write(movementParameters.coyoteTime);
+    ds.write(movementParameters.jumpBufferTime);
+    ds.write(movementParameters.jumpReleaseVelocityFactor);
+  }
 
   return ds;
 }
@@ -152,6 +184,20 @@ ActorMovementParameters::ActorMovementParameters(Json const& config) {
   gravityEnabled = config.optBool("gravityEnabled");
 
   pathExploreRate = config.optFloat("pathExploreRate");
+
+  groundAcceleration = config.optFloat("groundAcceleration");
+  groundDeceleration = config.optFloat("groundDeceleration");
+  groundTurnAcceleration = config.optFloat("groundTurnAcceleration");
+  airAcceleration = config.optFloat("airAcceleration");
+  airDeceleration = config.optFloat("airDeceleration");
+  airTurnAcceleration = config.optFloat("airTurnAcceleration");
+  fallGravityFactor = config.optFloat("fallGravityFactor");
+  fastFallSpeed = config.optFloat("fastFallSpeed");
+  terminalGravityFactor = config.optFloat("terminalGravityFactor");
+  apexHangGravityFactor = config.optFloat("apexHangGravityFactor");
+  apexHangSpeedThreshold = config.optFloat("apexHangSpeedThreshold");
+  maxFallSpeed = config.optFloat("maxFallSpeed");
+  ceilingCornerCorrection = config.optFloat("ceilingCornerCorrection");
 }
 
 Json ActorMovementParameters::toJson() const {
@@ -195,7 +241,20 @@ Json ActorMovementParameters::toJson() const {
       {"collisionEnabled", jsonFromMaybe(collisionEnabled)},
       {"frictionEnabled", jsonFromMaybe(frictionEnabled)},
       {"gravityEnabled", jsonFromMaybe(gravityEnabled)},
-      {"pathExploreRate", jsonFromMaybe(pathExploreRate)}};
+      {"pathExploreRate", jsonFromMaybe(pathExploreRate)},
+      {"groundAcceleration", jsonFromMaybe(groundAcceleration)},
+      {"groundDeceleration", jsonFromMaybe(groundDeceleration)},
+      {"groundTurnAcceleration", jsonFromMaybe(groundTurnAcceleration)},
+      {"airAcceleration", jsonFromMaybe(airAcceleration)},
+      {"airDeceleration", jsonFromMaybe(airDeceleration)},
+      {"airTurnAcceleration", jsonFromMaybe(airTurnAcceleration)},
+      {"fallGravityFactor", jsonFromMaybe(fallGravityFactor)},
+      {"fastFallSpeed", jsonFromMaybe(fastFallSpeed)},
+      {"terminalGravityFactor", jsonFromMaybe(terminalGravityFactor)},
+      {"apexHangGravityFactor", jsonFromMaybe(apexHangGravityFactor)},
+      {"apexHangSpeedThreshold", jsonFromMaybe(apexHangSpeedThreshold)},
+      {"maxFallSpeed", jsonFromMaybe(maxFallSpeed)},
+      {"ceilingCornerCorrection", jsonFromMaybe(ceilingCornerCorrection)}};
 }
 
 ActorMovementParameters ActorMovementParameters::merge(ActorMovementParameters const& rhs) const {
@@ -249,6 +308,20 @@ ActorMovementParameters ActorMovementParameters::merge(ActorMovementParameters c
 
   merged.pathExploreRate = rhs.pathExploreRate.orMaybe(pathExploreRate);
 
+  merged.groundAcceleration = rhs.groundAcceleration.orMaybe(groundAcceleration);
+  merged.groundDeceleration = rhs.groundDeceleration.orMaybe(groundDeceleration);
+  merged.groundTurnAcceleration = rhs.groundTurnAcceleration.orMaybe(groundTurnAcceleration);
+  merged.airAcceleration = rhs.airAcceleration.orMaybe(airAcceleration);
+  merged.airDeceleration = rhs.airDeceleration.orMaybe(airDeceleration);
+  merged.airTurnAcceleration = rhs.airTurnAcceleration.orMaybe(airTurnAcceleration);
+  merged.fallGravityFactor = rhs.fallGravityFactor.orMaybe(fallGravityFactor);
+  merged.fastFallSpeed = rhs.fastFallSpeed.orMaybe(fastFallSpeed);
+  merged.terminalGravityFactor = rhs.terminalGravityFactor.orMaybe(terminalGravityFactor);
+  merged.apexHangGravityFactor = rhs.apexHangGravityFactor.orMaybe(apexHangGravityFactor);
+  merged.apexHangSpeedThreshold = rhs.apexHangSpeedThreshold.orMaybe(apexHangSpeedThreshold);
+  merged.maxFallSpeed = rhs.maxFallSpeed.orMaybe(maxFallSpeed);
+  merged.ceilingCornerCorrection = rhs.ceilingCornerCorrection.orMaybe(ceilingCornerCorrection);
+
   return merged;
 }
 
@@ -291,6 +364,21 @@ DataStream& operator>>(DataStream& ds, ActorMovementParameters& movementParamete
   ds.read(movementParameters.frictionEnabled);
   ds.read(movementParameters.gravityEnabled);
   ds.read(movementParameters.pathExploreRate);
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds.read(movementParameters.groundAcceleration);
+    ds.read(movementParameters.groundDeceleration);
+    ds.read(movementParameters.groundTurnAcceleration);
+    ds.read(movementParameters.airAcceleration);
+    ds.read(movementParameters.airDeceleration);
+    ds.read(movementParameters.airTurnAcceleration);
+    ds.read(movementParameters.fallGravityFactor);
+    ds.read(movementParameters.fastFallSpeed);
+    ds.read(movementParameters.terminalGravityFactor);
+    ds.read(movementParameters.apexHangGravityFactor);
+    ds.read(movementParameters.apexHangSpeedThreshold);
+    ds.read(movementParameters.maxFallSpeed);
+    ds.read(movementParameters.ceilingCornerCorrection);
+  }
 
   return ds;
 }
@@ -334,6 +422,21 @@ DataStream& operator<<(DataStream& ds, ActorMovementParameters const& movementPa
   ds.write(movementParameters.frictionEnabled);
   ds.write(movementParameters.gravityEnabled);
   ds.write(movementParameters.pathExploreRate);
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds.write(movementParameters.groundAcceleration);
+    ds.write(movementParameters.groundDeceleration);
+    ds.write(movementParameters.groundTurnAcceleration);
+    ds.write(movementParameters.airAcceleration);
+    ds.write(movementParameters.airDeceleration);
+    ds.write(movementParameters.airTurnAcceleration);
+    ds.write(movementParameters.fallGravityFactor);
+    ds.write(movementParameters.fastFallSpeed);
+    ds.write(movementParameters.terminalGravityFactor);
+    ds.write(movementParameters.apexHangGravityFactor);
+    ds.write(movementParameters.apexHangSpeedThreshold);
+    ds.write(movementParameters.maxFallSpeed);
+    ds.write(movementParameters.ceilingCornerCorrection);
+  }
 
   return ds;
 }
@@ -444,8 +547,16 @@ ActorMovementController::ActorMovementController(ActorMovementParameters const& 
 
   m_fallThroughSustain = 0;
   m_lastControlJump = false;
+  m_lastRawControlJump = false;
   m_lastControlDown = false;
   m_targetHorizontalAmbulatingVelocity = 0.0f;
+  m_airTime = 0.0f;
+  m_groundTime = 0.0f;
+  m_coyoteAvailable = false;
+  m_jumpBufferTimer = 0.0f;
+  m_jumpAscent = false;
+  m_carryingMomentum = false;
+  m_gravityFactor = 1.0f;
   m_moveSpeedMultiplier = 1.0f;
 
   resetBaseParameters(parameters);
@@ -574,6 +685,18 @@ bool ActorMovementController::pathfinding() const {
     return m_pathController->pathfinding();
   else
     return false;
+}
+
+float ActorMovementController::airTime() const {
+  return m_airTime;
+}
+
+float ActorMovementController::groundTime() const {
+  return m_groundTime;
+}
+
+bool ActorMovementController::jumpBuffered() const {
+  return m_jumpBufferTimer > 0.0f;
 }
 
 void ActorMovementController::controlRotation(float rotationRate) {
@@ -718,12 +841,27 @@ void ActorMovementController::tickMaster(float dt) {
     m_groundMovement.set(false);
     m_liquidMovement.set(false);
 
+    m_airTime = 0.0f;
+    m_groundTime = 0.0f;
+    m_coyoteAvailable = false;
+    m_jumpBufferTimer = 0.0f;
+    m_jumpAscent = false;
+    m_carryingMomentum = false;
+    m_gravityFactor = 1.0f;
+    m_lastRawControlJump = m_controlJump;
+
     setVelocity((m_entityAnchor->position - MovementController::position()) / dt);
     MovementController::tickMaster(dt);
     setPosition(m_entityAnchor->position);
   } else {
     auto activeParameters = m_baseParameters.merge(m_controlParameters);
     auto activeModifiers = m_baseModifiers.combine(m_controlModifiers);
+
+    // The jump control as it was given, before any suppression.  Jump
+    // buffering, the release cut and apex hang follow the actual input, so
+    // that e.g. an attack that suppresses movement neither loses a jump press
+    // nor cuts a jump that is still being held.
+    bool rawControlJump = m_controlJump;
 
     if (activeModifiers.movementSuppressed) {
       m_controlMove = {};
@@ -782,6 +920,7 @@ void ActorMovementController::tickMaster(float dt) {
         m_facingDirection.set(facing);
         m_movingDirection.set(m_pathController->facing().value(m_facingDirection.get()));
 
+        m_gravityFactor = 1.0f;
         applyMCParameters(activeParameters);
 
         // MovementController still handles updating liquid percentage and updating force regions
@@ -789,6 +928,17 @@ void ActorMovementController::tickMaster(float dt) {
         updateForceRegions(dt);
         // onGround flag needs to be manually set, won't be set by MovementController::tickMaster
         setOnGround(onGround);
+
+        // Path movement does not use any of the clean movement extensions,
+        // only keep the timers meaningful.
+        m_airTime = onGround ? 0.0f : m_airTime + dt;
+        m_groundTime = onGround ? m_groundTime + dt : 0.0f;
+        m_coyoteAvailable = false;
+        m_jumpBufferTimer = 0.0f;
+        m_jumpAscent = false;
+        m_carryingMomentum = false;
+        m_lastRawControlJump = rawControlJump;
+
         clearControls();
         return;
       } else {
@@ -809,6 +959,16 @@ void ActorMovementController::tickMaster(float dt) {
     else if (m_fallThroughSustain > 0)
       --m_fallThroughSustain;
 
+    if (onGround()) {
+      m_airTime = 0.0f;
+      m_groundTime += dt;
+      m_coyoteAvailable = true;
+    } else {
+      m_airTime += dt;
+      m_groundTime = 0.0f;
+    }
+
+    m_gravityFactor = m_controlFly ? 1.0f : airborneGravityFactor(activeParameters, rawControlJump);
     applyMCParameters(activeParameters);
 
     m_targetHorizontalAmbulatingVelocity = 0.0f;
@@ -845,6 +1005,10 @@ void ActorMovementController::tickMaster(float dt) {
         updatedMovingDirection = Direction::Left;
 
       m_groundMovementSustainTimer = GameTimer(0);
+      m_coyoteAvailable = false;
+      m_jumpBufferTimer = 0.0f;
+      m_jumpAscent = false;
+      m_carryingMomentum = false;
 
     } else {
       float jumpModifier;
@@ -879,14 +1043,30 @@ void ActorMovementController::tickMaster(float dt) {
           m_groundMovementSustainTimer = GameTimer(0);
       }
 
-      bool standingJumpable = !m_groundMovementSustainTimer.ready();
-      bool controlJump = m_controlJump && (!activeModifiers.jumpingSuppressed || m_controlJumpAnyway);
+      bool standingJumpable = groundJumpAvailable(jumpProfile);
+      bool jumpingAllowed = !activeModifiers.jumpingSuppressed || m_controlJumpAnyway;
+      bool controlJump = m_controlJump && jumpingAllowed;
+
+      // Jump buffering: every new press of the jump control is remembered for
+      // jumpBufferTime, and acts like a fresh press on each tick until a jump
+      // starts or the time runs out.  A press shortly before landing, or
+      // shortly before movement / jumping suppression ends, is not lost.
+      bool bufferedJump = false;
+      if (jumpProfile.jumpBufferTime) {
+        m_jumpBufferTimer -= dt;
+        if (rawControlJump && !m_lastRawControlJump)
+          m_jumpBufferTimer = *jumpProfile.jumpBufferTime;
+        bufferedJump = m_jumpBufferTimer > 0.0f && !activeModifiers.movementSuppressed && jumpingAllowed;
+      } else {
+        m_jumpBufferTimer = 0.0f;
+      }
 
       // We are doing a jump if m_reJumpTimer has run out and there has been a
       // new m_controlJump command which was just recently triggered.  If
       // jumpProfile.autoJump is set, then we don't care whether it is a new
       // m_controlJump command, m_controlJump can be held.
-      if (m_reJumpTimer.ready() && controlJump && (*jumpProfile.autoJump || !m_lastControlJump)) {
+      bool jumpTriggered = (controlJump && (*jumpProfile.autoJump || !m_lastControlJump)) || bufferedJump;
+      if (m_reJumpTimer.ready() && jumpTriggered) {
         if (standingJumpable || *jumpProfile.multiJump || m_controlJumpAnyway)
           startJump = true;
       } else if (m_jumping.get() && controlJump && (!m_jumpHoldTimer || !m_jumpHoldTimer->ready())) {
@@ -903,9 +1083,18 @@ void ActorMovementController::tickMaster(float dt) {
         else
           m_jumpHoldTimer = {};
 
-        setYVelocity(yVelocity() + *jumpProfile.jumpSpeed * *jumpProfile.jumpInitialPercentage * jumpModifier);
+        // With coyote time a jump may start while already falling (and on the
+        // ground one tick of gravity is always pending), cancel that so every
+        // ground jump has the same height.
+        float baseYVelocity = yVelocity();
+        if (jumpProfile.coyoteTime)
+          baseYVelocity = max(baseYVelocity, 0.0f);
+        setYVelocity(baseYVelocity + *jumpProfile.jumpSpeed * *jumpProfile.jumpInitialPercentage * jumpModifier);
 
         m_groundMovementSustainTimer = GameTimer(0);
+        m_coyoteAvailable = false;
+        m_jumpBufferTimer = 0.0f;
+        m_jumpAscent = true;
 
       } else if (holdJump) {
         m_reJumpTimer.tick(dt);
@@ -917,6 +1106,18 @@ void ActorMovementController::tickMaster(float dt) {
       } else {
         m_jumping.set(false);
         m_reJumpTimer.tick(dt);
+      }
+
+      // Variable jump height: releasing jump while still rising from a jump
+      // cuts the upward velocity, once.
+      if (m_jumpAscent && !startJump) {
+        if (yVelocity() <= 0.0f || onGround()) {
+          m_jumpAscent = false;
+        } else if (!rawControlJump) {
+          if (jumpProfile.jumpReleaseVelocityFactor)
+            setYVelocity(yVelocity() * *jumpProfile.jumpReleaseVelocityFactor);
+          m_jumpAscent = false;
+        }
       }
 
       if (m_controlMove == Direction::Left) {
@@ -936,22 +1137,22 @@ void ActorMovementController::tickMaster(float dt) {
       if (m_liquidMovement.get())
         m_targetHorizontalAmbulatingVelocity *= (1.0f - liquidImpedance);
 
-      Vec2F surfaceVelocity = MovementController::surfaceVelocity();
+      // The acceleration model is used on the ground when groundAcceleration
+      // is set and in the air when airAcceleration is set, never in liquids
+      // or zero-g.  Controls that override groundForce / airForce without
+      // naming an acceleration come from a tech, item or status effect tuned
+      // for the vanilla model (morph ball, wall slide, slippery ground...),
+      // and get the vanilla model for as long as they are applied.
+      bool grounded = onGround();
+      Maybe<float> const& acceleration = grounded ? activeParameters.groundAcceleration : activeParameters.airAcceleration;
+      bool forceOverridden = (m_controlParameters.groundForce || m_controlParameters.airForce)
+          && !m_controlParameters.groundAcceleration && !m_controlParameters.airAcceleration;
 
-      // don't ambulate if we're already moving faster than the target velocity in the direction of ambulation
-      bool ambulationWouldAccelerate = abs(m_targetHorizontalAmbulatingVelocity + surfaceVelocity[0]) > abs(xVelocity())
-          || (m_targetHorizontalAmbulatingVelocity < 0) != (xVelocity() < 0);
-
-      if (m_targetHorizontalAmbulatingVelocity != 0.0f && ambulationWouldAccelerate) {
-        float ambulatingAccel;
-        if (onGround())
-          ambulatingAccel = *activeParameters.groundForce * activeModifiers.groundMovementModifier;
-        else if (m_liquidMovement.get())
-          ambulatingAccel = *activeParameters.liquidForce * activeModifiers.liquidMovementModifier;
-        else
-          ambulatingAccel = *activeParameters.airForce;
-
-        approachXVelocity(m_targetHorizontalAmbulatingVelocity + surfaceVelocity[0], ambulatingAccel);
+      if (acceleration && *acceleration > 0.0f && !forceOverridden && !m_liquidMovement.get() && !zeroG()) {
+        ambulateWithAccelerations(activeParameters, activeModifiers, grounded);
+      } else {
+        m_carryingMomentum = false;
+        ambulateWithForces(activeParameters, activeModifiers);
       }
     }
 
@@ -978,18 +1179,185 @@ void ActorMovementController::tickMaster(float dt) {
     bool falling = (yVelocity() < *activeParameters.fallStatusSpeedMin) && !m_groundMovement.get();
     m_falling.set(falling);
 
+    bool cleanAirPhysics = !m_controlFly && !m_liquidMovement.get() && !zeroG();
+
+    if (cleanAirPhysics && *activeParameters.collisionEnabled
+        && activeParameters.ceilingCornerCorrection && *activeParameters.ceilingCornerCorrection > 0.0f)
+      correctCeilingCorner(*activeParameters.ceilingCornerCorrection, dt);
+
+    float yVelocityBeforeTick = yVelocity();
+
     MovementController::tickMaster(dt);
 
+    // Max fall speed: gravity (applied at the end of the tick above) may not
+    // push the actor beyond the limit.  A higher downward speed that was
+    // already there (set by a script, a force region...) is left alone.
+    if (cleanAirPhysics && activeParameters.maxFallSpeed) {
+      float fallLimit = -*activeParameters.maxFallSpeed;
+      if (yVelocity() < fallLimit)
+        setYVelocity(max(yVelocity(), min(yVelocityBeforeTick, fallLimit)));
+    }
+
     m_lastControlJump = m_controlJump;
+    m_lastRawControlJump = rawControlJump;
     m_lastControlDown = m_controlDown;
 
-    if (m_liquidMovement.get())
-      m_canJump.set(m_reJumpTimer.ready() && (!m_groundMovementSustainTimer.ready() || *activeParameters.liquidJumpProfile.multiJump));
-    else
-      m_canJump.set(m_reJumpTimer.ready() && (!m_groundMovementSustainTimer.ready() || *activeParameters.airJumpProfile.multiJump));
+    auto const& canJumpProfile = m_liquidMovement.get() ? activeParameters.liquidJumpProfile : activeParameters.airJumpProfile;
+    m_canJump.set(m_reJumpTimer.ready() && (groundJumpAvailable(canJumpProfile) || *canJumpProfile.multiJump));
   }
 
   clearControls();
+}
+
+bool ActorMovementController::groundJumpAvailable(ActorJumpProfile const& jumpProfile) const {
+  // Coyote time: on the ground, or left it a moment ago without jumping.
+  if (jumpProfile.coyoteTime)
+    return onGround() || (m_coyoteAvailable && m_airTime <= *jumpProfile.coyoteTime + CoyoteTimeTolerance);
+
+  // Vanilla: for as long as ground movement is sustained.
+  return !m_groundMovementSustainTimer.ready();
+}
+
+void ActorMovementController::ambulateWithForces(ActorMovementParameters const& parameters, ActorMovementModifiers const& modifiers) {
+  Vec2F surfaceVelocity = MovementController::surfaceVelocity();
+
+  // don't ambulate if we're already moving faster than the target velocity in the direction of ambulation
+  bool ambulationWouldAccelerate = abs(m_targetHorizontalAmbulatingVelocity + surfaceVelocity[0]) > abs(xVelocity())
+      || (m_targetHorizontalAmbulatingVelocity < 0) != (xVelocity() < 0);
+
+  if (m_targetHorizontalAmbulatingVelocity != 0.0f && ambulationWouldAccelerate) {
+    float ambulatingAccel;
+    if (onGround())
+      ambulatingAccel = *parameters.groundForce * modifiers.groundMovementModifier;
+    else if (m_liquidMovement.get())
+      ambulatingAccel = *parameters.liquidForce * modifiers.liquidMovementModifier;
+    else
+      ambulatingAccel = *parameters.airForce;
+
+    approachXVelocity(m_targetHorizontalAmbulatingVelocity + surfaceVelocity[0], ambulatingAccel);
+  }
+}
+
+void ActorMovementController::ambulateWithAccelerations(ActorMovementParameters const& parameters, ActorMovementModifiers const& modifiers, bool grounded) {
+  float acceleration = *(grounded ? parameters.groundAcceleration : parameters.airAcceleration);
+  float deceleration = (grounded ? parameters.groundDeceleration : parameters.airDeceleration).value(acceleration);
+  float turnAcceleration = (grounded ? parameters.groundTurnAcceleration : parameters.airTurnAcceleration).value(max(acceleration, deceleration));
+
+  if (grounded) {
+    acceleration *= modifiers.groundMovementModifier;
+    deceleration *= modifiers.groundMovementModifier;
+    turnAcceleration *= modifiers.groundMovementModifier;
+  }
+
+  // Everything is relative to the surface we are standing on, if any.
+  float surfaceXVelocity = MovementController::surfaceVelocity()[0];
+  float relativeXVelocity = xVelocity() - surfaceXVelocity;
+  float speed = abs(relativeXVelocity);
+  float target = m_targetHorizontalAmbulatingVelocity;
+
+  // Momentum above what ambulation can produce comes from somewhere else (a
+  // dash, knockback, a launch).  It is never braked actively: with input in
+  // the same direction it is simply kept, and without input it is carried
+  // (friction still applies) until the actor lands, steers or has slowed down.
+  float ambulationSpeedLimit = max(*parameters.runSpeed, *parameters.walkSpeed) * modifiers.speedModifier;
+  bool overSpeedLimit = speed > ambulationSpeedLimit + CarriedMomentumTolerance;
+  if (overSpeedLimit)
+    m_carryingMomentum = true;
+  else if (grounded || target != 0.0f || speed < CarriedMomentumMinimumSpeed)
+    m_carryingMomentum = false;
+
+  // Other things steering this tick must not be fought by the automatic brake.
+  bool steeredExternally = !m_controlApproachVelocities.empty()
+      || !m_controlApproachVelocityAlongAngles.empty()
+      || m_controlForce[0] != 0.0f
+      || m_controlAcceleration[0] != 0.0f
+      || appliedForceRegion();
+
+  float rate;
+  if (target == 0.0f) {
+    // No input: stop.
+    if (m_carryingMomentum || steeredExternally)
+      return;
+    rate = deceleration;
+  } else if (relativeXVelocity != 0.0f && (relativeXVelocity < 0.0f) != (target < 0.0f)) {
+    // Input against the current movement: turn around.
+    rate = turnAcceleration;
+  } else if (speed > abs(target)) {
+    // Moving the right way but too fast, e.g. going from running to walking.
+    if (overSpeedLimit || steeredExternally)
+      return;
+    rate = deceleration;
+  } else {
+    rate = acceleration;
+  }
+
+  approachXVelocity(target + surfaceXVelocity, rate * mass());
+}
+
+float ActorMovementController::airborneGravityFactor(ActorMovementParameters const& parameters, bool jumpHeld) const {
+  if (onGround() || zeroG() || liquidPercentage() >= *parameters.minimumLiquidPercentage)
+    return 1.0f;
+
+  float ySpeed = yVelocity();
+
+  // Apex hang: a moment of lighter gravity around the top of the arc while
+  // jump is held, for more air time and control where it matters.
+  if (jumpHeld && parameters.apexHangGravityFactor && abs(ySpeed) < parameters.apexHangSpeedThreshold.value(0.0f))
+    return *parameters.apexHangGravityFactor;
+
+  if (ySpeed < 0.0f) {
+    // Fall fast out of a jump, but build up the speed of a long fall slowly:
+    // past fastFallSpeed gravity is scaled by terminalGravityFactor instead.
+    if (parameters.fastFallSpeed && -ySpeed >= *parameters.fastFallSpeed)
+      return parameters.terminalGravityFactor.value(1.0f);
+    return parameters.fallGravityFactor.value(1.0f);
+  }
+
+  return 1.0f;
+}
+
+void ActorMovementController::correctCeilingCorner(float maxCorrection, float dt) {
+  // Only when rising fast enough to be a jump or launch.
+  if (yVelocity() <= 1.0f)
+    return;
+
+  static CollisionSet const CeilingCollisionSet = {CollisionKind::Block, CollisionKind::Dynamic, CollisionKind::Slippery};
+
+  // Test with a slightly narrowed body, so that a wall we are sliding along
+  // is not mistaken for a ceiling.
+  PolyF body = collisionBody();
+  if (body.isNull())
+    return;
+  RectF bounds = body.boundBox();
+  if (bounds.width() <= CeilingCornerSideMargin * 4)
+    return;
+  body.scale(Vec2F(1.0f - 2 * CeilingCornerSideMargin / bounds.width(), 1.0f), bounds.center());
+
+  Vec2F rise = Vec2F(0, yVelocity() * dt);
+  auto blockedAt = [&](float xOffset) {
+      PolyF moved = body;
+      moved.translate(rise + Vec2F(xOffset, 0));
+      return world()->polyCollision(moved, CeilingCollisionSet);
+    };
+
+  if (!blockedAt(0.0f))
+    return;
+
+  // Like Celeste, never nudge against the direction of travel.
+  float xSpeed = xVelocity();
+  bool tryRight = xSpeed >= -0.1f;
+  bool tryLeft = xSpeed <= 0.1f;
+
+  for (float offset = CeilingCornerCorrectionStep; offset <= maxCorrection + 0.0001f; offset += CeilingCornerCorrectionStep) {
+    if (tryRight && !blockedAt(offset)) {
+      setPosition(MovementController::position() + Vec2F(offset, 0));
+      return;
+    }
+    if (tryLeft && !blockedAt(-offset)) {
+      setPosition(MovementController::position() + Vec2F(-offset, 0));
+      return;
+    }
+  }
 }
 
 void ActorMovementController::tickSlave(float dt) {
@@ -1007,8 +1375,10 @@ void ActorMovementController::applyMCParameters(ActorMovementParameters const& p
 
   mcParameters.mass = parameters.mass;
 
-  if (!onGround() && yVelocity() < 0)
-    mcParameters.gravityMultiplier = *parameters.gravityMultiplier;
+  // m_gravityFactor carries fallGravityFactor / apexHangGravityFactor, it is
+  // 1.0 unless those are configured and apply right now.
+  if (parameters.gravityMultiplier && m_gravityFactor != 1.0f)
+    mcParameters.gravityMultiplier = *parameters.gravityMultiplier * m_gravityFactor;
   else
     mcParameters.gravityMultiplier = parameters.gravityMultiplier;
 

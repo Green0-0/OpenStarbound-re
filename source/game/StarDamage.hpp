@@ -60,6 +60,11 @@ struct DamageSource {
   // Should a collision check from the source entity to the impact center be
   // peformed before applying the damage?
   bool rayCheck;
+
+  // Opaque script metadata describing what caused this damage (JSON key
+  // "sourceData", default null).  The engine never interprets it, it is copied
+  // into DamageRequest::sourceData for every hit this source produces.
+  Json sourceData;
 };
 
 DataStream& operator<<(DataStream& ds, DamageSource const& damageSource);
@@ -87,6 +92,14 @@ struct DamageRequest {
   EntityId sourceEntityId;
   String damageSourceKind;
   List<EphemeralStatusEffect> statusEffects;
+
+  // Copied from DamageSource::sourceData by the DamageManager (JSON key
+  // "sourceData", default null).
+  Json sourceData;
+  // World position of the causing entity when the hit was computed (JSON key
+  // "sourcePosition"), filled by the DamageManager.  Zero for requests that
+  // were not produced by a DamageSource hit.
+  Vec2F sourcePosition;
 };
 
 DataStream& operator<<(DataStream& ds, DamageRequest const& damageRequest);
@@ -114,6 +127,20 @@ struct DamageNotification {
   HitType hitType;
   String damageSourceKind;
   String targetMaterialKind;
+
+  // Opaque script metadata (JSON / Lua key "sourceData", default null),
+  // normally the sourceData of the DamageRequest that caused this
+  // notification, filled in by the script that produces the notification.
+  Json sourceData;
+  // Every other key that was present in the JSON / Lua table this
+  // notification was built from and that is not one of the fields above.
+  // They are written back as top level keys by toJson and the Lua converter,
+  // so scripts can attach arbitrary extra fields to a notification and read
+  // them back on the receiving side, including across the network.
+  JsonObject extra;
+
+  // Names of the keys that map to struct fields (and so never end up in extra)
+  static bool isBuiltinKey(String const& key);
 };
 
 DataStream& operator<<(DataStream& ds, DamageNotification const& damageNotification);

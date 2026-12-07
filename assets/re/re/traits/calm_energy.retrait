@@ -1,0 +1,12 @@
+{
+  // SPEC uncommon: "Gain 5 energy every second not attacking". Granted at the end of every
+  // full second in which the weapon is idle (no press, charge, attack, ability or recovery).
+  "id" : "calm_energy",
+  "name" : "Patience",
+  "description" : "Gain 5 energy for every second you are not attacking.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/calm_energy.png",
+  "script" : "/re/traits/calm_energy.lua",
+  "config" : { "energy" : 5, "interval" : 1.0 }
+}

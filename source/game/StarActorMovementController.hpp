@@ -34,6 +34,21 @@ struct ActorJumpProfile {
   Maybe<float> reJumpDelay;
   Maybe<bool> autoJump;
   Maybe<bool> collisionCancelled;
+
+  // "Clean" jump extensions (doc/combat/movement.md).  All unset by default,
+  // which keeps the vanilla behaviour.
+
+  // Seconds after leaving the ground (without jumping) during which a ground
+  // jump is still allowed.  When set, this replaces the ground movement
+  // sustain timer as the jump eligibility rule, and jumps cancel any downward
+  // velocity first so a late jump is as high as a normal one.
+  Maybe<float> coyoteTime;
+  // Seconds a jump press that could not start a jump is remembered; the jump
+  // fires as soon as jumping becomes possible (landing, end of suppression).
+  Maybe<float> jumpBufferTime;
+  // When the jump control is released while still rising from a jump, the
+  // vertical velocity is multiplied by this once (variable jump height).
+  Maybe<float> jumpReleaseVelocityFactor;
 };
 
 DataStream& operator>>(DataStream& ds, ActorJumpProfile& movementParameters);
@@ -110,6 +125,39 @@ struct ActorMovementParameters {
   Maybe<bool> gravityEnabled;
 
   Maybe<float> pathExploreRate;
+
+  // "Clean" movement extensions (doc/combat/movement.md).  All unset by
+  // default, which keeps the vanilla force / friction based behaviour.
+
+  // Horizontal accelerations in tiles/s^2 (independent of mass).  The ground
+  // model is active when groundAcceleration is set, the air model when
+  // airAcceleration is set.  Deceleration (no input, or faster than the
+  // target) defaults to the acceleration, turn-around (input against the
+  // current velocity) defaults to the larger of the two.
+  Maybe<float> groundAcceleration;
+  Maybe<float> groundDeceleration;
+  Maybe<float> groundTurnAcceleration;
+  Maybe<float> airAcceleration;
+  Maybe<float> airDeceleration;
+  Maybe<float> airTurnAcceleration;
+
+  // Gravity factor while airborne and moving down.
+  Maybe<float> fallGravityFactor;
+  // If set, fallGravityFactor only applies while falling slower than this
+  // (tiles/s); beyond it gravity is scaled by terminalGravityFactor (default
+  // 1.0) instead.  Lets a jump come down fast without long falls reaching
+  // damaging speeds sooner than they would under plain gravity.
+  Maybe<float> fastFallSpeed;
+  Maybe<float> terminalGravityFactor;
+  // Gravity factor while airborne, jump is held and the vertical speed is
+  // below apexHangSpeedThreshold (tiles/s).
+  Maybe<float> apexHangGravityFactor;
+  Maybe<float> apexHangSpeedThreshold;
+  // Gravity does not accelerate the actor beyond this downward speed.
+  Maybe<float> maxFallSpeed;
+  // Maximum sideways nudge (tiles) applied when rising into a ceiling corner
+  // that would otherwise stop the jump.
+  Maybe<float> ceilingCornerCorrection;
 };
 
 DataStream& operator>>(DataStream& ds, ActorMovementParameters& movementParameters);
@@ -204,6 +252,16 @@ public:
   bool liquidMovement() const;
   bool pathfinding() const;
 
+  // Seconds since this controller was last on the ground, 0.0 while on the
+  // ground or anchored.  Master side only.
+  float airTime() const;
+  // Seconds spent on the ground since the last landing, 0.0 while airborne.
+  // Master side only.
+  float groundTime() const;
+  // True while a jump press is remembered by jumpBufferTime and has not yet
+  // been turned into a jump.  Master side only.
+  bool jumpBuffered() const;
+
   // Basic direct physics controls that can be called multiple times per
   // update and will be combined.
   void controlRotation(float rotationRate);
@@ -260,6 +318,21 @@ private:
   };
 
   void applyMCParameters(ActorMovementParameters const& parameters);
+
+  // Whether a ground jump may start: coyote time if the profile has it,
+  // otherwise the vanilla ground movement sustain.
+  bool groundJumpAvailable(ActorJumpProfile const& jumpProfile) const;
+
+  // Vanilla horizontal walking / running: approach the target velocity with
+  // groundForce / airForce / liquidForce, never slowing down.
+  void ambulateWithForces(ActorMovementParameters const& parameters, ActorMovementModifiers const& modifiers);
+  // "Clean" horizontal movement: separate acceleration, deceleration and
+  // turn-around rates, see doc/combat/movement.md.
+  void ambulateWithAccelerations(ActorMovementParameters const& parameters, ActorMovementModifiers const& modifiers, bool grounded);
+  // Gravity factor for this tick from fallGravityFactor / apexHang*.
+  float airborneGravityFactor(ActorMovementParameters const& parameters, bool jumpHeld) const;
+  // Nudges the body sideways if it is about to bump a ceiling corner.
+  void correctCeilingCorner(float maxCorrection, float dt);
   void doSetAnchorState(Maybe<EntityAnchorState> anchorState);
 
   ActorMovementParameters m_baseParameters;
@@ -310,6 +383,8 @@ private:
 
   int m_fallThroughSustain;
   bool m_lastControlJump;
+  // Like m_lastControlJump, but before suppression by modifiers is applied
+  bool m_lastRawControlJump;
   bool m_lastControlDown;
   float m_moveSpeedMultiplier;
 
@@ -319,6 +394,23 @@ private:
 
   // Target horizontal velocity for walking / running
   float m_targetHorizontalAmbulatingVelocity;
+
+  // State for the "clean" movement extensions
+
+  float m_airTime;
+  float m_groundTime;
+  // No ground jump has been made since last standing on the ground, so a
+  // coyote jump is still available.
+  bool m_coyoteAvailable;
+  // Remaining time a buffered jump press stays valid, <= 0 when none.
+  float m_jumpBufferTimer;
+  // Still rising from a jump that has not been cut short by releasing jump.
+  bool m_jumpAscent;
+  // Moving faster than ambulation allows (dash, knockback, launch); passive
+  // deceleration is left to friction until the actor is back in control.
+  bool m_carryingMomentum;
+  // Factor applied to gravityMultiplier in applyMCParameters.
+  float m_gravityFactor;
 };
 
 class PathController {

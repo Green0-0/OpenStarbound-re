@@ -1,0 +1,38 @@
+{
+  "particleEmitters" : {
+    "motes" : {
+      "enabled" : true,
+      "emissionRate" : 2.5,
+      "particles" : [
+        {
+          "particle" : {
+            "type" : "animated",
+            "animation" : "/animations/sparkles/sparkle4.animation",
+            "size" : 1,
+            "fade" : 0.9,
+            "fullbright" : true,
+            "color" : [140, 220, 255, 255],
+            "position" : [0.0, 0.0],
+            "offsetRegion" : [0, 0, 0, 0],
+            "destructionTime" : 0.6,
+            "initialVelocity" : [0, 0.6],
+            "finalVelocity" : [0, 0.6],
+            "timeToLive" : 0.6
+          }
+        }
+      ]
+    }
+  },
+  "lights" : {
+    "shield" : {
+      "active" : true,
+      "position" : [0, 0],
+      "color" : [40, 95, 130],
+      "pointLight" : true
+    }
+  },
+  "sounds" : {
+    "gain" : [ "/sfx/melee/barrier_create_ice.ogg" ],
+    "break" : [ "/sfx/melee/shield_break_metal.ogg" ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "re_slow_shot",
+  "name": "Heavy Shots",
+  "description": "Fired projectile speed -50%.",
+  "rarity": "common",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_slow_shot.png",
+  "stats": {
+    "projectileSpeed": -0.5
+  }
+}

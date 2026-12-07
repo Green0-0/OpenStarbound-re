@@ -1,0 +1,17 @@
+{
+  // SPEC uncommon: "Attacking, and all projectiles, emit light". While the weapon charges or
+  // attacks a light follows the holder; every projectile carries its own light.
+  "id" : "light",
+  "name" : "Luminous",
+  "description" : "Attacking and all projectiles of this weapon emit light.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/light.png",
+  "script" : "/re/traits/light.lua",
+  "animationScript" : "/re/traits/light.draw.lua",
+  "config" : {
+    "holderLight" : [190, 180, 140],
+    "projectileLight" : [150, 140, 105],
+    "fadeTime" : 0.25
+  }
+}

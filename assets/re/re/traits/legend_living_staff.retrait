@@ -1,0 +1,71 @@
+{
+  // SPEC staff legendary: "The staff is no longer controlled by the player. Instead, it
+  // automatically flies towards enemies, and once within range, charges by itself and
+  // fires at them. The player still triggers the secondary manually."
+  //
+  // Decisions:
+  // - the staff hovers behind the holder when idle and works on the nearest enemy that is
+  //   within `leash` blocks of the holder and can be seen by the staff or the holder. It
+  //   flies in straight lines (accelerating, sliding along terrain, never through it),
+  //   holds between minRange and castRange of the target and only charges there with a
+  //   clear line from its tip. The charge is the weapon's own charged attack with its
+  //   normal charge time, fired from the staff's tip at the target.
+  // - the holder is not the one charging: no movement lock, no air freeze, damage does not
+  //   interrupt, "damage taken while charging" bonuses do not apply (stat forced to 0).
+  // - left click: focuses the enemy nearest to the cursor (within focusRadius) for
+  //   focusTime seconds; otherwise it does nothing.
+  // - right click: the staff snaps back into the hand and the holder performs the
+  //   secondary normally (origin = the holder, aim = the cursor), then it flies off again.
+  //   A secondary press cancels the staff's own charge.
+  "id" : "legend_living_staff",
+  "name" : "Living Staff",
+  "description" : "The staff acts on its own: it flies to the nearest enemy within 22 blocks of you, holds at 8 blocks with a clear line, charges itself in the normal charge time and fires. You move freely and cannot be interrupted. Left click marks a target near the cursor; right click calls the staff back to cast the secondary.",
+  "rarity" : "legendary",
+  "categories" : ["staff"],
+  "icon" : "/re/traits/icons_legendary/legend_living_staff.png",
+  "script" : "/re/traits/legend_living_staff.lua",
+  "animationScript" : "/re/traits/legend_living_staff.draw.lua",
+  "config" : {
+    "bodyPriority" : 100,
+    "leash" : 22.0,               // targets must be this close to the HOLDER; the staff never goes farther either
+    "castRange" : 8.0,            // holds this far from the target
+    "minRange" : 4.5,             // backs off when the target comes closer
+    "rangeSlack" : 1.2,           // may start / release a charge up to castRange * this
+    "approachRise" : 0.35,        // comes in a little from above so ground clutter does not block the shot
+    "retargetInterval" : 0.15,
+    "loseSightTime" : 1.0,        // a target neither staff nor holder can see for this long is dropped
+    "chargeGrace" : 0.5,          // keeps a charge this long without a target before letting it go
+    "focusRadius" : 5.0,
+    "focusTime" : 8.0,
+
+    // flight (shared with the draw handler: both run the same steering)
+    "hoverOffset" : [1.7, 2.3],   // behind the holder, above the shoulder
+    "seekSpeed" : 30.0,
+    "returnSpeed" : 22.0,
+    "acceleration" : 85.0,
+    "arriveGain" : 5.0,
+    "wallMargin" : 0.7,
+    "turnGain" : 9.0,             // how fast the staff swings round to point at its target
+    "leanPerSpeed" : 0.022,       // idle / travelling: leans into its motion (radians per block/s)
+    "maxLean" : 0.5,
+    "syncInterval" : 0.35,
+    "stuckTime" : 1.2,            // idle staff that cannot get back blinks to the holder
+
+    // visuals
+    "bobAmplitude" : 0.22,
+    "bobSpeed" : 2.4,
+    "tipOffset" : 2.0,            // fallback when the sprite cannot be measured
+    "castKick" : 0.55,
+    "elementColors" : {
+      "physical" : [235, 235, 255],
+      "fire" : [255, 150, 60],
+      "ice" : [130, 225, 255],
+      "electric" : [150, 190, 255],
+      "poison" : [150, 240, 110],
+      "default" : [255, 214, 130]
+    },
+    "focusColor" : [255, 178, 60],
+    "fallbackSprite" : "/items/active/weapons/staff/teslastaff/teslastaff.png",
+    "fx" : "/re/traits/legend_fx/"
+  }
+}

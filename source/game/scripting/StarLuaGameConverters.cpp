@@ -370,6 +370,9 @@ LuaValue LuaConverter<DamageRequest>::from(LuaEngine& engine, DamageRequest cons
   table.set("sourceEntityId", v.sourceEntityId);
   table.set("damageSourceKind", v.damageSourceKind);
   table.set("statusEffects", v.statusEffects);
+  if (v.sourceData)
+    table.set("sourceData", v.sourceData);
+  table.set("sourcePosition", v.sourcePosition);
   return table;
 }
 
@@ -393,6 +396,10 @@ Maybe<DamageRequest> LuaConverter<DamageRequest>::to(LuaEngine&, LuaValue const&
       dr.damageSourceKind = damageSourceKind.take();
     if (auto statusEffects = table->get<Maybe<List<EphemeralStatusEffect>>>("statusEffects"))
       dr.statusEffects = statusEffects.take();
+    if (auto sourceData = table->get<Maybe<Json>>("sourceData"))
+      dr.sourceData = sourceData.take();
+    if (auto sourcePosition = table->get<Maybe<Vec2F>>("sourcePosition"))
+      dr.sourcePosition = *sourcePosition;
     return dr;
   } catch (LuaConversionException const&) {
     return {};
@@ -411,10 +418,16 @@ LuaValue LuaConverter<DamageNotification>::from(LuaEngine& engine, DamageNotific
   table.set("hitType", HitTypeNames.getRight(v.hitType));
   table.set("damageSourceKind", v.damageSourceKind);
   table.set("targetMaterialKind", v.targetMaterialKind);
+  if (v.sourceData)
+    table.set("sourceData", v.sourceData);
+  for (auto const& pair : v.extra) {
+    if (!DamageNotification::isBuiltinKey(pair.first))
+      table.set(pair.first, pair.second);
+  }
   return table;
 }
 
-Maybe<DamageNotification> LuaConverter<DamageNotification>::to(LuaEngine&, LuaValue const& v) {
+Maybe<DamageNotification> LuaConverter<DamageNotification>::to(LuaEngine& engine, LuaValue const& v) {
   auto table = v.ptr<LuaTable>();
   if (!table)
     return {};
@@ -428,6 +441,22 @@ Maybe<DamageNotification> LuaConverter<DamageNotification>::to(LuaEngine&, LuaVa
     dn.hitType = HitTypeNames.getLeft(table->get<String>("hitType"));
     dn.damageSourceKind = table->get<String>("damageSourceKind");
     dn.targetMaterialKind = table->get<String>("targetMaterialKind");
+    // Everything else with a string key that converts to Json is kept, so
+    // scripts can attach extra fields to notifications ("sourceData" has its
+    // own field, all other unknown keys go to DamageNotification::extra).
+    table->iterate([&](LuaValue const& key, LuaValue const& value) {
+      auto keyString = key.ptr<LuaString>();
+      if (!keyString)
+        return;
+      String name = keyString->toString();
+      if (name == "sourceData") {
+        if (auto json = engine.luaMaybeTo<Json>(value))
+          dn.sourceData = json.take();
+      } else if (!DamageNotification::isBuiltinKey(name)) {
+        if (auto json = engine.luaMaybeTo<Json>(value))
+          dn.extra[name] = json.take();
+      }
+    });
     return dn;
   } catch (LuaConversionException const&) {
     return {};

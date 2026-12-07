@@ -1,0 +1,22 @@
+{
+  "projectileName" : "sbtest_spawner",
+  "image" : "/projectiles/guns/bullets/standardbullet/standardbullet.png",
+  "physics" : "laser",
+  "animationCycle" : 0.25,
+  "frameNumber" : 1,
+  "damageKind" : "standardbullet",
+  "damageType" : "IgnoresDef",
+  "pointLight" : false,
+  "onlyHitTerrain" : true,
+  "power" : 10.0,
+  "speed" : 0,
+  "timeToLive" : 0.1,
+  "knockback" : 0,
+  "actionOnReap" : [
+    {
+      "action" : "projectile",
+      "type" : "sbtest_area",
+      "inheritDamageFactor" : 1.0
+    }
+  ]
+}

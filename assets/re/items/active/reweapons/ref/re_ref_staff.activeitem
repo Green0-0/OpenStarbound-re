@@ -1,0 +1,92 @@
+{
+  // Reference staff re-weapon: no basic attack, hold to charge, release at full to cast
+  // a short fan of bolts through the projectile pipeline; trivial energy secondary.
+  "itemName" : "re_ref_staff",
+  "price" : 500,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "Reference staff of the re-combat framework.",
+  "shortdescription" : "Reference Staff",
+  "category" : "staff",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "staff"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/staff/teslastaff/teslastaff.png",
+
+  // vanilla staff animation: parts staff / stone / chargeEffect, state type "charge"
+  // (idle, charge, spark, charged, discharge), sounds "<element>charge" etc.
+  "animation" : "/items/active/weapons/staff/staff.animation",
+  "animationParts" : {
+    "staff" : "/items/active/weapons/staff/teslastaff/teslastaff.png",
+    "stone" : "",
+    "chargeEffect" : "/items/active/weapons/staff/teslastaff/staffglow.png"
+  },
+  "animationCustom" : {
+    "particleEmitters" : {
+      "electriccharge" : { "offsetRegion" : [-0.5, 1.75, 0.5, 3.25] }
+    },
+    "sounds" : {
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "staff",
+    "element" : "electric",
+    "baseDps" : 10,
+    "energyMax" : 120,
+    "muzzleOffset" : [0, 2.5],
+    "aimOffset" : 0,
+    "transformationGroups" : { "weapon" : { } },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : 0, "twoHanded" : false, "allowRotate" : false, "allowFlip" : true },
+      "charge" : { "armRotation" : 20, "weaponRotation" : -20, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+      "charged" : { "armRotation" : 28, "weaponRotation" : -20, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+      "cast" : { "duration" : 0.2, "armRotation" : -10, "weaponRotation" : -35, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+      "recover" : { "duration" : 0.2, "armRotation" : -45, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+    },
+
+    "abilities" : {
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/staff/boltcast.lua",
+        "name" : "Bolt Fan",
+        "charge" : {
+          "time" : 1.0,
+          "sound" : "<elementalType>charge",
+          "fullSound" : "<elementalType>fullcharge",
+          "loopSound" : "<elementalType>chargedloop",
+          "particleEmitter" : "<elementalType>charge",
+          "animationStates" : { "charge" : "charge" },
+          "fullAnimationStates" : { "charge" : "charged" },
+          "endAnimationStates" : { "charge" : "discharge" }
+        },
+        "cycleTime" : 0.4,
+        "hitSlots" : 2,
+        "castSound" : "<elementalType>activate",
+        "projectile" : { "type" : "re_refbolt", "count" : 3, "spread" : 0.3 }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/staff/nova.lua",
+        "name" : "Nova",
+        "description" : "Releases a ring of bolts around you.",
+        "energyCost" : 40,
+        "baseDamage" : 5,
+        "castSound" : "<elementalType>activate",
+        "projectile" : { "type" : "re_refbolt", "count" : 10, "timeToLive" : 0.3 }
+      }
+    }
+  }
+}

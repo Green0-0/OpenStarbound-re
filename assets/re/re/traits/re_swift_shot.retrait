@@ -1,0 +1,14 @@
+{
+  "id": "re_swift_shot",
+  "name": "Swift Shots",
+  "description": "Fired projectile speed +100%.",
+  "rarity": "common",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_swift_shot.png",
+  "stats": {
+    "projectileSpeed": 1.0
+  }
+}

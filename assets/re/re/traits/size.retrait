@@ -1,0 +1,11 @@
+{
+  // SPEC common: "Weapon / Projectile Size +75%". Stat size: weapon sprite, swoosh and melee
+  // damage areas, muzzle position, projectile scale (sprite, damage area, light).
+  "id" : "size",
+  "name" : "Oversized",
+  "description" : "Weapon and projectile size +75%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/size.png",
+  "stats" : { "size" : 0.75 }
+}

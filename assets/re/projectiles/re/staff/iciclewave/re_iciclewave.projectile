@@ -1,0 +1,59 @@
+{
+  // Icicle Wave (ice staff charged cast): ONE crescent of icicles that grows while it flies
+  // ("grow": sprite, damage poly and collision poly scale together), passes through every
+  // enemy (each is hit once) and dies on terrain. rayCheckToSource: enemies without a line
+  // of sight to the caster are not hit by the part of the crescent that overlaps a wall.
+  // Range = speed * timeToLive = 15 blocks.
+  "projectileName" : "re_iciclewave",
+  "image" : "iciclewave.png",
+  "frameNumber" : 3,
+  "animationCycle" : 0.18,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [50, 110, 170],
+  "physics" : "default",
+  "speed" : 30,
+  "timeToLive" : 0.5,
+  "power" : 5,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "knockback" : 12,
+  "rayCheckToSource" : true,
+  "damageKind" : "ice",
+  // HITBOX (generate_sprites.py: iciclewave), pixels at scale 1
+  "damagePoly" : [ [-4, -23], [6, -20], [12, -9], [13, 0], [12, 9], [6, 20], [-4, 23] ],
+
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/staff/re_staffbehaviors.lua" ],
+    "behaviors" : [ { "type" : "grow", "from" : 0.4, "to" : 1.3, "time" : "life", "ease" : "linear" } ]
+  },
+
+  "periodicActions" : [
+    { "time" : 0.03, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "ember", "size" : 1.5, "color" : [190, 235, 255, 230], "fullbright" : true,
+        "position" : [-0.5, 0], "timeToLive" : 0.35, "destructionAction" : "shrink", "destructionTime" : 0.3,
+        "initialVelocity" : [0, 0], "finalVelocity" : [0, -6], "approach" : [4, 14],
+        "variance" : { "position" : [0.4, 2.6], "initialVelocity" : [3, 3], "timeToLive" : 0.15 }
+    } },
+    { "time" : 0.08, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "animated", "animation" : "/animations/shards/iceshard.animation", "size" : 0.7,
+        "position" : [-0.5, 0], "timeToLive" : 0.5, "fade" : 0.5, "layer" : "middle",
+        "initialVelocity" : [-2, 2], "finalVelocity" : [0, -30], "approach" : [2, 40],
+        "variance" : { "position" : [0.3, 2.4], "initialVelocity" : [4, 5], "rotation" : 180, "angularVelocity" : 220 }
+    } }
+  ],
+  "actionOnReap" : [
+    { "action" : "sound", "options" : [ "/sfx/projectiles/ice_break1.ogg", "/sfx/projectiles/ice_break2.ogg", "/sfx/projectiles/ice_break3.ogg" ] },
+    { "action" : "loop", "count" : 7, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "animated", "animation" : "/animations/shards/iceshard.animation", "size" : 0.8,
+          "timeToLive" : 0.6, "fade" : 0.6, "layer" : "middle",
+          "initialVelocity" : [0, 6], "finalVelocity" : [0, -40], "approach" : [2, 40],
+          "variance" : { "position" : [0.5, 2.5], "initialVelocity" : [9, 7], "rotation" : 180, "angularVelocity" : 260 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

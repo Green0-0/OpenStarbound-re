@@ -1,0 +1,14 @@
+{
+  "id": "re_pierce",
+  "name": "Piercing Shots",
+  "description": "Penetration +1: projectiles pass through 1 more enemy.",
+  "rarity": "common",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_pierce.png",
+  "stats": {
+    "pierce": 1
+  }
+}

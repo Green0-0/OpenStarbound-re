@@ -1,0 +1,10 @@
+{
+  // Visible half of Ricochet Mark (/items/active/reweapons/abilities/gun/ricochetmark.lua):
+  // a pulsing gold outline on the tagged enemy, seen by every client. Applied through a
+  // damage pipeline onHit "statusEffect" entry with the mark's duration. No gameplay
+  // effect of its own: the ricochets are decided by the weapon that fired the dart.
+  "name" : "re_ricochetmark",
+  "effectConfig" : { "color" : "ffd054", "pulseRate" : 7 },
+  "defaultDuration" : 8,
+  "scripts" : [ "re_ricochetmark.lua" ]
+}

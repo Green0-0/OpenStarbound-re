@@ -1,0 +1,122 @@
+{
+  // Test assault rifle. Hold to fire; the spread blooms with every round and recovers when
+  // the trigger rests, so bursts are accurate and spraying is not. Secondary: Overclock.
+  //
+  // Numbers (level 1):
+  //   damage per round = baseDps 10.5 * cycleTime 0.11 = 1.155, 9.1 rounds/s
+  //   spread           0.012 rad base, +0.011 per round up to +0.085 (reached after 8 rounds = 0.9 s),
+  //                    recovers 0.3 rad/s after 0.14 s without firing (a full bloom is gone in 0.42 s)
+  //   ammo             30 rounds = 3.3 s of fire. Every hit banks 1 round and every 3rd hit drops a
+  //                    3-round pickup (few, readable pickups instead of a stream): all hits = ammo
+  //                    neutral, 50% accuracy empties the magazine in 6.6 s.
+  //   energy           5/s * 0.11 = 0.55 per hit; energyMax 100, Overclock costs 50 = 10 s of hits.
+  //   Overclock        4 s: +60% fire rate (14.5 rounds/s), half the bloom, +1 pierce, NO energy from
+  //                    hits, then a 1.0 s vent in which the rifle cannot fire. Net: 4 s at 160% DPS
+  //                    then 1 s at 0% = 128% over the 5 s, more with pierce; it empties a full
+  //                    magazine in 2.1 s if the rounds do not connect.
+  //   reserve          below 6 rounds, 3 s without firing: 1 round every 0.3 s up to 6.
+  "itemName" : "re_test_assaultrifle",
+  "price" : 800,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "Automatic rifle. Short bursts stay on target; Overclock trades control for fury.",
+  "shortdescription" : "Test Assault Rifle",
+  "category" : "assaultRifle",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "ranged", "assaultrifle"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/novakid/ironassaultrifle.png",
+
+  "animation" : "/items/active/reweapons/test/gun/re_testgun.animation",
+  "animationParts" : {
+    "butt" : "",
+    "middle" : "/items/active/weapons/novakid/ironassaultrifle.png",
+    "barrel" : "",
+    "muzzleFlash" : "/items/active/weapons/ranged/muzzleflash.png"
+  },
+  "animationCustom" : {
+    "particleEmitters" : {
+      "casing" : { "offsetRegion" : [0.75, 0.375, 0.75, 0.375] }
+    },
+    "sounds" : {
+      "fire" : [ "/sfx/gun/ar1.ogg" ],
+      "reserve" : [ "/sfx/gun/reload/ar_reload_clip1.ogg" ],
+      "overclock" : [ "/sfx/tech/mech_activate2.ogg" ],
+      "vent" : [ "/sfx/objects/bunkervent.ogg" ]
+    }
+  },
+  "baseOffset" : [0.6, 0.15],
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "gun",
+    "element" : "physical",
+    "baseDps" : 10.5,
+    "energyMax" : 100,
+    "ammoMax" : 30,
+    "ammoDrop" : { "amount" : 1, "maxPerAttack" : 1 },
+    "muzzleOffset" : [2.2, 0.125],
+    "transformationGroups" : {
+      "weapon" : { },
+      "muzzle" : { "offset" : "muzzle", "scale" : false }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "dry" : { "duration" : 0.14, "armRotation" : -1, "weaponRotation" : -3, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/gun/gunfire.lua",
+        "name" : "Auto Fire",
+        "cycleTime" : 0.11,
+        "auto" : true,
+        "hitSlots" : 1,
+        "ammoPerShot" : 1,
+        "inaccuracy" : 0.012,
+        "bloom" : { "perShot" : 0.011, "max" : 0.085, "recovery" : 0.3, "delay" : 0.14, "kick" : 5 },
+        "cancelAfter" : 0.2,
+        "projectile" : { "type" : "re_gunrifleround", "knockback" : 3 },
+        "muzzle" : { "casing" : true, "pitch" : [0.94, 1.06] },
+        "ammoReturn" : { "perHit" : 1, "bundle" : 3, "killBonus" : 1 },
+        "reserve" : { "delay" : 3.0, "interval" : 0.3, "upTo" : 6 },
+        "stances" : {
+          "fire" : { "armRotation" : 2, "weaponRotation" : 2, "weaponOffset" : [-0.125, 0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "cooldown" : { "duration" : 0.09, "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/gun/overclock.lua",
+        "animationScript" : "/items/active/reweapons/abilities/gun/overclock.draw.lua",
+        "name" : "Overclock",
+        "description" : "4s: +60% fire rate, steadier, rounds pierce. No energy from hits; then the rifle vents for 1s.",
+        "energyCost" : 50,
+        "duration" : 4,
+        "fireRate" : 0.6,
+        "bloom" : -0.5,
+        "pierce" : 1,
+        "ventTime" : 1.0,
+        "primeTime" : 0.16,
+        "hotProjectile" : "re_gunrifleroundhot",
+        "shotLight" : [160, 80, 20],
+        "directives" : { "hot" : "?fade=ff7a1e=0.35", "vent" : "?fade=bfe4ff=0.25" },
+        "barOffset" : [0, 2.75],
+        "stances" : {
+          "prime" : { "armRotation" : 18, "weaponRotation" : 10, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "vent" : { "armRotation" : -14, "weaponRotation" : -8, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      }
+    }
+  }
+}

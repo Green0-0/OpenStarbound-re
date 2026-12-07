@@ -1,0 +1,59 @@
+{
+  // Flare Bomb (fire staff charged cast): starts fast and brakes to a stop ("decelerate",
+  // 0.9 s: 55 * 0.9 / 3 = 16.5 blocks); explodes when it stops, when it hits terrain and when
+  // it hits an enemy (pierceCount 0: the hit kills it, actionOnReap is the explosion).
+  // The bomb carries 40% of the cast damage (direct hit), the explosion 60%
+  // (inheritDamageFactor 1.5 of the bomb's power): see spellcast config "damageShare".
+  // Vanilla art: the staff fire orb.
+  "projectileName" : "re_flarebomb",
+  "image" : "/projectiles/activeitems/staff/elementorb/fireorb.png",
+  "frameNumber" : 4,
+  "animationCycle" : 0.3,
+  "orientationLocked" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [170, 90, 30],
+  "physics" : "default",
+  "speed" : 55,
+  "timeToLive" : 1.6,
+  "power" : 5,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "knockback" : 8,
+  "damageKind" : "fire",
+  "damagePoly" : [ [-7, 0], [-5, -5], [0, -7], [5, -5], [7, 0], [5, 5], [0, 7], [-5, 5] ],
+
+  "reProjectile" : {
+    "behaviors" : [ { "type" : "decelerate", "time" : 0.9, "toSpeed" : 0, "explode" : true, "ease" : "outQuad" } ]
+  },
+
+  "periodicActions" : [
+    { "time" : 0.04, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "animated", "animation" : "/animations/flamepuff/flamepuff.animation", "size" : 0.7,
+        "timeToLive" : 0.45, "layer" : "middle", "fullbright" : true,
+        "initialVelocity" : [0, 2], "finalVelocity" : [0, 5], "approach" : [3, 20],
+        "variance" : { "position" : [0.5, 0.5], "size" : 0.2, "initialVelocity" : [2, 2], "rotation" : 170 }
+    } },
+    { "time" : 0.07, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "ember", "size" : 1.5, "color" : [255, 200, 90, 255], "fullbright" : true, "light" : [120, 60, 20],
+        "timeToLive" : 0.5, "destructionAction" : "shrink", "destructionTime" : 0.4,
+        "initialVelocity" : [0, 3], "finalVelocity" : [0, -18], "approach" : [2, 30],
+        "variance" : { "position" : [0.6, 0.6], "initialVelocity" : [5, 5], "timeToLive" : 0.2 }
+    } }
+  ],
+  "actionOnReap" : [
+    { "action" : "projectile", "type" : "re_flareexplosion", "inheritDamageFactor" : 1.5, "config" : { } },
+    { "action" : "sound", "options" : [ "/sfx/gun/grenadeblast_fire1.ogg", "/sfx/gun/grenadeblast_fire2.ogg", "/sfx/gun/grenadeblast_fire3.ogg" ] },
+    { "action" : "loop", "count" : 10, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "ember", "size" : 2, "color" : [255, 170, 60, 255], "fullbright" : true, "light" : [140, 70, 20],
+          "timeToLive" : 0.6, "destructionAction" : "shrink", "destructionTime" : 0.4,
+          "initialVelocity" : [0, 4], "finalVelocity" : [0, -25], "approach" : [6, 30],
+          "variance" : { "initialVelocity" : [22, 22], "timeToLive" : 0.25 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

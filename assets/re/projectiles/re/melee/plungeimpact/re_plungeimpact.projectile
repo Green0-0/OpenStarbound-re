@@ -1,0 +1,28 @@
+{
+  // Plunge landing shock (charged attack of re_test_galeblade): a ring of dust that
+  // spreads 3.5 blocks to both sides along the ground. The sprite is the hitbox:
+  // spawned with its centre one block above the feet.
+  "projectileName" : "re_plungeimpact",
+  "image" : "plungeimpact.png",
+  "frameNumber" : 4,
+  "animationCycle" : 0.2,
+  "animationLoops" : false,
+  "orientationLocked" : true,
+  "physics" : "illusion",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 0.2,
+  "power" : 5,
+  "knockback" : 30,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "pointLight" : false,
+  "damageKind" : "shortsword",
+  "damagePoly" : [ [-28, -8], [28, -8], [28, 6], [-28, 6] ],
+  "periodicActions" : [
+    { "time" : 0, "repeat" : false, "action" : "sound", "options" : [ "/sfx/melee/hammer_hit_ground3.ogg", "/sfx/melee/hammer_hit_ground4.ogg" ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

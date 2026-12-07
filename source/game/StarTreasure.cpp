@@ -144,7 +144,8 @@ List<ItemPtr> TreasureDatabase::createTreasure(String const& treasurePool, float
     } else {
       float itemLevel = level + itemPool.levelVariance[0] + staticRandomFloat(seed, ++mix, "FillLevelVariance") * (itemPool.levelVariance[1] - itemPool.levelVariance[0]);
       auto fillItem = itemDatabase->item(fillEntry.get<ItemDescriptor>(), itemLevel, seed + ++mix);
-      if (itemPool.allowDuplication || previousDescriptors.add(fillItem->descriptor().singular()))
+      // null: empty entry, or an item removed by re limbo (doc/combat/limbo.md) rolls nothing
+      if (fillItem && (itemPool.allowDuplication || previousDescriptors.add(fillItem->descriptor().singular())))
         treasureItems.append(fillItem);
     }
   }
@@ -164,8 +165,11 @@ List<ItemPtr> TreasureDatabase::createTreasure(String const& treasurePool, float
       } else {
         float itemLevel = level + itemPool.levelVariance[0] + staticRandomFloat(staticRandomU64(seed, i, "TreasureLevelSeedMixer"), "PoolLevelVariance") * (itemPool.levelVariance[1] - itemPool.levelVariance[0]);
         auto roundItem = poolEntry.get<ItemDescriptor>();
-        if (itemPool.allowDuplication || previousDescriptors.add(roundItem.singular()))
-          treasureItems.append(itemDatabase->item(roundItem, itemLevel, seed + ++mix));
+        if (itemPool.allowDuplication || previousDescriptors.add(roundItem.singular())) {
+          // null: empty entry, or an item removed by re limbo rolls nothing
+          if (auto item = itemDatabase->item(roundItem, itemLevel, seed + ++mix))
+            treasureItems.append(item);
+        }
       }
     }
   }

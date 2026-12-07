@@ -1,0 +1,140 @@
+{
+  // Melee test weapon 3/4: spear. Long reach, aimed at the cursor, 2-step thrust.
+  //   basic     : Thrust (reference combo.lua: a jab, then a lunging thrust)
+  //   charged   : Flurry (vanilla spear alt, as a fixed burst of 6 stabs)
+  //   secondary : Counter (guard stance: negates damage, parry in the first 0.2 s)
+  // Energy: limit 80. Counter takes 50% of the limit (40) on use and drains 40/s while
+  // held, so a full gauge buys at most 1 s of guard and a half gauge exactly the parry
+  // window. A parry returns 30% of the limit (24): a clean parry nets about -20 (the cost
+  // of 4 s of fighting), a whiff costs 40 or more. 80 keeps "always have a counter ready"
+  // from being free: two whiffs in a row empty the weapon.
+  "itemName" : "re_test_wardspear",
+  "price" : 800,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "A titanium spear balanced for the moment between an enemy's swing and its landing.",
+  "shortdescription" : "Ward Spear",
+  "category" : "spear",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "melee", "spear"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/protectorate/titaniumspear.png",
+
+  // vanilla spear animation: parts blade / handle / swoosh, swoosh state fire
+  "animation" : "/items/active/weapons/melee/spear/spear.animation",
+  "animationParts" : {
+    "handle" : "",
+    "blade" : "/items/active/weapons/protectorate/titaniumspear.png"
+  },
+  "animationCustom" : {
+    "sounds" : {
+      "fire" : [ "/sfx/melee/swing_spear.ogg" ],
+      "flurry" : [ "/sfx/melee/spear_flurry.ogg" ],
+      "guard" : [ "/sfx/melee/sword_guard.ogg" ],
+      "block" : [ "/sfx/melee/shield_block_metal.ogg" ],
+      "parry" : [ "/sfx/melee/sword_parry_big.ogg" ],
+      "counterStrike" : [ "/sfx/melee/charge_full_swing2.ogg" ],
+      "charge" : [ "/sfx/melee/charge_up8.ogg" ],
+      "chargeFull" : [ "/sfx/melee/elemental_aura_activate.ogg" ],
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "melee",
+    "element" : "physical",
+    "baseDps" : 10.5,
+    "energyMax" : 80,
+    "damageSourceKind" : "spear",
+    "aimOffset" : -1.0,
+    "transformationGroups" : {
+      "weapon" : { },
+      "swoosh" : { "rotation" : 90 }
+    },
+
+    // the spear points at the cursor whenever it is not locked into a thrust
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : 0, "weaponOffset" : [0, 0.5], "twoHanded" : false, "allowRotate" : true, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/melee/combo.lua",
+        "name" : "Thrust",
+        "comboWindow" : 0.3,
+        "hitStop" : 0.04,
+        "steps" : [
+          { "cycleTime" : 0.55, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 15, "knockbackMode" : "aim" },
+          { "cycleTime" : 0.7, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 28, "knockbackMode" : "aim" }
+        ],
+        "stances" : {
+          "windup1" : { "duration" : 0.1, "armRotation" : -110, "weaponRotation" : 20, "weaponOffset" : [0, 0.5], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "fire1" : { "duration" : 0.2, "armRotation" : -20, "weaponRotation" : -70, "weaponOffset" : [0, 2.5], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait1" : { "armRotation" : -30, "weaponRotation" : -60, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "windup2" : { "duration" : 0.14, "armRotation" : -120, "weaponRotation" : 30, "weaponOffset" : [0, 0.25], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "fire2" : { "duration" : 0.25, "armRotation" : -15, "weaponRotation" : -75, "weaponOffset" : [0, 3.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait2" : { "armRotation" : -30, "weaponRotation" : -60, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      },
+
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/melee/flurry.lua",
+        "name" : "Flurry",
+        "charge" : {
+          "time" : 0.8,
+          "sound" : "charge",
+          "fullSound" : "chargeFull"
+        },
+        // 6 stabs of 6 ticks, 5 gaps of 3 ticks, 9 ticks of recovery = 60 ticks. The durations
+        // sit between two tick counts (60 Hz) on purpose, so rounding never adds a tick.
+        "cycleTime" : 1.0,
+        "stabs" : 6,
+        "hitSlots" : 6,
+        "gap" : 0.042,
+        "knockback" : 4,
+        "finalKnockback" : 35,
+        "sound" : "flurry",
+        "cycleRotationOffsets" : [0, 7.5, -2.5],
+        "stances" : {
+          "charge" : { "armRotation" : -115, "weaponRotation" : 25, "weaponOffset" : [0, 0.25], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "charged" : { "armRotation" : -125, "weaponRotation" : 35, "weaponOffset" : [0, 0.0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "ready" : { "armRotation" : -105, "weaponRotation" : 15, "weaponOffset" : [0, 0.75], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "swing" : { "duration" : 0.092, "armRotation" : -15, "weaponRotation" : -75, "weaponOffset" : [0, 2.5], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.142, "armRotation" : -30, "weaponRotation" : -60, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/melee/counter.lua",
+        "animationScript" : "/items/active/reweapons/abilities/melee/counter.draw.lua",
+        "name" : "Counter",
+        "description" : "Hold to guard: no damage, no movement, energy drains. An attack in the first instant is thrown back.",
+        "energyCostPercent" : 0.5,
+        "drainPerSecond" : 40,
+        "counterWindow" : 0.2,
+        "restoreFraction" : 0.3,
+        "baseDamage" : 30,
+        "knockback" : 70,
+        "hitStop" : 0.08,
+        "stances" : {
+          // spear upright in front of the body
+          "guard" : { "aimAngle" : 0, "armRotation" : -30, "weaponRotation" : 30, "weaponOffset" : [0, 0.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "strike" : { "duration" : 0.18, "aimAngle" : 0, "armRotation" : -20, "weaponRotation" : -70, "weaponOffset" : [0, 2.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.25, "aimAngle" : 0, "armRotation" : -30, "weaponRotation" : -60, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "lower" : { "duration" : 0.15, "aimAngle" : 0, "armRotation" : -70, "weaponRotation" : 10, "weaponOffset" : [0, 0.5], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true }
+        }
+      }
+    }
+  }
+}

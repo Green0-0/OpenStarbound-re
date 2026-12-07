@@ -1,0 +1,24 @@
+{
+  "id": "re_homing_mouse",
+  "name": "Guided Shots",
+  "description": "Projectiles turn towards the mouse.",
+  "rarity": "uncommon",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_homing_mouse.png",
+  "script": "/re/traits/re_homing_mouse.lua",
+  "config": {
+    "behavior": {
+      "type": "re_home",
+      "target": "aim",
+      "turnRadius": 8,
+      "minTurnRate": 1.5,
+      "maxTurnRate": 10,
+      "closeTurnRate": 14,
+      "delay": 0.03,
+      "stopDistance": 1.0
+    }
+  }
+}

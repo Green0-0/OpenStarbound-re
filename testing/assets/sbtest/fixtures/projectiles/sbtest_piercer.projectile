@@ -1,0 +1,15 @@
+{
+  "projectileName" : "sbtest_piercer",
+  "image" : "/projectiles/guns/bullets/standardbullet/standardbullet.png",
+  "physics" : "laser",
+  "animationCycle" : 0.25,
+  "frameNumber" : 1,
+  "damageKind" : "standardbullet",
+  "damageType" : "IgnoresDef",
+  "pointLight" : false,
+  "flippable" : true,
+  "power" : 10.0,
+  "speed" : 60,
+  "timeToLive" : 3,
+  "knockback" : 0
+}

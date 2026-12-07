@@ -1,0 +1,16 @@
+{
+  // SPEC uncommon: "Primary attacks may consume 50% of the energy they would gain from hitting
+  // an enemy. If energy is consumed this way, damage increases by 50%."
+  // Exactly: when a basic or charged attack starts, cost = 50% of the energy the attack grants
+  // when all its hits land (energy budget x energy gain bonuses). If the weapon holds at least
+  // that much, it is spent up front and the whole attack deals x1.5 damage; otherwise nothing
+  // happens. The attack still gains its normal energy on hit.
+  "id" : "energy_burn",
+  "name" : "Power Surge",
+  "description" : "Primary attacks spend half the energy they would gain from a hit, if the weapon has it, and deal +50% damage when they do.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/energy_burn.png",
+  "script" : "/re/traits/energy_burn.lua",
+  "config" : { "costFraction" : 0.5, "damageMultiplier" : 1.5 }
+}

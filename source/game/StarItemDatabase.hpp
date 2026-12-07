@@ -98,7 +98,20 @@ public:
 
   Json toJson(ItemConstPtr const& itemPtr) const;
 
+  // False for items removed by /items/re_limbo.config (see isRemovedItem).
   bool hasItem(String const& itemName) const;
+
+  // "re limbo" (doc/combat/limbo.md): items matched by the `removed` rules of
+  // /items/re_limbo.config are not obtainable content any more.  They are
+  // absent from hasItem / allItems / itemFile, item() and itemShared() return
+  // a null pointer for them (no log, no perfectlygenericitem replacement), and
+  // recipes using them are not loaded.  Their metadata (itemType, itemTags,
+  // itemFriendlyName) stays queryable so scripts inspecting configured item
+  // names keep working.
+  bool isRemovedItem(String const& itemName) const;
+  StringList removedItems() const;
+  // True if the `forceTwoHanded` rules of /items/re_limbo.config match the item.
+  bool isForcedTwoHanded(String const& itemName) const;
   ItemType itemType(String const& itemName) const;
   // Friendly name here can be different than the final friendly name, as it
   // can be modified by custom config or builder scripts.
@@ -116,10 +129,13 @@ public:
   // Generates the config for the given item descriptor and then loads the item
   // from the appropriate factory.  If there is a problem instantiating the
   // item, will return a default item instead.  If item is passed a null
-  // ItemDescriptor, it will return a null pointer.
+  // ItemDescriptor, or the descriptor of an item removed by re limbo
+  // (isRemovedItem), it will return a null pointer.
   // The returned item pointer will be shared. Either call ->clone() or use item() instead for a copy.
   ItemPtr itemShared(ItemDescriptor descriptor, Maybe<float> level = {}, Maybe<uint64_t> seed = {}) const;
   // Same as itemShared, but makes a copy instead. Does not cache.
+  // With ignoreInvalid, errors (including "item was removed") are thrown as
+  // ItemException instead of being replaced.
   ItemPtr item(ItemDescriptor descriptor, Maybe<float> level = {}, Maybe<uint64_t> seed = {}, bool ignoreInvalid = false) const;
 
 
@@ -160,13 +176,23 @@ private:
     JsonObject customConfig;
     String directory;
     String filename;
+    // re limbo: twoHanded is forced to true in every config built for this item
+    bool forceTwoHanded = false;
   };
+
+  struct LimboRules;
 
   static ItemPtr createItem(ItemType type, ItemConfig const& config);
   ItemPtr tryCreateItem(ItemDescriptor const& descriptor, Maybe<float> level = {}, Maybe<uint64_t> seed = {}, bool ignoreInvalid = false) const;
 
   ItemData const& itemData(String const& name) const;
   ItemRecipe makeRecipe(List<ItemDescriptor> inputs, ItemDescriptor output, float duration, StringSet groups) const;
+
+  void loadLimboRules();
+  // Applies the re limbo rules to a freshly scanned item and registers it in
+  // m_items, or in m_removedItems if a `removed` rule matches.
+  void registerItem(ItemData data, Json const& config, String const& assetPath);
+  bool recipeUsesRemovedItem(Json const& recipeConfig) const;
 
   void addItemSet(ItemType type, String const& extension);
   void addObjectDropItem(String const& objectPath, Json const& objectConfig);
@@ -178,6 +204,9 @@ private:
   void addCodexes();
 
   StringMap<ItemData> m_items;
+  // re limbo: metadata of removed items, never instantiated
+  StringMap<ItemData> m_removedItems;
+  shared_ptr<LimboRules> m_limboRules;
   HashSet<ItemRecipe> m_recipes;
 
   mutable RecursiveMutex m_luaMutex;
@@ -199,8 +228,13 @@ bool ItemDatabase::loadItem(ItemDescriptor const& descriptor, shared_ptr<ItemT>&
     }
   } else {
     if (!itemPtr || !itemPtr->matches(descriptor, true)) {
-      itemPtr = as<ItemT>(item(descriptor));
-      return true;
+      // item() is null for items removed by re limbo: report a change only if
+      // something actually changed, so callers polling a net state holding such
+      // a descriptor do not see a change on every call.
+      auto newItem = as<ItemT>(item(descriptor));
+      bool changed = itemPtr || newItem;
+      itemPtr = std::move(newItem);
+      return changed;
     } else if (itemPtr->count() != descriptor.count()) {
       itemPtr->setCount(descriptor.count());
       return true;

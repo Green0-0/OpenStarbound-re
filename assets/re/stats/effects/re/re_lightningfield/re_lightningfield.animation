@@ -1,0 +1,57 @@
+{
+  "animatedParts" : {
+    "stateTypes" : {
+      "clouds" : {
+        "default" : "off",
+        "states" : {
+          "off" : { },
+          "form" : { "frames" : 4, "cycle" : 0.3, "mode" : "transition", "transition" : "loop" },
+          "loop" : { "frames" : 4, "cycle" : 0.9, "mode" : "loop" },
+          "fade" : { "frames" : 4, "cycle" : 0.4, "mode" : "loop" }
+        }
+      }
+    },
+
+    "parts" : {
+      "clouds" : {
+        "properties" : {
+          "zLevel" : 5,
+          "centered" : true,
+          "offset" : [0, 5.0]
+        },
+        "partStates" : {
+          "clouds" : {
+            "off" : { "properties" : { "image" : "" } },
+            "form" : { "properties" : { "image" : "/stats/effects/re/re_lightningfield/clouds.png:form.<frame>" } },
+            "loop" : { "properties" : { "image" : "/stats/effects/re/re_lightningfield/clouds.png:loop.<frame>" } },
+            "fade" : { "properties" : { "image" : "/stats/effects/re/re_lightningfield/clouds.png:fade.<frame>" } }
+          }
+        }
+      }
+    }
+  },
+
+  "particleEmitters" : {
+    "sparks" : {
+      "active" : false,
+      "emissionRate" : 5,
+      "offsetRegion" : [-3.0, 3.9, 3.0, 4.3],
+      "particles" : [
+        { "particle" : "electricswoosh1" },
+        { "particle" : "electricswoosh2" }
+      ]
+    }
+  },
+
+  "lights" : {
+    "glow" : {
+      "active" : true,
+      "position" : [0, 4.5],
+      "color" : [45, 60, 110]
+    }
+  },
+
+  "sounds" : {
+    "form" : [ "/sfx/melee/elemental_aura_electric.ogg" ]
+  }
+}

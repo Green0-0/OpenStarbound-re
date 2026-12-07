@@ -1,0 +1,57 @@
+{
+  // SPEC gun legendary: "The player no longer holds the weapon. Instead, 5 copies of the
+  // weapon spin in a circle above the player like a halo. They individually deal 25%
+  // damage. They accumulate energy together, the energy limit is increased by 5x, but the
+  // ability is fired by only one (randomly chosen) weapon at a time."
+  //
+  // Decisions:
+  // - every projectile the primary would fire from the muzzle is fired by each copy
+  //   instead, from the copy's own muzzle toward the cursor, at 25% damage. Ammo cost per
+  //   trigger pull is unchanged.
+  // - energy: the trigger pull keeps its energy budget; it is split over 5x as many hit
+  //   slots, so each copy's hit pays a fifth and five hits pay what one shot paid before.
+  //   Ammo pickups per pull stay what the weapon drops without the trait.
+  // - the secondary (and any other attack that is not a primary) leaves from ONE copy,
+  //   picked at random per use, at full damage.
+  // - energy limit: stat energyMax +400% (x5; summed with other energy limit bonuses as
+  //   every stat is).
+  // - a copy whose muzzle is not in open air (ceiling, wall) fires from the nearest free
+  //   point on the line from the holder to it, so nothing is ever shot from inside tiles.
+  "id" : "legend_gun_halo",
+  "name" : "Gunslinger's Halo",
+  "description" : "You no longer hold the weapon: 5 copies circle above your head like a halo and fire together, each for 25% damage. They share one energy gauge with 5x the limit, and the secondary is fired by a single copy chosen at random.",
+  "rarity" : "legendary",
+  "categories" : ["gun"],
+  "icon" : "/re/traits/icons_legendary/legend_gun_halo.png",
+  "stats" : { "energyMax" : 4.0 },
+  "script" : "/re/traits/legend_gun_halo.lua",
+  "animationScript" : "/re/traits/legend_gun_halo.draw.lua",
+  "config" : {
+    "copies" : 5,
+    "damageFraction" : 0.25,
+    "bodyPriority" : 100,
+
+    "ring" : {
+      "center" : [0, 4.0],        // above the head
+      "radiusX" : 3.2,
+      "radiusY" : 0.7,           // tilted ring
+      "speed" : 1.9,              // rad/s
+      "bobAmplitude" : 0.08,
+      "bobSpeed" : 3.1,
+      "backTint" : [170, 170, 195],
+      "haloColor" : [255, 222, 120, 110],
+      "lightColor" : [26, 22, 10]
+    },
+    "muzzleMargin" : 0.25,        // muzzle = half the sprite length + this, along the aim
+    "wallMargin" : 0.5,
+
+    "kickDistance" : 0.45,
+    "kickTime" : 0.14,
+    "flashTime" : 0.07,
+    "flashImage" : "/items/active/weapons/ranged/muzzleflash.png",
+    "flashVariants" : 3,
+    "flashLight" : [200, 170, 90],
+    "fallbackSprite" : "/items/active/weapons/novakid/ironrevolver.png",
+    "fx" : "/re/traits/legend_fx/"
+  }
+}

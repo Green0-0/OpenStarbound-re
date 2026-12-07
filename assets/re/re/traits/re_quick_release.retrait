@@ -1,0 +1,18 @@
+{
+  "id": "re_quick_release",
+  "name": "Quick Release",
+  "description": "Primary damage +30%. The charged attack can be unleashed without fully charging: it deals damage proportional to the charge (minimum 20%).",
+  "rarity": "rare",
+  "categories": [
+    "melee",
+    "staff"
+  ],
+  "icon": "/re/traits/icons_projectile/re_quick_release.png",
+  "stats": {
+    "primaryDamage": 0.3
+  },
+  "script": "/re/traits/re_quick_release.lua",
+  "config": {
+    "minimum": 0.2
+  }
+}

@@ -1,0 +1,93 @@
+{
+  // Reference gun re-weapon: semi/auto fire that spends per-instance ammo, enemy hits
+  // drop ammo pickups, energy secondary. The gun agent builds the real guns from this.
+  "itemName" : "re_ref_gun",
+  "price" : 500,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "Reference sidearm of the re-combat framework.",
+  "shortdescription" : "Reference Gun",
+  "category" : "pistol",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "ranged"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/novakid/ironrevolver.png",
+
+  // vanilla gun animation: parts butt / middle / barrel / muzzleFlash, state type "firing"
+  // (off, fire), transformation groups weapon / muzzle, light + emitter "muzzleFlash"
+  "animation" : "/items/active/weapons/ranged/gun.animation",
+  "animationParts" : {
+    "butt" : "",
+    "middle" : "/items/active/weapons/novakid/ironrevolver.png",
+    "barrel" : "",
+    "muzzleFlash" : "/items/active/weapons/ranged/muzzleflash.png"
+  },
+  "animationCustom" : {
+    "sounds" : {
+      "fire" : [ "/sfx/gun/revolver2.ogg" ],
+      "empty" : [ "/sfx/interface/clickon_error_single.ogg" ],
+      "ammoPickup" : [ "/sfx/objects/ancientenergy_pickup1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+    }
+  },
+  "baseOffset" : [0.5, 0.25],
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "gun",
+    "element" : "physical",
+    "baseDps" : 9,
+    "energyMax" : 80,
+    "ammoMax" : 8,
+    "ammoDrop" : { "amount" : 1 },
+    // relative to the sprite; the build script adds baseOffset
+    "muzzleOffset" : [1.4, 0.3],
+    "transformationGroups" : {
+      "weapon" : { },
+      "muzzle" : { "offset" : "muzzle", "scale" : false }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/gun/shoot.lua",
+        "name" : "Shot",
+        "cycleTime" : 0.4,
+        "auto" : true,
+        "ammoPerShot" : 1,
+        "inaccuracy" : 0.02,
+        "projectile" : { "type" : "re_refbullet", "knockback" : 6 },
+        "stances" : {
+          "fire" : { "armRotation" : 6, "weaponRotation" : 6, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "cooldown" : { "duration" : 0.14, "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/gun/overdrive.lua",
+        "name" : "Overdrive",
+        "description" : "Three piercing shots that need no ammo.",
+        "energyCost" : 35,
+        "baseDamage" : 7,
+        "shots" : 3,
+        "interval" : 0.08,
+        "projectile" : { "type" : "re_refbullet", "pierce" : 2, "knockback" : 10 },
+        "stances" : {
+          "fire" : { "armRotation" : 4, "weaponRotation" : 4, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      }
+    }
+  }
+}

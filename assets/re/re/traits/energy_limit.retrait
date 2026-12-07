@@ -1,0 +1,10 @@
+{
+  // SPEC common: "Energy Limit +50%" (stat energyMax).
+  "id" : "energy_limit",
+  "name" : "Deep Reserves",
+  "description" : "Energy limit +50%.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/energy_limit.png",
+  "stats" : { "energyMax" : 0.5 }
+}

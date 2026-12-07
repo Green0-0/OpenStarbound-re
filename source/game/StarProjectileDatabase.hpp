@@ -29,6 +29,16 @@ struct ProjectileConfig {
   float power = 0.0f;
   PolyF damagePoly;
   bool piercing = false;
+  // Number of (non passive) entities the projectile passes through before the
+  // next hit stops it.  Negative means infinite.  When the config has no
+  // "pierceCount" key (hasPierceCount false) this is derived from the legacy
+  // "piercing" flag (-1 or 0) and the projectile uses the vanilla hit rules.
+  int pierceCount = 0;
+  bool hasPierceCount = false;
+  // Uniform size multiplier, see Projectile::setScale
+  float scale = 1.0f;
+  // Becomes DamageSource::sourceData of the projectile's damage sources
+  Json damageSourceData;
   bool falldown = false;
   bool rayCheckToSource = false;
   float knockback = 0.0f;

@@ -1,0 +1,30 @@
+{
+  "id": "re_overcharge",
+  "name": "Overcharge",
+  "description": "Primary damage +30%. Holding a full charge longer adds damage proportional to the extra time, up to +100% at twice the charge time.",
+  "rarity": "rare",
+  "categories": [
+    "melee",
+    "staff"
+  ],
+  "icon": "/re/traits/icons_projectile/re_overcharge.png",
+  "stats": {
+    "primaryDamage": 0.3
+  },
+  "script": "/re/traits/re_overcharge.lua",
+  "animationScript": "/re/traits/re_overcharge.draw.lua",
+  "config": {
+    "maxBonus": 1.0,
+    "capTime": 1.0,
+    "color": [
+      255,
+      84,
+      160
+    ],
+    "maxColor": [
+      255,
+      236,
+      250
+    ]
+  }
+}

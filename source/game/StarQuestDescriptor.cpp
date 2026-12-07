@@ -279,12 +279,16 @@ String questParamText(QuestParam const& parameter) {
 
   if (parameter.detail.is<QuestItem>()) {
     QuestItem item = parameter.detail.get<QuestItem>();
-    return itemDatabase->itemShared(item.descriptor())->friendlyName();
+    // null if the item was removed by re limbo (doc/combat/limbo.md)
+    if (auto itemPtr = itemDatabase->itemShared(item.descriptor()))
+      return itemPtr->friendlyName();
+    return item.descriptor().name();
 
   } else if (parameter.detail.is<QuestItemList>()) {
     QuestItemList itemList = parameter.detail.get<QuestItemList>();
     StringList itemStrings = itemList.transformed([&itemDatabase](ItemDescriptor const& itemDesc) -> String {
-      return strf("{} {}", itemDesc.count(), itemDatabase->itemShared(itemDesc)->friendlyName());
+      auto itemPtr = itemDatabase->itemShared(itemDesc);
+      return strf("{} {}", itemDesc.count(), itemPtr ? itemPtr->friendlyName() : itemDesc.name());
     });
     return itemStrings.join(", ");
 

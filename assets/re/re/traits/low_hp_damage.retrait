@@ -1,0 +1,11 @@
+{
+  // SPEC common: "Damage when below 15% HP +50%". Holder side (computeDamage hook).
+  "id" : "low_hp_damage",
+  "name" : "Last Stand",
+  "description" : "Damage +50% while you are below 15% health.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/low_hp_damage.png",
+  "script" : "/re/traits/low_hp_damage.lua",
+  "config" : { "threshold" : 0.15, "multiplier" : 1.5 }
+}

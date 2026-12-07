@@ -1,0 +1,22 @@
+{
+  // SPEC: "[Trait Name] Card - Adds or replaces a trait with the given trait on the weapon.
+  // This trait is bound."  Parameter "traitId" names the trait:
+  //   /spawnitem re_traitcard 1 '{"traitId":"re_ref_power"}'
+  // The build script fills name ("<Trait Name> Card"), description, rarity and icon from the
+  // .retrait. Only "traitId" is an instance parameter, so cards of one trait stack and cards
+  // of different traits do not.
+  "itemName" : "re_traitcard",
+  "rarity" : "Common",
+  "category" : "upgradeComponent",
+  "price" : 500,
+  "maxStack" : 99,
+  "inventoryIcon" : "card_unknown.png",
+  "shortdescription" : "Blank Trait Card",
+  "description" : "A trait card with nothing on it.",
+  "itemTags" : [ "retraitcard" ],
+  "twoHanded" : false,
+
+  "builder" : "/items/buildscripts/re_buildtraitcard.lua",
+  "scripts" : [ "/items/re/traits/traitcard.lua" ],
+  "scriptDelta" : 6
+}

@@ -1,0 +1,121 @@
+{
+  // Test pistol. Semi-automatic and accurate: every click is a shot (clicks made during
+  // the 0.34 s cycle are buffered by the core). Secondary: Ricochet Mark.
+  //
+  // Numbers (level 1):
+  //   damage per shot  = baseDps 9.5 * cycleTime 0.34 = 3.23, up to 2.94 shots/s
+  //   ammo             8 rounds. Every enemy hit drops 1 round (kill: +1 bonus), so perfect aim is
+  //                    ammo neutral, kills put you ahead and every miss is a round gone: 8 misses empty it.
+  //   energy           5/s * 0.34 = 1.7 per hit; energyMax 60, Ricochet Mark costs 30: one mark per
+  //                    ~18 hits (6 s of clean fire), two can be banked.
+  //   Ricochet Mark    8 s or 6 ricochets, each 75% of the shot's damage to the next enemy: with a
+  //                    second enemy near, a fully used mark is worth 4.5 shots of damage.
+  //   reserve          empty for 3 s: 1 round every 1.2 s up to 2 (never a dead gun, never a refill).
+  "itemName" : "re_test_pistol",
+  "price" : 500,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "A steady sidearm. Mark a target and your shots skip from it to the next.",
+  "shortdescription" : "Test Pistol",
+  "category" : "pistol",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "ranged", "pistol"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/novakid/durasteelrevolver.png",
+
+  "animation" : "/items/active/reweapons/test/gun/re_testgun.animation",
+  "animationParts" : {
+    "butt" : "",
+    "middle" : "/items/active/weapons/novakid/durasteelrevolver.png",
+    "barrel" : "",
+    "muzzleFlash" : "/items/active/weapons/ranged/muzzleflash.png"
+  },
+  "animationCustom" : {
+    "particleEmitters" : {
+      "casing" : { "offsetRegion" : [0.5, 0.5, 0.5, 0.5] }
+    },
+    "sounds" : {
+      "fire" : [ "/sfx/gun/revolver1.ogg" ],
+      "reserve" : [ "/sfx/gun/reload/pistol_reload_clip1.ogg" ],
+      "markFire" : [ "/sfx/gun/needler1.ogg" ],
+      "markHit" : [ "/sfx/interface/nav_select.ogg" ],
+      "ricochet" : [ "/sfx/projectiles/bullet_ricochet1.ogg", "/sfx/projectiles/bullet_ricochet4.ogg", "/sfx/projectiles/bullet_ricochet7.ogg" ]
+    }
+  },
+  "baseOffset" : [0.5, 0.15],
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "gun",
+    "element" : "physical",
+    "baseDps" : 9.5,
+    "energyMax" : 60,
+    "ammoMax" : 8,
+    // the drop itself is decided by the primary's ammoReturn (gunfire.lua: ammoDrop hook)
+    "ammoDrop" : { "amount" : 1, "maxPerAttack" : 1 },
+    "muzzleOffset" : [1.5, 0.3],
+    "transformationGroups" : {
+      "weapon" : { },
+      "muzzle" : { "offset" : "muzzle", "scale" : false }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "dry" : { "duration" : 0.14, "armRotation" : -2, "weaponRotation" : -5, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/gun/gunfire.lua",
+        "name" : "Aimed Shot",
+        "cycleTime" : 0.34,
+        "auto" : false,
+        "hitSlots" : 1,
+        "ammoPerShot" : 1,
+        "inaccuracy" : 0.004,
+        "cancelAfter" : 0.3,
+        "projectile" : { "type" : "re_gunbullet", "knockback" : 6 },
+        "muzzle" : { "casing" : true, "pitch" : [0.96, 1.04] },
+        "ammoReturn" : { "perHit" : 1, "bundle" : 1, "killBonus" : 1 },
+        "reserve" : { "delay" : 3.0, "interval" : 1.2, "upTo" : 2 },
+        "stances" : {
+          "fire" : { "armRotation" : 9, "weaponRotation" : 12, "weaponOffset" : [-0.125, 0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "cooldown" : { "duration" : 0.2, "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/gun/ricochetmark.lua",
+        "animationScript" : "/items/active/reweapons/abilities/gun/ricochetmark.draw.lua",
+        "name" : "Ricochet Mark",
+        "description" : "Tags an enemy for 8s. Shots that hit it ricochet to the next enemy (6 times, 75% damage).",
+        "energyCost" : 30,
+        "cycleTime" : 0.3,
+        "baseDamage" : 2,
+        "duration" : 8,
+        "ricochets" : 6,
+        "range" : 18,
+        "damageFactor" : 0.75,
+        "markEffect" : "re_ricochetmark",
+        "projectile" : { "type" : "re_gunmarkdart" },
+        // pierceCount 1: the ricochet starts inside the marked enemy (which ignores it: sourceData.exclude)
+        // and that contact uses up one pierce
+        "ricochetProjectile" : { "type" : "re_gunricochet", "knockback" : 4, "pierceCount" : 1 },
+        "muzzle" : { "sound" : "markFire", "smoke" : false },
+        "stances" : {
+          "fire" : { "armRotation" : 4, "weaponRotation" : 6, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "cooldown" : { "duration" : 0.16, "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "re_flying_weapon",
+  "name": "Flying Weapon",
+  "description": "The weapon flies up to 7 blocks towards the mouse and fires from there, stopping 1 block short of the cursor. The firing direction is still the angle from you to the mouse. It cannot fly through walls.",
+  "rarity": "rare",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_flying_weapon.png",
+  "script": "/re/traits/re_flying_weapon.lua",
+  "animationScript": "/re/traits/re_flying_weapon.draw.lua",
+  "config": {
+    "maxDistance": 7,
+    "stopShort": 1.0,
+    "wallMargin": 0.75,
+    "anchorOffset": [
+      0,
+      0.25
+    ],
+    "flyRate": 12,
+    "minSpeed": 6,
+    "returnRate": 16,
+    "bobAmplitude": 0.09,
+    "bobSpeed": 3.2,
+    "kickDistance": 0.4,
+    "kickTime": 0.14,
+    "uprightLean": 0.45,
+    "turnRate": 22,
+    "glowColor": [
+      70,
+      110,
+      150
+    ],
+    "fireLightColor": [
+      190,
+      170,
+      120
+    ]
+  }
+}

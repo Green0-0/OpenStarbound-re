@@ -38,6 +38,8 @@ ItemDropPtr ItemDrop::createRandomizedDrop(ItemDescriptor const& descriptor, Vec
 
   auto itemDatabase = Root::singleton().itemDatabase();
   auto itemDrop = createRandomizedDrop(itemDatabase->item(descriptor), position);
+  if (!itemDrop) // item removed by re limbo (doc/combat/limbo.md)
+    return {};
   itemDrop->setEternal(eternal);
 
   return itemDrop;
@@ -66,9 +68,21 @@ ItemDropPtr ItemDrop::throwDrop(ItemDescriptor const& itemDescriptor, Vec2F cons
 
   auto itemDatabase = Root::singleton().itemDatabase();
   auto itemDrop = throwDrop(itemDatabase->item(itemDescriptor), position, velocity, direction);
+  if (!itemDrop) // item removed by re limbo
+    return {};
   itemDrop->setEternal(eternal);
 
   return itemDrop;
+}
+
+// An ItemDrop must hold an item.  When its item was removed by re limbo
+// (ItemDatabase yields null) it holds an empty stack instead, which makes
+// shouldDestroy() true: the drop silently disappears on its first update.
+static void ensureItemDropItem(ItemPtr& item) {
+  if (!item) {
+    item = Root::singleton().itemDatabase()->item(ItemDescriptor("perfectlygenericitem", 1));
+    item->setCount(0);
+  }
 }
 
 ItemDrop::ItemDrop(ItemPtr item)
@@ -88,6 +102,7 @@ ItemDrop::ItemDrop(ItemPtr item)
 ItemDrop::ItemDrop(Json const& diskStore)
   : ItemDrop() {
   Root::singleton().itemDatabase()->diskLoad(diskStore.get("item"), m_item);
+  ensureItemDropItem(m_item);
   m_parameters = m_item->instanceValueOfType("itemDrop",Json::Type::Object,JsonObject{});
   m_movementController.setPosition(jsonToVec2F(diskStore.get("position")));
   m_mode.set(ModeNames.getLeft(diskStore.getString("mode")));
@@ -106,6 +121,7 @@ ItemDrop::ItemDrop(ByteArray store, NetCompatibilityRules rules) : ItemDrop() {
   ds.setStreamCompatibilityVersion(rules);
 
   Root::singleton().itemDatabase()->loadItem(ds.read<ItemDescriptor>(), m_item);
+  ensureItemDropItem(m_item);
   m_parameters = m_item->instanceValueOfType("itemDrop",Json::Type::Object,JsonObject{});
   ds.read(m_eternal);
   ds.read(m_dropAge);
@@ -297,8 +313,10 @@ void ItemDrop::update(float dt, uint64_t) {
       m_ageItemsTimer.setElapsedTime(0.0);
     }
   } else {
-    if (m_itemDescriptor.pullUpdated())
+    if (m_itemDescriptor.pullUpdated()) {
       Root::singleton().itemDatabase()->loadItem(m_itemDescriptor.get(), m_item);
+      ensureItemDropItem(m_item);
+    }
     m_netGroup.tickNetInterpolation(dt);
     if (m_owningEntity.get() != NullEntityId) {
       if (!isMaster() && m_dropAge.elapsedTime() > 1.0f)

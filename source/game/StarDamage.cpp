@@ -47,6 +47,8 @@ DamageSource::DamageSource(Json const& config) {
     knockback = knockbackJson.toFloat();
 
   rayCheck = config.getBool("rayCheck", false);
+
+  sourceData = config.get("sourceData", Json());
 }
 
 DamageSource::DamageSource(DamageType damageType,
@@ -98,7 +100,8 @@ Json DamageSource::toJson() const {
       {"damageSourceKind", damageSourceKind},
       {"statusEffects", statusEffects.transformed(jsonFromEphemeralStatusEffect)},
       {"knockback", knockbackJson},
-      {"rayCheck", rayCheck}};
+      {"rayCheck", rayCheck},
+      {"sourceData", sourceData}};
 }
 
 bool DamageSource::intersectsWithPoly(WorldGeometry const& geometry, PolyF const& targetPoly) const {
@@ -126,7 +129,7 @@ Vec2F DamageSource::knockbackMomentum(WorldGeometry const& worldGeometry, Vec2F 
 }
 
 bool DamageSource::operator==(DamageSource const& rhs) const {
-  return tie(damageType, damageArea, damage, trackSourceEntity, sourceEntityId, team, damageSourceKind, statusEffects, knockback, rayCheck)
+  return tie(damageType, damageArea, damage, trackSourceEntity, sourceEntityId, team, damageSourceKind, statusEffects, knockback, rayCheck, sourceData)
       == tie(rhs.damageType,
              rhs.damageArea,
              rhs.damage,
@@ -136,7 +139,8 @@ bool DamageSource::operator==(DamageSource const& rhs) const {
              rhs.damageSourceKind,
              rhs.statusEffects,
              rhs.knockback,
-             rhs.rayCheck);
+             rhs.rayCheck,
+             rhs.sourceData);
 }
 
 DamageSource& DamageSource::translate(Vec2F const& position) {
@@ -160,6 +164,8 @@ DataStream& operator<<(DataStream& ds, DamageSource const& damageSource) {
   ds.write(damageSource.statusEffects);
   ds.write(damageSource.knockback);
   ds.write(damageSource.rayCheck);
+  if (ds.streamCompatibilityVersion() >= 22)
+    ds.write(damageSource.sourceData);
   return ds;
 }
 
@@ -176,6 +182,10 @@ DataStream& operator>>(DataStream& ds, DamageSource& damageSource) {
   ds.read(damageSource.statusEffects);
   ds.read(damageSource.knockback);
   ds.read(damageSource.rayCheck);
+  if (ds.streamCompatibilityVersion() >= 22)
+    ds.read(damageSource.sourceData);
+  else
+    damageSource.sourceData = Json();
   return ds;
 }
 
@@ -190,6 +200,9 @@ DamageRequest::DamageRequest(Json const& v) {
   sourceEntityId = v.getInt("sourceEntityId", NullEntityId);
   damageSourceKind = v.getString("damageSourceKind", "");
   statusEffects = v.getArray("statusEffects", {}).transformed(jsonToEphemeralStatusEffect);
+  sourceData = v.get("sourceData", Json());
+  if (auto sp = v.opt("sourcePosition"))
+    sourcePosition = jsonToVec2F(*sp);
 }
 
 DamageRequest::DamageRequest(HitType hitType,
@@ -214,7 +227,9 @@ Json DamageRequest::toJson() const {
       {"knockbackMomentum", jsonFromVec2F(knockbackMomentum)},
       {"sourceEntityId", sourceEntityId},
       {"damageSourceKind", damageSourceKind},
-      {"statusEffects", statusEffects.transformed(jsonFromEphemeralStatusEffect)}};
+      {"statusEffects", statusEffects.transformed(jsonFromEphemeralStatusEffect)},
+      {"sourceData", sourceData},
+      {"sourcePosition", jsonFromVec2F(sourcePosition)}};
 }
 
 DataStream& operator<<(DataStream& ds, DamageRequest const& damageRequest) {
@@ -225,6 +240,10 @@ DataStream& operator<<(DataStream& ds, DamageRequest const& damageRequest) {
   ds << damageRequest.sourceEntityId;
   ds << damageRequest.damageSourceKind;
   ds << damageRequest.statusEffects;
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds << damageRequest.sourceData;
+    ds << damageRequest.sourcePosition;
+  }
   return ds;
 }
 
@@ -236,6 +255,13 @@ DataStream& operator>>(DataStream& ds, DamageRequest& damageRequest) {
   ds >> damageRequest.sourceEntityId;
   ds >> damageRequest.damageSourceKind;
   ds >> damageRequest.statusEffects;
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds >> damageRequest.sourceData;
+    ds >> damageRequest.sourcePosition;
+  } else {
+    damageRequest.sourceData = Json();
+    damageRequest.sourcePosition = Vec2F();
+  }
   return ds;
 }
 
@@ -250,6 +276,17 @@ DamageNotification::DamageNotification(Json const& v) {
   hitType = HitTypeNames.getLeft(v.getString("hitType"));
   damageSourceKind = v.getString("damageSourceKind");
   targetMaterialKind = v.getString("targetMaterialKind");
+  sourceData = v.get("sourceData", Json());
+  for (auto const& pair : v.iterateObject()) {
+    if (!isBuiltinKey(pair.first))
+      extra[pair.first] = pair.second;
+  }
+}
+
+bool DamageNotification::isBuiltinKey(String const& key) {
+  static StringSet const BuiltinKeys{"sourceEntityId", "targetEntityId", "position", "damageDealt", "healthLost",
+      "hitType", "damageSourceKind", "targetMaterialKind", "sourceData"};
+  return BuiltinKeys.contains(key);
 }
 
 DamageNotification::DamageNotification(EntityId sourceEntityId,
@@ -270,14 +307,18 @@ DamageNotification::DamageNotification(EntityId sourceEntityId,
     targetMaterialKind(std::move(targetMaterialKind)) {}
 
 Json DamageNotification::toJson() const {
-  return JsonObject{{"sourceEntityId", sourceEntityId},
-      {"targetEntityId", targetEntityId},
-      {"position", jsonFromVec2F(position)},
-      {"damageDealt", damageDealt},
-      {"healthLost", healthLost},
-      {"hitType", HitTypeNames.getRight(hitType)},
-      {"damageSourceKind", damageSourceKind},
-      {"targetMaterialKind", targetMaterialKind}};
+  // extra keys first, so that they can never shadow a real field
+  JsonObject result = extra;
+  result["sourceEntityId"] = sourceEntityId;
+  result["targetEntityId"] = targetEntityId;
+  result["position"] = jsonFromVec2F(position);
+  result["damageDealt"] = damageDealt;
+  result["healthLost"] = healthLost;
+  result["hitType"] = HitTypeNames.getRight(hitType);
+  result["damageSourceKind"] = damageSourceKind;
+  result["targetMaterialKind"] = targetMaterialKind;
+  result["sourceData"] = sourceData;
+  return result;
 }
 
 DataStream& operator<<(DataStream& ds, DamageNotification const& damageNotification) {
@@ -290,6 +331,10 @@ DataStream& operator<<(DataStream& ds, DamageNotification const& damageNotificat
   ds.write(damageNotification.hitType);
   ds.write(damageNotification.damageSourceKind);
   ds.write(damageNotification.targetMaterialKind);
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds.write(damageNotification.sourceData);
+    ds.write(Json(damageNotification.extra));
+  }
 
   return ds;
 }
@@ -304,6 +349,14 @@ DataStream& operator>>(DataStream& ds, DamageNotification& damageNotification) {
   ds.read(damageNotification.hitType);
   ds.read(damageNotification.damageSourceKind);
   ds.read(damageNotification.targetMaterialKind);
+  damageNotification.sourceData = Json();
+  damageNotification.extra.clear();
+  if (ds.streamCompatibilityVersion() >= 22) {
+    ds.read(damageNotification.sourceData);
+    auto extra = ds.read<Json>();
+    if (extra.isType(Json::Type::Object))
+      damageNotification.extra = extra.toObject();
+  }
 
   return ds;
 }

@@ -1,0 +1,24 @@
+{
+  "id": "re_homing_enemy",
+  "name": "Seeking Shots",
+  "description": "Projectiles turn towards the nearest enemy.",
+  "rarity": "uncommon",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_homing_enemy.png",
+  "script": "/re/traits/re_homing_enemy.lua",
+  "config": {
+    "behavior": {
+      "type": "re_home",
+      "target": "enemy",
+      "turnRadius": 8,
+      "minTurnRate": 1.5,
+      "maxTurnRate": 10,
+      "closeTurnRate": 14,
+      "delay": 0.03,
+      "range": 22
+    }
+  }
+}

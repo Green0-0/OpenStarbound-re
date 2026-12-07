@@ -1,0 +1,148 @@
+FRAME idle20
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 -0.375000 -4.250000 54 132 183 255
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_off.png -2.062500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME charging
+I /items/active/reweapons/hud/chargeframe.png 0.000000 -3.250000 1.000000
+P -2.250000 -3.500000 0.375000 -3.000000 255 176 62 255
+I /items/active/reweapons/hud/chargegloss.png 0.000000 -3.250000 1.000000
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 -0.375000 -4.250000 54 132 183 255
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_off.png -2.062500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME fullflash
+I /items/active/reweapons/hud/chargeglow.png?multiply=ffffffdd 0.000000 -3.250000 1.000000
+I /items/active/reweapons/hud/chargeframe.png 0.000000 -3.250000 1.000000
+P -2.250000 -3.500000 2.250000 -3.000000 255 241 211 255
+P -2.250000 -3.500000 2.250000 -3.000000 255 255 255 157
+I /items/active/reweapons/hud/chargegloss.png 0.000000 -3.250000 1.000000
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 -0.375000 -4.250000 54 132 183 255
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_off.png -2.062500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME full
+I /items/active/reweapons/hud/chargeglow.png?multiply=ffffff99 0.000000 -3.250000 1.000000
+I /items/active/reweapons/hud/chargeframe.png 0.000000 -3.250000 1.000000
+P -2.250000 -3.500000 2.250000 -3.000000 255 216 131 255
+I /items/active/reweapons/hud/chargegloss.png 0.000000 -3.250000 1.000000
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 -0.375000 -4.250000 54 132 183 255
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_off.png -2.062500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME release
+I /items/active/reweapons/hud/chargeglow.png?multiply=ffffffcc 0.000000 -3.250000 1.000000
+I /items/active/reweapons/hud/chargeframe.png?multiply=ffffffcc 0.000000 -3.250000 1.200376
+P -2.700846 -3.550094 2.700846 -2.949906 255 255 255 210
+I /items/active/reweapons/hud/chargegloss.png?multiply=ffffffcc 0.000000 -3.250000 1.200376
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 -0.375000 -4.250000 54 132 183 255
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_off.png -2.062500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME interrupt
+I /items/active/reweapons/hud/chargeframe.png?multiply=ff8080ff 0.250000 -3.250000 1.000000
+P -2.000000 -3.500000 0.700000 -3.000000 235 64 64 251
+I /items/active/reweapons/hud/chargegloss.png 0.250000 -3.250000 1.000000
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 -0.375000 -4.250000 54 132 183 255
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_off.png -2.062500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME gain
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 -0.006366 -4.250000 150 236 255 255
+P -0.006366 -4.500000 0.500000 -4.250000 255 255 255 229
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_on.png -2.062500 -4.375000 1.797668
+I /items/active/reweapons/hud/ready_on.png?brightness=80?multiply=ffffff88 -2.062500 -4.375000 1.228571
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME ready
+I /items/active/reweapons/hud/energyframe.png 0.500000 -4.375000 1.000000
+P -1.250000 -4.500000 0.500000 -4.250000 150 236 255 255
+P 0.218750 -4.500000 0.343750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.500000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_on.png -2.062500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000
+FRAME deny
+I /items/active/reweapons/hud/energyframe.png?multiply=ff9090ff 0.375000 -4.375000 1.000000
+P -1.375000 -4.500000 -1.156250 -4.250000 193 75 86 255
+P -1.156250 -4.500000 -0.417800 -4.250000 235 64 64 229
+P 0.093750 -4.500000 0.218750 -4.250000 18 16 26 191
+I /items/active/reweapons/hud/energygloss.png 0.375000 -4.375000 1.000000
+I /items/active/reweapons/hud/ready_off.png?multiply=ff6060ff -2.187500 -4.375000 1.000000
+I /items/active/reweapons/hud/ammopip.png -2.187500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png -0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip.png 0.312500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 0.937500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 1.562500 -5.250000 1.000000
+I /items/active/reweapons/hud/ammopip_empty.png 2.187500 -5.250000 1.000000

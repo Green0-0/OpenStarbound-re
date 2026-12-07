@@ -1,0 +1,17 @@
+{
+  // SPEC: "Trait Extractor - Removes a bound trait, returning the card. Cannot remove random
+  // traits or inherent weapon traits."  Consumed on use (at the Trait Bench).
+  "itemName" : "re_traitextractor",
+  "rarity" : "Rare",
+  "category" : "upgradeComponent",
+  "price" : 800,
+  "maxStack" : 99,
+  "inventoryIcon" : "extractor.png",
+  "shortdescription" : "Trait Extractor",
+  "description" : "Removes a bound trait from a weapon and returns its card. Used up in the process.",
+  "itemTags" : [ "retraitcard" ],
+  "twoHanded" : false,
+
+  "scripts" : [ "/items/re/traits/traitcard.lua" ],
+  "scriptDelta" : 6
+}

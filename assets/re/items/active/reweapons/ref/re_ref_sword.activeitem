@@ -1,0 +1,131 @@
+{
+  // Reference melee re-weapon: proves the core end to end (3-hit combo, charged heavy
+  // slash, energy secondary). Phase-2 test weapons copy this file as their starting point.
+  // Schema: doc/combat/framework.md ("Weapon .activeitem schema").
+  "itemName" : "re_ref_sword",
+  "price" : 500,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "Reference blade of the re-combat framework.",
+  "shortdescription" : "Reference Sword",
+  "category" : "broadsword",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "melee"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/protectorate/ironbroadsword.png",
+
+  // vanilla broadsword animation: parts blade / handle / swoosh, state type "swoosh"
+  // (fire, fire2, fire3), transformation groups weapon / swoosh
+  "animation" : "/items/active/weapons/melee/broadsword/combobroadsword.animation",
+  "animationParts" : {
+    "handle" : "",
+    "blade" : "/items/active/weapons/protectorate/ironbroadsword.png"
+  },
+  "animationCustom" : {
+    "sounds" : {
+      "fire" : [ "/sfx/melee/swing_broadsword.ogg" ],
+      "fire2" : [ "/sfx/melee/swing_shortsword.ogg" ],
+      "fire3" : [ "/sfx/melee/swing_spear.ogg" ],
+      "heavy" : [ "/sfx/melee/charge_full_swing1.ogg" ],
+      "dash" : [ "/sfx/tech/tech_dash.ogg" ],
+      "charge" : [ "/sfx/melee/charge_up5.ogg" ],
+      "chargeFull" : [ "/sfx/melee/elemental_aura_activate.ogg" ],
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "melee",
+    "element" : "physical",
+    "baseDps" : 11.5,
+    "energyMax" : 100,
+    "damageSourceKind" : "broadsword",
+    // animator global tags set once at init (the vanilla blade image uses these two)
+    "globalTags" : { "directives" : "", "bladeDirectives" : "" },
+    "transformationGroups" : {
+      "weapon" : { },
+      "swoosh" : { "rotation" : 90 }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : -10, "allowRotate" : false, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/melee/combo.lua",
+        "name" : "Combo Slash",
+        "comboWindow" : 0.3,
+        "hitStop" : 0.04,
+        "steps" : [
+          { "cycleTime" : 0.5, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 12 },
+          { "cycleTime" : 0.4, "swoosh" : "fire2", "damageShare" : 1.0, "knockback" : 8 },
+          { "cycleTime" : 0.65, "swoosh" : "fire3", "damageShare" : 1.0, "knockback" : 25 }
+        ],
+        "stances" : {
+          "windup1" : { "duration" : 0.1, "armRotation" : 90, "weaponRotation" : -10, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire1" : { "duration" : 0.15, "armRotation" : -45, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait1" : { "armRotation" : -45, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup2" : { "duration" : 0.12, "armRotation" : -15, "weaponRotation" : -60, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire2" : { "duration" : 0.2, "armRotation" : -150, "weaponRotation" : 55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait2" : { "armRotation" : -150, "weaponRotation" : 55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup3" : { "duration" : 0.15, "armRotation" : -150, "weaponRotation" : 55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire3" : { "duration" : 0.3, "armRotation" : 0, "weaponRotation" : -90, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait3" : { "armRotation" : 0, "weaponRotation" : -90, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true }
+        }
+      },
+
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/melee/heavyslash.lua",
+        "name" : "Heavy Slash",
+        "charge" : {
+          "time" : 0.8,
+          "sound" : "charge",
+          "fullSound" : "chargeFull",
+          "fullGlobalTags" : { "bladeDirectives" : "fade=FFFFFF=0.35" }
+        },
+        "cycleTime" : 0.5,
+        "hitSlots" : 1,
+        "hitStop" : 0.07,
+        "swoosh" : "fire",
+        "sound" : "heavy",
+        "knockback" : 40,
+        "stances" : {
+          "charge" : { "armRotation" : 100, "weaponRotation" : -15, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "charged" : { "armRotation" : 112, "weaponRotation" : -5, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup" : { "duration" : 0.06, "armRotation" : 120, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "fire" : { "duration" : 0.24, "armRotation" : -50, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.2, "armRotation" : -60, "weaponRotation" : -50, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/melee/dashslash.lua",
+        "name" : "Dash Slash",
+        "description" : "Dash through enemies, cutting everything on the way.",
+        "energyCost" : 30,
+        "baseDamage" : 14,
+        "dashSpeed" : 55,
+        "dashTime" : 0.16,
+        "knockback" : 20,
+        "swoosh" : "fire3",
+        "sound" : "dash",
+        "stances" : {
+          "dash" : { "armRotation" : 0, "weaponRotation" : -90, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.15, "armRotation" : -20, "weaponRotation" : -80, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+        }
+      }
+    }
+  }
+}

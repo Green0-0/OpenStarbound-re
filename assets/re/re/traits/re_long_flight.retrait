@@ -1,0 +1,14 @@
+{
+  "id": "re_long_flight",
+  "name": "Long Flight",
+  "description": "Projectile lifetime +50%.",
+  "rarity": "common",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_long_flight.png",
+  "stats": {
+    "projectileLifetime": 0.5
+  }
+}

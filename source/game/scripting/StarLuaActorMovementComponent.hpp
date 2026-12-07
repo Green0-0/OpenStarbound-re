@@ -168,6 +168,18 @@ void LuaActorMovementComponent<Base>::addActorMovementCallbacks(ActorMovementCon
         return m_movementController->liquidMovement();
       });
 
+    callbacks.registerCallback("airTime", [this]() {
+        return m_movementController->airTime();
+      });
+
+    callbacks.registerCallback("groundTime", [this]() {
+        return m_movementController->groundTime();
+      });
+
+    callbacks.registerCallback("jumpBuffered", [this]() {
+        return m_movementController->jumpBuffered();
+      });
+
     callbacks.registerCallback("controlRotation", [this](float rotation) {
         m_controlRotation += rotation;
       });

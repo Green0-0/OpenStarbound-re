@@ -1,0 +1,26 @@
+{
+  // SPEC uncommon: "Attacks chain and hit nearby targets for 50% of attack damage."
+  // Every direct hit arcs to the nearest other enemies in line of sight of the target. Chain
+  // hits never chain again, never hit the original target and trigger no on-hit traits.
+  "id" : "chain",
+  "name" : "Chain Reaction",
+  "description" : "Hits chain to up to 3 other enemies within 8 blocks for 50% of the damage.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/chain.png",
+  "script" : "/re/traits/chain.lua",
+  "animationScript" : "/re/traits/chain.draw.lua",
+  "config" : {
+    "fraction" : 0.5,
+    "range" : 8,
+    "maxTargets" : 3,
+    "lineOfSight" : true,
+    "strikeRadius" : 1.5,
+    // draw handler
+    "arcTime" : 0.22,
+    "arcColor" : [170, 225, 255],
+    "arcCoreColor" : [255, 255, 255],
+    "lightColor" : [70, 110, 150],
+    "sound" : "/sfx/gun/lightningcoil1.ogg"
+  }
+}

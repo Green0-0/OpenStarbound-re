@@ -138,6 +138,9 @@ NpcVariant NpcDatabase::generateNpcVariant(
 
         for (auto itemSlotConfig : randSource.randFrom(highestLevelItemsConfig.toArray()).toObject()) {
           ItemDescriptor item = ItemDescriptor(randSource.randFrom(itemSlotConfig.second.toArray()));
+          // re limbo (doc/combat/limbo.md): a removed item leaves the slot empty
+          if (Root::singleton().itemDatabase()->isRemovedItem(item.name()))
+            continue;
 
           // Randomize color index if colorIndex is an array
           if (item.parameters().contains("colorIndex")) {
@@ -342,6 +345,11 @@ NpcVariant NpcDatabase::readNpcVariantFromJson(Json const& data) const {
   variant.touchDamageConfig = config.get("touchDamage", {});
 
   variant.items = jsonToMapV<StringMap<ItemDescriptor>>(data.get("items"), ItemDescriptor::loadStore);
+  {
+    // re limbo: saved npcs forget items that were removed since
+    auto itemDatabase = Root::singleton().itemDatabase();
+    eraseWhere(variant.items, [&](auto const& slot) { return itemDatabase->isRemovedItem(slot.second.name()); });
+  }
 
   variant.disableWornArmor = config.getBool("disableWornArmor", true);
   variant.dropPools = jsonToStringList(config.get("dropPools", JsonArray{}));

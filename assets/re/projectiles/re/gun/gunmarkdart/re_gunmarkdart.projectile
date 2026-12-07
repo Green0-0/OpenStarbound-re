@@ -1,0 +1,26 @@
+{
+  // Tagging dart of Ricochet Mark (abilities/gun/ricochetmark.lua): token damage, marks the first enemy it hits.
+  "projectileName" : "re_gunmarkdart",
+  "image" : "gunmarkdart.png",
+  "frameNumber" : 1,
+  "animationCycle" : 0.25,
+  "physics" : "laser",
+  "flippable" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [120, 96, 30],
+  "speed" : 110,
+  "timeToLive" : 0.8,
+  "power" : 5,
+  "knockback" : 0,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "damageKind" : "standardbullet",
+  "actionOnReap" : [
+    { "action" : "config", "file" : "/projectiles/explosions/bulletexplosion/bulletexplosion.config" }
+  ],
+
+  // every re-weapon projectile runs the behaviour script so traits can add homing etc.
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

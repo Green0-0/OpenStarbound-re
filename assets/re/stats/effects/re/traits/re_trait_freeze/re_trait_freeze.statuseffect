@@ -1,0 +1,14 @@
+{
+  // Trait "freeze": the entity cannot act or move for the duration (0.5 s). Monsters and
+  // NPCs stop their behaviour through the vanilla "stunned" resource (monster.lua /
+  // bmain.lua skip their behaviour tree while it is positive); everything else is held by
+  // movement modifiers. Ice tint + the vanilla frost particles. Boss immunity and the
+  // 2 s internal cooldown are decided by the applier (the trait's onHit entry).
+  "name" : "re_trait_freeze",
+  "effectConfig" : {
+    "directives" : "fade=7fd8ff=0.6?border=1;c8f2ffd0;7fd8ff00"
+  },
+  "defaultDuration" : 0.5,
+  "scripts" : [ "re_trait_freeze.lua" ],
+  "animationConfig" : "re_trait_freeze.animation"
+}

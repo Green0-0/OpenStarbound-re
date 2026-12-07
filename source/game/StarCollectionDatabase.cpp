@@ -110,6 +110,8 @@ Collectable CollectionDatabase::parseItemCollectable(String const& name, Json co
   Collectable collectable = parseGenericCollectable(name, config);
   auto itemDatabase = Root::singleton().itemDatabase();
   auto item = itemDatabase->itemShared(ItemDescriptor(config.getString("item")));
+  if (!item) // removed by re limbo (doc/combat/limbo.md)
+    return collectable;
 
   collectable.title = item->friendlyName();
   collectable.description = item->description();

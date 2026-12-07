@@ -1,0 +1,17 @@
+{
+  "type": "sandboxdummynpc",
+  "baseType": "base",
+  "damageTeam": 2,
+  "damageTeamType": "enemy",
+  "persistent": false,
+  "keepAlive": false,
+  "dropPools": [],
+  "scripts": [
+    "/npcs/sandbox/sandboxdummynpc.lua"
+  ],
+  "initialScriptDelta": 2,
+  "scriptConfig": {
+    "sandboxDummy": {}
+  },
+  "items": {}
+}

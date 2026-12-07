@@ -1,0 +1,30 @@
+{
+  // One pillar of the Thunder Slam ground wave (charged attack of re_test_stormhammer).
+  // shockwave.lua spawns a row of these along the ground with increasing delay; they all
+  // share one damageRepeatGroup, so the whole wave hits each enemy once.
+  // Sprite and frames: vanilla electric shockwave (5 frames of 10x22).
+  "projectileName" : "re_meleeshockwave",
+  "image" : "/projectiles/activeitems/elementalwave/electricshockwave.png",
+  "frameNumber" : 5,
+  "animationCycle" : 0.25,
+  "animationLoops" : false,
+  "fullbright" : true,
+  "orientationLocked" : true,
+  "flippable" : true,
+  "physics" : "illusion",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 0.25,
+  "power" : 5,
+  "knockback" : 25,
+  "knockbackDirectional" : true,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "lightColor" : [90, 110, 200],
+  "damageKind" : "electric",
+  "damagePoly" : [ [-4, 11], [4, 11], [4, -11], [-4, -11] ],
+  "emitters" : [ "barrierelectric" ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

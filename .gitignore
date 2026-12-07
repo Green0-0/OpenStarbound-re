@@ -58,3 +58,8 @@ result
 
 # Packed Starbound assets / mods: never commit, wherever they end up
 *.pak
+
+# build markers written by ../wt-build.sh
+/build.done
+/build.log
+/configure.log

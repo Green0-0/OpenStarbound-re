@@ -1,0 +1,27 @@
+{
+  // Tentacle Unleash, the initial stab: an invisible short hit with the tentacle's hitbox
+  // (fired straight up) and a strong knock up and away from it. Each entity is hit once.
+  "projectileName" : "re_tentaclestab",
+  "image" : "/projectiles/re/strike/strike.png",
+  "frameNumber" : 1,
+  "animationCycle" : 1,
+  "pointLight" : false,
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 0.12,
+  "power" : 10,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "knockback" : 30,
+  "damageKind" : "poisonplasma",
+  "damagePoly" : [ [0, -8], [54, -4], [54, 4], [0, 8] ],
+
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/staff/re_staffbehaviors.lua" ],
+    "behaviors" : [ { "type" : "anchor" } ]
+  },
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

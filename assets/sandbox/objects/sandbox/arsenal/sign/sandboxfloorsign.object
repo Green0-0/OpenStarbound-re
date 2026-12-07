@@ -1,0 +1,42 @@
+{
+  "objectName": "sandboxfloorsign",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "decorative",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "Sandbox Floor Label",
+  "description": "A label painted on the floor face.",
+  "inventoryIcon": "sandboxsignicon.png",
+  "orientations": [
+    {
+      "image": "blank.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ]
+      ],
+      "anchors": [
+        "background"
+      ],
+      "renderLayer": "ForegroundOverlay"
+    }
+  ],
+  "interactive": false,
+  "animation": "sandboxsign.animation",
+  "animationParts": {
+    "sign": "blank.png"
+  },
+  "animationPosition": [
+    4,
+    4
+  ]
+}

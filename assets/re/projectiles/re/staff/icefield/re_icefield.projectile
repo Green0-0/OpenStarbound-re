@@ -1,0 +1,49 @@
+{
+  // Ice Field (ice staff secondary): a stationary disc that spreads from where it was cast
+  // ("grow" 0.06 -> 1 in 0.45 s; radius 7 blocks at scale 1) and stays for its time to live.
+  // It deals no damage (onlyHitTerrain = no damage sources); "fieldEffect" keeps the
+  // re_icefield status effect (50% slow, +35% ice damage taken) on every enemy inside the
+  // CURRENT radius, so the effect follows the sprite while it spreads. The last 0.6 s are the
+  // fading wind-down frames.
+  "projectileName" : "re_icefield",
+  "image" : "icefield.png",
+  "frameNumber" : 4,
+  "animationCycle" : 0.6,
+  "winddownFrames" : 4,
+  "orientationLocked" : true,
+  "fullbright" : true,
+  "renderLayer" : "Projectile-10",
+  "pointLight" : false,
+  "lightColor" : [30, 60, 90],
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 6.0,
+  "power" : 0,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "onlyHitTerrain" : true,
+  "damageKind" : "ice",
+
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/staff/re_staffbehaviors.lua" ],
+    "behaviors" : [
+      { "type" : "anchor" },
+      { "type" : "grow", "from" : 0.06, "to" : 1, "time" : 0.45, "ease" : "outCubic" },
+      // radius = HITBOX of generate_sprites.py: icefield (56 px = 7 blocks)
+      { "type" : "fieldEffect", "effect" : "re_icefield", "radius" : 7, "interval" : 0.2, "duration" : 0.6 }
+    ]
+  },
+
+  "periodicActions" : [
+    { "time" : 0.12, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "ember", "size" : 1.5, "color" : [215, 242, 255, 230], "fullbright" : true,
+        "timeToLive" : 0.7, "destructionAction" : "shrink", "destructionTime" : 0.5,
+        "initialVelocity" : [0, 1.5], "finalVelocity" : [0, 3], "approach" : [2, 4],
+        "variance" : { "position" : [4.5, 4.5], "initialVelocity" : [1, 1], "timeToLive" : 0.3 }
+    } }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

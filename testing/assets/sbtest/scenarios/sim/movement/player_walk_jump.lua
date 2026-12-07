@@ -55,6 +55,7 @@ function scenario.run(t)
   end
   local jumpHeight = apex - y0
   t.metric("jump_height", jumpHeight)
-  t.between(jumpHeight, t.param("jump_min", 6.5), t.param("jump_max", 7.9), "jump_height_in_range")
+  -- re-movement tuning (assets/re/player.config.patch): 7.3 tiles; vanilla was 7.2
+  t.between(jumpHeight, t.param("jump_min", 6.8), t.param("jump_max", 7.8), "jump_height_in_range")
   t.check(t.world.playerInfo().onGround, "landed_after_jump")
 end

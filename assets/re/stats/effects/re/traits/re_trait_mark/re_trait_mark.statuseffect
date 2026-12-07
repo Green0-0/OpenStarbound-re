@@ -1,0 +1,11 @@
+{
+  // Trait "mark": the entity is outlined and emits light for the duration (5 s per hit,
+  // refreshed by every hit).
+  "name" : "re_trait_mark",
+  "effectConfig" : {
+    "directives" : "fade=fff2a8=0.12?border=2;ffe46bc0;ffe46b00"
+  },
+  "defaultDuration" : 5,
+  "scripts" : [ "re_trait_mark.lua" ],
+  "animationConfig" : "re_trait_mark.animation"
+}

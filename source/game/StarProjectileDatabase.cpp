@@ -92,6 +92,14 @@ ProjectileConfigPtr ProjectileDatabase::readConfig(String const& path) {
     projectileConfig->damagePoly.scale(1.0f / TilePixels);
   }
   projectileConfig->piercing = config.getBool("piercing", false);
+  if (auto pierceCount = config.optInt("pierceCount")) {
+    projectileConfig->pierceCount = *pierceCount;
+    projectileConfig->hasPierceCount = true;
+  } else {
+    projectileConfig->pierceCount = projectileConfig->piercing ? -1 : 0;
+  }
+  projectileConfig->scale = config.getFloat("scale", 1.0f);
+  projectileConfig->damageSourceData = config.get("damageSourceData", Json());
   projectileConfig->falldown = config.getBool("falldown", false);
   projectileConfig->bounces = config.getInt("bounces", 0);
 

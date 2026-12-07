@@ -1,0 +1,208 @@
+{
+  // Animation of the test guns (re_test_pistol / assaultrifle / shotgun / sniperrifle).
+  // The vanilla gun.animation (parts butt / middle / barrel / muzzleFlash, state type
+  // "firing", groups weapon / muzzle) plus what the gun abilities use: a <reDirectives>
+  // tag on the gun sprite (overclock heat tint), shell casings, muzzle smoke and sparks,
+  // the blast cone of Blast Jump, heat / vent emitters of Overclock, the recall pulse.
+  // Weapons override sounds, the casing offset and particle images through animationCustom.
+  "globalTagDefaults" : {
+    "paletteSwaps" : "",
+    "reDirectives" : ""
+  },
+
+  "animatedParts" : {
+    "stateTypes" : {
+      "firing" : {
+        "default" : "off",
+        "states" : {
+          "off" : {},
+          "fire" : { "frames" : 2, "cycle" : 0.07, "mode" : "transition", "transition" : "off" }
+        }
+      }
+    },
+
+    "parts" : {
+      "butt" : {
+        "properties" : { "centered" : true, "image" : "<partImage><paletteSwaps><reDirectives>", "offset" : [0, 0], "transformationGroups" : ["weapon"] }
+      },
+      "middle" : {
+        "properties" : { "centered" : true, "image" : "<partImage><paletteSwaps><reDirectives>", "offset" : [0, 0], "transformationGroups" : ["weapon"] }
+      },
+      "barrel" : {
+        "properties" : { "centered" : true, "image" : "<partImage><paletteSwaps><reDirectives>", "offset" : [0, 0], "transformationGroups" : ["weapon"] }
+      },
+      "muzzleFlash" : {
+        "properties" : { "zLevel" : -1, "centered" : true, "offset" : [0.75, 0], "fullbright" : true, "transformationGroups" : ["muzzle"] },
+        "partStates" : {
+          "firing" : {
+            "fire" : { "properties" : { "image" : "<partImage>:<variant>.<frame>" } }
+          }
+        }
+      }
+    }
+  },
+
+  "rotationGroups" : {
+    "weapon" : { "angularVelocity" : 0 }
+  },
+
+  "transformationGroups" : {
+    "weapon" : {},
+    "muzzle" : {}
+  },
+
+  "particleEmitters" : {
+    // a few sparks along the barrel axis on every shot
+    "muzzleFlash" : {
+      "transformationGroups" : ["muzzle"],
+      "offsetRegion" : [0, 0, 0, 0],
+      "burstCount" : 3,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 1.0, "color" : [255, 226, 140, 255], "fullbright" : true,
+            "initialVelocity" : [16, 0], "finalVelocity" : [2, -2], "approach" : [50, 12],
+            "timeToLive" : 0.12, "destructionAction" : "shrink", "destructionTime" : 0.1, "layer" : "front",
+            "variance" : { "initialVelocity" : [7, 5], "timeToLive" : 0.05 }
+        } }
+      ]
+    },
+    "muzzleSmoke" : {
+      "transformationGroups" : ["muzzle"],
+      "offsetRegion" : [0, 0, 0, 0],
+      "burstCount" : 1,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 2.0, "color" : [210, 210, 210, 110],
+            "initialVelocity" : [3, 1.5], "finalVelocity" : [0, 2.5], "approach" : [8, 4],
+            "timeToLive" : 0.3, "destructionAction" : "shrink", "destructionTime" : 0.3, "layer" : "front",
+            "variance" : { "initialVelocity" : [1.5, 1], "size" : 0.6, "timeToLive" : 0.1 }
+        } }
+      ]
+    },
+    // ejected casing: back and up from the ejection port, then it drops
+    "casing" : {
+      "transformationGroups" : ["weapon"],
+      "offsetRegion" : [0.25, 0.375, 0.25, 0.375],
+      "burstCount" : 1,
+      "particles" : [
+        { "particle" : {
+            "type" : "textured", "image" : "/items/active/reweapons/abilities/gun/art/casing.png",
+            "initialVelocity" : [-4.5, 8], "finalVelocity" : [-1, -34], "approach" : [3, 46],
+            "angularVelocity" : 900, "timeToLive" : 0.6, "layer" : "middle", "collidesForeground" : true,
+            "destructionAction" : "fade", "destructionTime" : 0.15,
+            "variance" : { "initialVelocity" : [2, 2.5], "angularVelocity" : 400, "timeToLive" : 0.1 }
+        } }
+      ]
+    },
+
+    // Blast Jump: a cone of sparks that reaches as far as the damage cone (about 5 blocks) ...
+    "blast" : {
+      "transformationGroups" : ["muzzle"],
+      "offsetRegion" : [0, -0.125, 0.25, 0.125],
+      "burstCount" : 22,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 1.6, "color" : [255, 214, 120, 255], "fullbright" : true, "light" : [70, 50, 16],
+            "initialVelocity" : [34, 0], "finalVelocity" : [4, 0], "approach" : [110, 60],
+            "timeToLive" : 0.17, "destructionAction" : "shrink", "destructionTime" : 0.12, "layer" : "front",
+            "variance" : { "initialVelocity" : [12, 13], "size" : 0.7, "timeToLive" : 0.06 }
+        } },
+        { "particle" : {
+            "type" : "ember", "size" : 2.4, "color" : [255, 255, 255, 255], "fullbright" : true,
+            "initialVelocity" : [22, 0], "finalVelocity" : [2, 0], "approach" : [120, 40],
+            "timeToLive" : 0.1, "destructionAction" : "shrink", "destructionTime" : 0.1, "layer" : "front",
+            "variance" : { "initialVelocity" : [8, 8], "timeToLive" : 0.04 }
+        } }
+      ]
+    },
+    // ... and the smoke it leaves behind
+    "blastSmoke" : {
+      "transformationGroups" : ["muzzle"],
+      "offsetRegion" : [0, -0.25, 1.0, 0.25],
+      "burstCount" : 7,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 3.2, "color" : [200, 200, 200, 130],
+            "initialVelocity" : [9, 0], "finalVelocity" : [0, 2], "approach" : [22, 5],
+            "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.4, "layer" : "front",
+            "variance" : { "initialVelocity" : [5, 5], "size" : 1.2, "timeToLive" : 0.15 }
+        } }
+      ]
+    },
+
+    // Overclock: activation burst, embers while hot, steam while venting
+    "overclock" : {
+      "transformationGroups" : ["weapon"],
+      "offsetRegion" : [-0.5, -0.25, 1.75, 0.375],
+      "burstCount" : 10,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 1.3, "color" : [255, 150, 50, 255], "fullbright" : true, "light" : [80, 40, 10],
+            "initialVelocity" : [0, 5], "finalVelocity" : [0, 1], "approach" : [14, 14],
+            "timeToLive" : 0.3, "destructionAction" : "shrink", "destructionTime" : 0.25, "layer" : "front",
+            "variance" : { "initialVelocity" : [7, 5], "timeToLive" : 0.1 }
+        } }
+      ]
+    },
+    "heat" : {
+      "active" : false,
+      "transformationGroups" : ["weapon"],
+      "offsetRegion" : [0.25, 0.125, 2.0, 0.375],
+      "emissionRate" : 14,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 1.0, "color" : [255, 140, 40, 230], "fullbright" : true,
+            "initialVelocity" : [0, 3], "finalVelocity" : [0, 5], "approach" : [4, 6],
+            "timeToLive" : 0.28, "destructionAction" : "shrink", "destructionTime" : 0.2, "layer" : "front",
+            "variance" : { "initialVelocity" : [1.5, 1.5], "timeToLive" : 0.1 }
+        } }
+      ]
+    },
+    "vent" : {
+      "active" : false,
+      "transformationGroups" : ["weapon"],
+      "offsetRegion" : [0.25, 0.125, 2.0, 0.375],
+      "emissionRate" : 26,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 2.4, "color" : [225, 235, 245, 120],
+            "initialVelocity" : [0, 4], "finalVelocity" : [0, 7], "approach" : [5, 6],
+            "timeToLive" : 0.4, "destructionAction" : "shrink", "destructionTime" : 0.35, "layer" : "front",
+            "variance" : { "initialVelocity" : [2.5, 1.5], "size" : 0.9, "timeToLive" : 0.12 }
+        } }
+      ]
+    },
+
+    // Magnetic Recall: a ring of motes leaving the gun
+    "recall" : {
+      "transformationGroups" : ["weapon"],
+      "offsetRegion" : [0.5, 0, 0.5, 0],
+      "burstCount" : 14,
+      "particles" : [
+        { "particle" : {
+            "type" : "ember", "size" : 1.3, "color" : [150, 220, 255, 255], "fullbright" : true, "light" : [20, 50, 70],
+            "initialVelocity" : [0, 0], "finalVelocity" : [0, 0], "approach" : [30, 30],
+            "timeToLive" : 0.3, "destructionAction" : "shrink", "destructionTime" : 0.25, "layer" : "front",
+            "variance" : { "initialVelocity" : [13, 13], "timeToLive" : 0.1 }
+        } }
+      ]
+    }
+  },
+
+  "lights" : {
+    "muzzleFlash" : {
+      "active" : false,
+      "position" : [0, 0],
+      "color" : [130, 110, 40],
+      "transformationGroups" : ["muzzle"]
+    }
+  },
+
+  "sounds" : {
+    "fire" : [ ],
+    "empty" : [ "/sfx/interface/clickon_error_single.ogg" ],
+    "reserve" : [ "/sfx/interface/inventory_pickup1.ogg" ],
+    "ammoPickup" : [ "/sfx/objects/ancientenergy_pickup1.ogg", "/sfx/objects/ancientenergy_pickup2.ogg" ],
+    "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+  }
+}

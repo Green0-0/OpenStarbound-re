@@ -1,0 +1,47 @@
+{
+  // Player movement tuning for the "clean" movement model. Every field, the maths behind
+  // the numbers and the resulting jump / run figures are in doc/combat/movement.md.
+  // Only the player opts in: monsters and NPCs do not read these values.
+  "movementParameters" : {
+    // Horizontal control, tiles/s^2. runSpeed stays 14, walkSpeed 8 (vanilla).
+    "groundAcceleration" : 220,      // 0 -> run speed in 0.064 s
+    "groundDeceleration" : 300,      // run speed -> 0 in 0.047 s
+    "groundTurnAcceleration" : 400,  // full reversal in ~0.1 s
+    "airAcceleration" : 150,         // 0 -> run speed in 0.093 s
+    "airDeceleration" : 150,
+    "airTurnAcceleration" : 260,
+
+    // Vertical. Base gravity stays vanilla (gravityMultiplier 1.5 = 120 tiles/s^2 at world gravity 80).
+    "fallGravityFactor" : 1.7,
+    // Past 30 tiles/s gravity drops to 0.4x, so that 40 tiles/s (where player_primary.lua starts
+    // counting fall damage distance) is reached later than in vanilla: safe drop 24 tiles, vanilla 20.75.
+    "fastFallSpeed" : 30.0,
+    "terminalGravityFactor" : 0.4,
+    "apexHangGravityFactor" : 0.5,
+    "apexHangSpeedThreshold" : 4.0,
+    "maxFallSpeed" : 50.0,           // keep above 40, or fall damage never triggers
+    "ceilingCornerCorrection" : 0.4,
+
+    "airJumpProfile" : {
+      // One impulse, no rocket-like hold phase: full jump 7.3 tiles (vanilla 7.2), apex after 0.37 s.
+      "jumpSpeed" : 42.0,
+      "jumpInitialPercentage" : 1.0,
+      "jumpHoldTime" : 0.0,
+
+      "coyoteTime" : 0.1,
+      "jumpBufferTime" : 0.1,
+      "jumpReleaseVelocityFactor" : 0.35
+    }
+  },
+
+  // Energy no longer regenerates on its own (doc/combat/DESIGN.md 3.2). player_primary.lua
+  // adds energyRegenPercentageRate * dt every tick, so a base value of 0 switches it off
+  // without touching the script.
+  "statusControllerSettings" : {
+    "stats" : {
+      "energyRegenPercentageRate" : {
+        "baseValue" : 0.0
+      }
+    }
+  }
+}

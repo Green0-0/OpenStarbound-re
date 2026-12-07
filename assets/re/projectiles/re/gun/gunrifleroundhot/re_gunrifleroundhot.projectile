@@ -1,0 +1,26 @@
+{
+  // Assault rifle round fired while Overclock runs (the ability adds the extra pierce): glowing tracer.
+  "projectileName" : "re_gunrifleroundhot",
+  "image" : "gunrifleroundhot.png",
+  "frameNumber" : 1,
+  "animationCycle" : 0.25,
+  "physics" : "laser",
+  "flippable" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [160, 80, 20],
+  "speed" : 150,
+  "timeToLive" : 0.7,
+  "power" : 5,
+  "knockback" : 3,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "damageKind" : "standardbullet",
+  "actionOnReap" : [
+    { "action" : "config", "file" : "/projectiles/explosions/bulletexplosion/bulletexplosion.config" }
+  ],
+
+  // every re-weapon projectile runs the behaviour script so traits can add homing etc.
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

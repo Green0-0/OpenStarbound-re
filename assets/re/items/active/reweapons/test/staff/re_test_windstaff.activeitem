@@ -1,0 +1,149 @@
+{
+  // Wind staff: Hurricane (charged) + Updraft (secondary).
+  //
+  // Test staff of the re-combat framework (doc/combat/framework.md). No basic attack: hold
+  // to charge (cannot move, a hit interrupts, air freeze once per airtime: all by the core),
+  // release at full to cast from the orb in the aim direction. Mid-range on purpose.
+  //
+  // Numbers (energy gain is 5/s of base cycle time, so a cast that connects pays
+  // 5 * (charge + release) energy):
+  //   Hurricane    charge 1.1 s + release 0.4 s = 1.5 s cycle -> 10 dps * 1.5 * 1.2 = 18 damage
+  //                is the budget of SIX ticks (3.0 each, one per 0.25 s per enemy). The ball
+  //                lives 2.2 s (1.9 s of it damaging: at most 8 ticks = 24 on a target that
+  //                stays inside all the time; one it merely passes takes 2 or 3). It travels
+  //                11.6 blocks. hitSlots 6: 1.25 energy for each of the first six ticks.
+  //   Updraft      30 of 90 energy (4 connecting casts, 6 s): cheap because it is movement,
+  //                and three in a row are possible from a full gauge. Launch speed 50 = 10.4
+  //                blocks (a jump is 7.3); 4 damage and a hard throw up and away for enemies in
+  //                the column. Gives the air charge back.
+  "itemName" : "re_test_windstaff",
+  "price" : 600,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "Throws a ball of wind that lingers and grinds. Its updraft lifts you above the fight.",
+  "shortdescription" : "Test Wind Staff",
+  "category" : "staff",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "staff"],
+  "tooltipKind" : "reweapon",
+
+  // handle + crown + stone flattened by /projectiles/re/staff/generate_sprites.py
+  "inventoryIcon" : "/items/active/reweapons/test/staff/art/windstaff.png",
+
+  // vanilla generated-staff animation: parts handle / crown / stone / chargeEffect, state
+  // type "charge" (idle, charge, spark, charged, discharge), sounds "<element>charge" etc.
+  "animation" : "/items/active/weapons/staff/generated/generatedstaff.animation",
+  "animationParts" : {
+    "handle" : "/items/active/weapons/staff/generated/handle/3.png",
+    "crown" : "/items/active/weapons/staff/generated/crown/6.png",
+    "stone" : "/items/active/reweapons/test/staff/art/stone_wind.png",
+    "chargeEffect" : "/items/active/reweapons/test/staff/art/glow_wind.png"
+  },
+  "animationCustom" : {
+    // the vanilla glow grows over 13 frames: stretch it over exactly the charge time, so the
+    // orb is full when the bar is (the core then switches to "spark" -> "charged")
+    "animatedParts" : { "stateTypes" : { "charge" : { "states" : { "charge" : { "cycle" : 1.1 } } } } },
+    "lights" : { "glow" : { "color" : [40, 62, 58] } },
+    "particleEmitters" : {
+      "physicalcharge" : {
+        "active" : false, "transformationGroups" : ["weapon"],
+        "emissionRate" : 10,
+        "offsetRegion" : [-0.5, 1.0, 0.5, 2.5],
+        "particles" : [
+          { "particle" : { "type" : "ember", "size" : 1.5, "color" : [225, 250, 244, 230], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [6, 6], "timeToLive" : 0.2 } } },
+          { "particle" : { "type" : "ember", "size" : 1, "color" : [150, 215, 205, 230], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [6, 6], "timeToLive" : 0.2 } } }
+        ]
+      },
+      "castburst" : {
+        "active" : false, "transformationGroups" : ["weapon"],
+        "emissionRate" : 1, "burstCount" : 12,
+        "offsetRegion" : [-0.35, 1.35, 0.35, 2.05],
+        "particles" : [
+          { "particle" : { "type" : "ember", "size" : 1.5, "color" : [225, 250, 244, 240], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [14, 14], "timeToLive" : 0.2 } } },
+          { "particle" : { "type" : "ember", "size" : 2, "color" : [150, 215, 205, 240], "fullbright" : true, "timeToLive" : 0.45, "destructionAction" : "shrink", "destructionTime" : 0.3, "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 4], "variance" : { "initialVelocity" : [14, 14], "timeToLive" : 0.2 } } }
+        ]
+      }
+    },
+    "sounds" : {
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ],
+      "swing" : [ "/sfx/melee/charge_full_swing1.ogg", "/sfx/melee/charge_full_swing2.ogg" ],
+      "gustcast" : [ "/sfx/projectiles/gust1.ogg", "/sfx/projectiles/gust2.ogg", "/sfx/projectiles/gust3.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "staff",
+    "element" : "physical",
+    "baseDps" : 10,
+    "energyMax" : 90,
+    "sprite" : "/items/active/reweapons/test/staff/art/windstaff.png",
+    // the orb, in item space (stone part: 1.19 blocks above the sprite centre + part offset 0.5);
+    // spellcast.lua rotates it with the stance, so spells leave from the orb as drawn
+    "muzzleOffset" : [0, 1.7],
+    "aimOffset" : 0,
+    "transformationGroups" : { "weapon" : { } },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : 0, "twoHanded" : false, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // charging: staff raised in front, fixed pose (the aim only decides the facing)
+      "charge" : { "armRotation" : 20, "weaponRotation" : -20, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "charged" : { "armRotation" : 30, "weaponRotation" : -15, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // release: the staff snaps down along the aim line, orb first
+      "cast" : { "duration" : 0.18, "armRotation" : -5, "weaponRotation" : -80, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "recover" : { "duration" : 0.22, "armRotation" : -45, "weaponRotation" : -30, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      // secondary: "swings the staff" (abilities/staff/staffswing.lua)
+      "windup" : { "duration" : 0.08, "armRotation" : 65, "weaponRotation" : -5, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : true },
+      "swing" : { "duration" : 0.15, "armRotation" : -50, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "aimAngle" : 0, "allowFlip" : false }
+    },
+
+    "abilities" : {
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/staff/spellcast.lua",
+        "name" : "Hurricane",
+        "charge" : {
+          "time" : 1.1,
+          "sound" : "<elementalType>charge",
+          "fullSound" : "<elementalType>fullcharge",
+          "loopSound" : "<elementalType>chargedloop",
+          "particleEmitter" : "<elementalType>charge",
+          "animationStates" : { "charge" : "charge" },
+          "fullAnimationStates" : { "charge" : "spark" },
+          "endAnimationStates" : { "charge" : "discharge" }
+        },
+        // release sequence only (cast + recover stance); the core adds the charge time
+        "cycleTime" : 0.4,
+        "hitSlots" : 6,
+        "castSound" : "gustcast",
+        "castEmitter" : "castburst",
+        "glowColor" : [150, 225, 210],
+        "glowIdle" : 0.3,
+        // per tick (see re_hurricane.projectile: damageRepeatTimeout 0.25)
+        "damageShare" : 0.16666667,
+        "projectile" : { "type" : "re_hurricane" }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/staff/updraft.lua",
+        "name" : "Updraft",
+        "description" : "A column of wind launches you upward and throws nearby enemies into the air. Restores your air charge.",
+        "energyCost" : 30,
+        "baseDamage" : 4,
+        "launchSpeed" : 50,
+        "refreshAirCharge" : true,
+        "gustOffset" : [0, -2],
+        "castSound" : "gustcast",
+        "projectile" : { "type" : "re_updraft" }
+      }
+    }
+  }
+}

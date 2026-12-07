@@ -1,0 +1,116 @@
+{
+  // Test sniper rifle. One heavy, perfectly accurate round that passes through up to three
+  // enemies; slow to cycle. Secondary: Magnetic Recall.
+  //
+  // Numbers (level 1):
+  //   damage per round = baseDps 12 * cycleTime 1.3 = 15.6, 0.77 rounds/s, pierces 2 (hits 3)
+  //   ammo             4 rounds. Every enemy the round passes through drops 1 round (up to 3 per
+  //                    shot): one target = ammo neutral, a lined-up shot comes out ahead, a miss
+  //                    is a quarter of the magazine.
+  //   energy           5/s * 1.3 = 6.5 per shot that hits (first enemy only); energyMax 60,
+  //                    Magnetic Recall costs 20: one recall per ~3 hits, three banked.
+  //   Magnetic Recall  the rounds drop where the target stood, far outside the 6 block magnet
+  //                    radius: recall brings every pickup you own within 60 blocks to you (refunded
+  //                    when there is none).
+  //   reserve          empty for 3 s: 1 round every 2.5 s up to 1.
+  "itemName" : "re_test_sniperrifle",
+  "price" : 900,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "One round, one line of targets. Call your spent rounds back from afar.",
+  "shortdescription" : "Test Sniper Rifle",
+  "category" : "sniperRifle",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "ranged", "sniperrifle"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/novakid/titaniumsniperrifle.png",
+
+  "animation" : "/items/active/reweapons/test/gun/re_testgun.animation",
+  "animationParts" : {
+    "butt" : "",
+    "middle" : "/items/active/weapons/novakid/titaniumsniperrifle.png",
+    "barrel" : "",
+    "muzzleFlash" : "/items/active/weapons/ranged/muzzleflash.png"
+  },
+  "animationCustom" : {
+    "particleEmitters" : {
+      "muzzleFlash" : { "burstCount" : 6 },
+      "muzzleSmoke" : { "burstCount" : 3 },
+      "casing" : { "offsetRegion" : [0.75, 0.375, 0.75, 0.375] }
+    },
+    "lights" : {
+      "muzzleFlash" : { "color" : [160, 150, 90] }
+    },
+    "sounds" : {
+      "fire" : [ "/sfx/gun/sniper1.ogg" ],
+      "reserve" : [ "/sfx/gun/reload/sniper_reload_clip1.ogg" ],
+      "recall" : [ "/sfx/interface/nav_scanning_single.ogg" ]
+    }
+  },
+  "baseOffset" : [0.6, 0.3],
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "gun",
+    "element" : "physical",
+    "baseDps" : 12,
+    "energyMax" : 60,
+    "ammoMax" : 4,
+    "ammoDrop" : { "amount" : 1, "maxPerAttack" : 3 },
+    "muzzleOffset" : [2.9, -0.2],
+    "transformationGroups" : {
+      "weapon" : { },
+      "muzzle" : { "offset" : "muzzle", "scale" : false }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "dry" : { "duration" : 0.16, "armRotation" : -1, "weaponRotation" : -3, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/gun/gunfire.lua",
+        "name" : "Piercing Round",
+        "cycleTime" : 1.3,
+        "auto" : false,
+        "hitSlots" : 1,
+        "ammoPerShot" : 1,
+        "inaccuracy" : 0,
+        "cancelAfter" : 0.2,
+        "projectile" : { "type" : "re_gunsniperround", "knockback" : 18 },
+        "muzzle" : { "casing" : true, "lightTime" : 0.09 },
+        "ammoReturn" : { "perHit" : 1, "bundle" : 1 },
+        "reserve" : { "delay" : 3.0, "interval" : 2.5, "upTo" : 1 },
+        "stances" : {
+          "fire" : { "armRotation" : 13, "weaponRotation" : 9, "weaponOffset" : [-0.5, 0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "cooldown" : { "duration" : 0.55, "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/gun/magrecall.lua",
+        "animationScript" : "/items/active/reweapons/abilities/gun/magrecall.draw.lua",
+        "name" : "Magnetic Recall",
+        "description" : "Calls every ammo pickup you own within 60 blocks back to you.",
+        "energyCost" : 20,
+        "range" : 60,
+        "ringRange" : 14,
+        "ringTime" : 0.45,
+        "recover" : 0.3,
+        "stances" : {
+          "recall" : { "armRotation" : 35, "weaponRotation" : 20, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      }
+    }
+  }
+}

@@ -1439,6 +1439,9 @@ bool Player::addBlueprint(ItemDescriptor const& descriptor, bool showFailure) {
 
   auto itemDb = Root::singleton().itemDatabase();
   auto assets = Root::singleton().assets();
+  // re limbo (doc/combat/limbo.md): blueprints of removed items cannot be learned
+  if (itemDb->isRemovedItem(descriptor.name()))
+    return false;
   if (!m_blueprints->isKnown(descriptor)) {
     m_blueprints->add(descriptor);
     queueUIMessage(assets->json("/player.config:blueprintUnlock").toString().replace("<ItemName>", itemDb->item(descriptor)->friendlyName()));

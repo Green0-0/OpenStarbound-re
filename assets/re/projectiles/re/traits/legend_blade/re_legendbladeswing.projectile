@@ -1,0 +1,53 @@
+{
+  // Launched orbiting blade, swing phase: stands still at the target point and turns once
+  // (legend_blade.lua spins the sprite) inside a circular damage area. Radius 2.75 blocks
+  // at scale 1; every enemy inside is hit once. Spawned by re_legendblade on arrival with
+  // its power, damageSourceData and scale.
+  "projectileName" : "re_legendbladeswing",
+  "image" : "blank.png",
+  "frameNumber" : 1,
+  "animationCycle" : 1,
+  "fullbright" : true,
+  "orientationLocked" : true,
+  "flippable" : false,
+  "pointLight" : true,
+  "lightColor" : [190, 130, 55],
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 0.3,
+  "power" : 5,
+  "knockback" : 14,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "damageKind" : "broadsword",
+  "damagePoly" : [ [-22, 0], [-15.6, -15.6], [0, -22], [15.6, -15.6], [22, 0], [15.6, 15.6], [0, 22], [-15.6, 15.6] ],
+
+  "periodicActions" : [
+    { "time" : 0, "repeat" : false, "action" : "sound", "options" : [ "/sfx/melee/sword_spinslash.ogg" ] },
+    { "time" : 0, "repeat" : false, "action" : "particle", "specification" : {
+        "type" : "animated", "animation" : "/projectiles/re/traits/legend_blade/bladeswoosh.animation",
+        "position" : [0, 0], "initialVelocity" : [0, 0], "finalVelocity" : [0, 0], "approach" : [0, 0],
+        "fullbright" : true, "size" : 1.0, "layer" : "front", "timeToLive" : 0.24,
+        "destructionAction" : "fade", "destructionTime" : 0.06
+    } }
+  ],
+
+  "actionOnReap" : [
+    { "action" : "loop", "count" : 5, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "ember", "size" : 1.3, "color" : [255, 214, 130, 255], "fullbright" : true,
+          "light" : [80, 50, 18], "timeToLive" : 0.28, "destructionAction" : "shrink", "destructionTime" : 0.22,
+          "initialVelocity" : [0, 0], "finalVelocity" : [0, 6], "approach" : [14, 14],
+          "variance" : { "position" : [0.8, 1.6], "initialVelocity" : [7, 7], "timeToLive" : 0.12 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1,
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/traits/legend_blade/legend_blade.lua" ],
+    "behaviors" : [ { "type" : "legendBladeSwing" } ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  // SPEC common: "Damage at full HP +40%". Holder side: evaluated whenever an attack computes
+  // its damage (computeDamage hook); full = health >= 99.9% of max health.
+  "id" : "full_hp_damage",
+  "name" : "Untouched",
+  "description" : "Damage +40% while you are at full health.",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/full_hp_damage.png",
+  "script" : "/re/traits/full_hp_damage.lua",
+  "config" : { "threshold" : 0.999, "multiplier" : 1.4 }
+}

@@ -1,0 +1,18 @@
+{
+  // Reference trait 2/3: target-side trait. A built-in declarative modifier (bonus damage
+  // against targets at full health) plus a custom on-hit effect registered by a target
+  // script that runs inside the TARGET's status controller.
+  "id" : "re_ref_mark",
+  "name" : "Reference: Opening Mark",
+  "description" : "+50% damage to enemies at full health. Hit enemies glow for 5 seconds.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "hidden" : true,
+  "targetScript" : "/re/traits/re_ref_mark.target.lua",
+  "target" : [
+    { "type" : "targetHealth", "above" : 0.999, "multiplier" : 1.5, "when" : { "slot" : "primary" } }
+  ],
+  "onHit" : [
+    { "type" : "re_ref_mark", "effect" : "glow", "duration" : 5 }
+  ]
+}

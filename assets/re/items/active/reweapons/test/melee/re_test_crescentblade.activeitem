@@ -1,0 +1,173 @@
+{
+  // Melee test weapon 1/4: broadsword. Medium speed, medium reach, 3-hit combo.
+  //   basic     : Combo Slash (reference combo.lua)
+  //   charged   : Spin Slash (vanilla broadsword alt, as a fixed sequence of 2 rotations)
+  //   secondary : Sword Energy (wall-piercing crescent, very long range)
+  // Energy: limit 100, Sword Energy costs 25. At ~5 energy/s in combat that is one
+  // crescent per 5 s of fighting and four in the tank: a ranged poke, not a ranged weapon.
+  "itemName" : "re_test_crescentblade",
+  "price" : 800,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "A durasteel blade that stores the force of its own swings. Let it go and the cut keeps travelling.",
+  "shortdescription" : "Crescent Blade",
+  "category" : "broadsword",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "melee", "broadsword"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/protectorate/durasteelbroadsword.png",
+
+  // vanilla broadsword animation (parts blade / handle / swoosh, swoosh states fire,
+  // fire2, fire3) plus the spin swoosh of the vanilla Spin Slash ability
+  "animation" : "/items/active/weapons/melee/broadsword/combobroadsword.animation",
+  "animationParts" : {
+    "handle" : "",
+    "blade" : "/items/active/weapons/protectorate/durasteelbroadsword.png"
+  },
+  "animationCustom" : {
+    "animatedParts" : {
+      "stateTypes" : {
+        "spinSwoosh" : {
+          "default" : "idle",
+          "states" : {
+            "idle" : { },
+            "fire" : { "frames" : 3, "cycle" : 0.09, "mode" : "transition", "transition" : "idle" }
+          }
+        }
+      },
+      "parts" : {
+        "spinSwoosh" : {
+          "properties" : {
+            "zLevel" : -1,
+            "centered" : true,
+            "offset" : [0, 0.75],
+            "transformationGroups" : ["swoosh"],
+            "rotationCenter" : [0, 0]
+          },
+          "partStates" : {
+            "spinSwoosh" : {
+              "idle" : { "properties" : { "image" : "" } },
+              "fire" : {
+                "properties" : {
+                  "image" : "/items/active/weapons/melee/abilities/broadsword/spinslash/spinswoosh.png:<frame>",
+                  "damageArea" : [ [-1.5, 0.875], [2.75, 0.875], [4.125, 0.5], [5.0, 0], [5.0, -0.5], [4.625, -0.875], [3.5, -1.375], [-1.5, -1.375] ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "sounds" : {
+      "fire" : [ "/sfx/melee/swing_broadsword.ogg" ],
+      "fire2" : [ "/sfx/melee/swing_shortsword.ogg" ],
+      "fire3" : [ "/sfx/melee/swing_spear.ogg" ],
+      "spin" : [ "/sfx/melee/sword_spinslash.ogg" ],
+      "swordenergy" : [ "/sfx/melee/travelingslash_electric1.ogg", "/sfx/melee/travelingslash_electric2.ogg", "/sfx/melee/travelingslash_electric3.ogg" ],
+      "charge" : [ "/sfx/melee/charge_up5.ogg" ],
+      "chargeFull" : [ "/sfx/melee/elemental_aura_activate.ogg" ],
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "melee",
+    "element" : "physical",
+    "baseDps" : 11.5,
+    "energyMax" : 100,
+    "damageSourceKind" : "broadsword",
+    "globalTags" : { "directives" : "", "bladeDirectives" : "" },
+    "transformationGroups" : {
+      "weapon" : { },
+      "swoosh" : { "rotation" : 90 }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : -10, "allowRotate" : false, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/melee/combo.lua",
+        "name" : "Combo Slash",
+        "comboWindow" : 0.3,
+        "hitStop" : 0.04,
+        "steps" : [
+          { "cycleTime" : 0.5, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 12 },
+          { "cycleTime" : 0.4, "swoosh" : "fire2", "damageShare" : 1.0, "knockback" : 8 },
+          { "cycleTime" : 0.65, "swoosh" : "fire3", "damageShare" : 1.0, "knockback" : 25 }
+        ],
+        "stances" : {
+          "windup1" : { "duration" : 0.1, "armRotation" : 90, "weaponRotation" : -10, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire1" : { "duration" : 0.15, "armRotation" : -45, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait1" : { "armRotation" : -45, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup2" : { "duration" : 0.12, "armRotation" : -15, "weaponRotation" : -60, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire2" : { "duration" : 0.2, "armRotation" : -150, "weaponRotation" : 55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait2" : { "armRotation" : -150, "weaponRotation" : 55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup3" : { "duration" : 0.15, "armRotation" : -150, "weaponRotation" : 55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire3" : { "duration" : 0.3, "armRotation" : 0, "weaponRotation" : -90, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait3" : { "armRotation" : 0, "weaponRotation" : -90, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true }
+        }
+      },
+
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/melee/spinslash.lua",
+        "name" : "Spin Slash",
+        "charge" : {
+          "time" : 0.9,
+          "sound" : "charge",
+          "fullSound" : "chargeFull",
+          "fullGlobalTags" : { "bladeDirectives" : "fade=FFFFFF=0.35" }
+        },
+        // 2 rotations = 4 slashes of 4 + 6 ticks, then 8 ticks of recovery = 48 ticks. The stance durations sit
+        // between two tick counts (60 Hz) on purpose, so rounding never adds a tick.
+        "cycleTime" : 0.8,
+        "rotations" : 2,
+        "hitSlots" : 2,
+        "hitStop" : 0.03,
+        "knockback" : 6,
+        "finalKnockback" : 30,
+        "sound" : "spin",
+        "armRotationOffsets" : [20, -20, 0, 0],
+        "stances" : {
+          "charge" : { "armRotation" : 20, "weaponRotation" : -85, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "charged" : { "armRotation" : 30, "weaponRotation" : -95, "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup" : { "duration" : 0.058, "armRotation" : 0, "weaponRotation" : -80, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "slash" : { "duration" : 0.092, "armRotation" : -45, "weaponRotation" : -45, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.125, "armRotation" : -60, "weaponRotation" : -50, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/melee/swordenergy.lua",
+        "name" : "Sword Energy",
+        "description" : "Slash toward the cursor and launch a crescent that cuts through walls and enemies alike.",
+        "energyCost" : 25,
+        "baseDamage" : 18,
+        "projectile" : "re_swordenergy",
+        "projectileSpeed" : 75,
+        "range" : 90,
+        "spawnDistance" : 1.5,
+        "knockback" : 12,
+        "swoosh" : "fire",
+        "sound" : "swordenergy",
+        "stances" : {
+          "windup" : { "duration" : 0.09, "armRotation" : 95, "weaponRotation" : -10, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "fire" : { "duration" : 0.14, "armRotation" : -45, "weaponRotation" : -55, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.16, "armRotation" : -55, "weaponRotation" : -50, "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+        }
+      }
+    }
+  }
+}

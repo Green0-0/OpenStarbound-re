@@ -1,0 +1,26 @@
+{
+  // Ricochet of a shot that hit an enemy tagged by Ricochet Mark: spawned at the hit position toward the next enemy (noProc).
+  "projectileName" : "re_gunricochet",
+  "image" : "gunricochet.png",
+  "frameNumber" : 1,
+  "animationCycle" : 0.25,
+  "physics" : "laser",
+  "flippable" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [120, 104, 50],
+  "speed" : 140,
+  "timeToLive" : 0.3,
+  "power" : 5,
+  "knockback" : 4,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "damageKind" : "standardbullet",
+  "actionOnReap" : [
+    { "action" : "config", "file" : "/projectiles/explosions/bulletexplosion/bulletexplosion.config" }
+  ],
+
+  // every re-weapon projectile runs the behaviour script so traits can add homing etc.
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

@@ -1,0 +1,51 @@
+{
+  // Hurricane (wind staff charged cast): a spinning ball of wind that is thrown out
+  // (18 blocks/s), brakes to a crawl within 1 s ("decelerate" to 3 blocks/s, no explosion)
+  // and drifts until it fades: 8 + 1.2 * 3 = 11.6 blocks. Tick damage: infinite pierce with
+  // a repeat timeout, 0.25 s per enemy; no knockback so targets stay inside. The last 0.3 s
+  // are the wind-down frames (intangible: the fading ball does not hurt).
+  "projectileName" : "re_hurricane",
+  "image" : "hurricane.png",
+  "frameNumber" : 6,
+  "animationCycle" : 0.3,
+  "winddownFrames" : 6,
+  "intangibleWinddown" : true,
+  "orientationLocked" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [40, 70, 65],
+  "physics" : "default",
+  "speed" : 18,
+  "timeToLive" : 2.2,
+  "power" : 2,
+  "pierceCount" : -1,
+  "damageRepeatTimeout" : 0.25,
+  "bounces" : 0,
+  "knockback" : 0,
+  "damageKind" : "default",
+  // HITBOX (generate_sprites.py: hurricane): circle radius 18 px
+  "damagePoly" : [ [-18, 0], [-12.7, -12.7], [0, -18], [12.7, -12.7], [18, 0], [12.7, 12.7], [0, 18], [-12.7, 12.7] ],
+
+  "reProjectile" : {
+    "behaviors" : [ { "type" : "decelerate", "time" : 1.0, "toSpeed" : 3, "explode" : false, "ease" : "outQuad" } ]
+  },
+
+  "persistentAudio" : "/sfx/projectiles/gust1.ogg",
+  "periodicActions" : [
+    { "time" : 0.05, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "ember", "size" : 1.5, "color" : [225, 250, 244, 220], "fullbright" : true,
+        "timeToLive" : 0.4, "destructionAction" : "shrink", "destructionTime" : 0.3,
+        "initialVelocity" : [0, 0], "finalVelocity" : [0, 4], "approach" : [6, 6],
+        "variance" : { "position" : [2.0, 2.0], "initialVelocity" : [10, 10], "timeToLive" : 0.2 }
+    } },
+    { "time" : 0.25, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "animated", "animation" : "/animations/dust2/dust2.animation", "size" : 0.8,
+        "timeToLive" : 0.6, "layer" : "back",
+        "initialVelocity" : [0, 2], "finalVelocity" : [0, 4], "approach" : [4, 10],
+        "variance" : { "position" : [1.8, 1.8], "initialVelocity" : [6, 4], "rotation" : 180, "angularVelocity" : 240 }
+    } }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

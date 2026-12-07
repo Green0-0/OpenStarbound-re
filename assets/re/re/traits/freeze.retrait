@@ -1,0 +1,12 @@
+{
+  // SPEC rare: "Hit enemies freeze for 0.5 sec (max once per 2 sec), ineffective on bosses".
+  "id" : "freeze",
+  "name" : "Flash Freeze",
+  "description" : "Hit enemies freeze for 0.5 seconds (at most once every 2 seconds per enemy). Ineffective on bosses.",
+  "rarity" : "rare",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/freeze.png",
+  "onHit" : [
+    { "type" : "statusEffect", "effect" : "re_trait_freeze", "duration" : 0.5, "cooldown" : 2, "bossImmune" : true }
+  ]
+}

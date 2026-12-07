@@ -1,0 +1,26 @@
+{
+  // Shotgun pellet of re_test_shotgun: short range (the weapon spawns it with a random speed, about 13 blocks), strong knockback; the close range damage bonus is a sourceData distance entry on the weapon.
+  "projectileName" : "re_gunpellet",
+  "image" : "gunpellet.png",
+  "frameNumber" : 1,
+  "animationCycle" : 0.25,
+  "physics" : "laser",
+  "flippable" : true,
+  "fullbright" : true,
+  "pointLight" : false,
+  "lightColor" : [0, 0, 0],
+  "speed" : 85,
+  "timeToLive" : 0.16,
+  "power" : 5,
+  "knockback" : 22,
+  "pierceCount" : 0,
+  "bounces" : 0,
+  "damageKind" : "shotgunbullet",
+  "actionOnReap" : [
+    { "action" : "config", "file" : "/projectiles/explosions/bulletexplosion/bulletexplosion.config" }
+  ],
+
+  // every re-weapon projectile runs the behaviour script so traits can add homing etc.
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

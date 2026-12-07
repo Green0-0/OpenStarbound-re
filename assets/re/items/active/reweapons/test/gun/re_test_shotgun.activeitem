@@ -1,0 +1,145 @@
+{
+  // Test shotgun. One shell = 8 pellets in a fan: brutal and hard-hitting up close, weak at
+  // range. Secondary: Blast Jump.
+  //
+  // Numbers (level 1):
+  //   damage per shell = baseDps 11 * cycleTime 0.9 = 9.9 over 8 pellets (1.24 each), 1.1 shells/s
+  //   distance         target-side modifier (origin = the shooter): x1.4 within 3 blocks, -9% per
+  //                    block beyond, x0.9 at 8.5 blocks, floor x0.45; pellets die after ~13 blocks.
+  //                    Point blank with all pellets: 13.9 per shell.
+  //   spread           0.30 rad fan (about 1.5 blocks wide at 5 blocks) + 0.02 jitter
+  //   knockback        22 per pellet (the vanilla shotgun uses 30 on fewer effective hits)
+  //   ammo             6 shells. A shell comes back (one pickup, never more) only when at least 3 of
+  //                    its 8 pellets hit, or the shot killed: close, centred shots sustain the gun,
+  //                    grazing shots from range drain it.
+  //   energy           5/s * 0.9 = 4.5 per shell over 4 hit slots (1.125 per pellet hit, 4 count);
+  //                    energyMax 70, Blast Jump costs 35: two banked, one per ~8 clean shells.
+  //   Blast Jump       launch 46 blocks/s opposite to the aim (jump impulse is 42: aimed straight
+  //                    down it is a slightly higher second jump, about 8.5 blocks), 9 damage and
+  //                    knockback 45 in a 5 block cone.
+  //   reserve          empty for 3 s: 1 shell every 2 s up to 1.
+  "itemName" : "re_test_shotgun",
+  "price" : 800,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "Devastating at arm's length. Point it at the floor to leave in a hurry.",
+  "shortdescription" : "Test Shotgun",
+  "category" : "shotgun",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "ranged", "shotgun"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/novakid/tungstenshotgun.png",
+
+  "animation" : "/items/active/reweapons/test/gun/re_testgun.animation",
+  "animationParts" : {
+    "butt" : "",
+    "middle" : "/items/active/weapons/novakid/tungstenshotgun.png",
+    "barrel" : "",
+    "muzzleFlash" : "/items/active/weapons/ranged/muzzleflash.png"
+  },
+  "animationCustom" : {
+    "particleEmitters" : {
+      "muzzleFlash" : { "burstCount" : 7 },
+      "muzzleSmoke" : { "burstCount" : 3 },
+      "casing" : {
+        "offsetRegion" : [0.75, 0.375, 0.75, 0.375],
+        "particles" : [
+          { "particle" : {
+              "type" : "textured", "image" : "/items/active/reweapons/abilities/gun/art/shell.png",
+              "initialVelocity" : [-3.5, 7], "finalVelocity" : [-1, -34], "approach" : [3, 46],
+              "angularVelocity" : 700, "timeToLive" : 0.65, "layer" : "middle", "collidesForeground" : true,
+              "destructionAction" : "fade", "destructionTime" : 0.15,
+              "variance" : { "initialVelocity" : [1.5, 2], "angularVelocity" : 300, "timeToLive" : 0.1 }
+          } }
+        ]
+      }
+    },
+    "lights" : {
+      "muzzleFlash" : { "color" : [170, 140, 60] }
+    },
+    "sounds" : {
+      "fire" : [ "/sfx/gun/shotgun1.ogg" ],
+      "reserve" : [ "/sfx/gun/reload/shotgun_reload_clip1.ogg" ],
+      "blast" : [ "/sfx/gun/pumpgun_fullblast1.ogg" ]
+    }
+  },
+  "baseOffset" : [0.9, 0.25],
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "gun",
+    "element" : "physical",
+    "baseDps" : 11,
+    "energyMax" : 70,
+    "ammoMax" : 6,
+    // maxPerAttack = pellets so the primary's ammoReturn sees every pellet hit; it drops at most one pickup per shell
+    "ammoDrop" : { "amount" : 1, "maxPerAttack" : 8 },
+    "muzzleOffset" : [2.0, 0.125],
+    "transformationGroups" : {
+      "weapon" : { },
+      "muzzle" : { "offset" : "muzzle", "scale" : false }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+      "dry" : { "duration" : 0.16, "armRotation" : -2, "weaponRotation" : -4, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/gun/gunfire.lua",
+        "name" : "Buckshot",
+        "cycleTime" : 0.9,
+        "auto" : true,
+        "hitSlots" : 4,
+        "ammoPerShot" : 1,
+        "pellets" : 8,
+        "spread" : 0.30,
+        "inaccuracy" : 0.02,
+        "cancelAfter" : 0.25,
+        "projectile" : {
+          "type" : "re_gunpellet",
+          "knockback" : 22,
+          "speed" : [72, 96],
+          "sourceData" : { "target" : [ { "type" : "distance", "base" : 0.4, "perBlock" : -0.09, "start" : 3, "min" : -0.55, "max" : 0.4 } ] }
+        },
+        "muzzle" : { "casing" : true, "pitch" : [0.95, 1.05], "lightTime" : 0.08 },
+        "ammoReturn" : { "minHits" : 3, "amount" : 1 },
+        "reserve" : { "delay" : 3.0, "interval" : 2.0, "upTo" : 1 },
+        "stances" : {
+          "fire" : { "armRotation" : 11, "weaponRotation" : 10, "weaponOffset" : [-0.375, 0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "cooldown" : { "duration" : 0.4, "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/gun/blastjump.lua",
+        "name" : "Blast Jump",
+        "description" : "A point-blank blast that launches you away from where you aim. Works in the air.",
+        "energyCost" : 35,
+        "baseDamage" : 9,
+        "range" : 5,
+        "halfAngle" : 0.42,
+        "knockback" : 45,
+        "launchSpeed" : 46,
+        "minLift" : 9,
+        "activeTime" : 0.05,
+        "recover" : 0.22,
+        "muzzle" : { "sound" : "blast", "emitter" : "blast", "lightTime" : 0.1 },
+        "stances" : {
+          "fire" : { "armRotation" : 20, "weaponRotation" : 16, "weaponOffset" : [-0.5, 0], "twoHanded" : true, "allowRotate" : true, "allowFlip" : true },
+          "cooldown" : { "duration" : 0.3, "armRotation" : 0, "weaponRotation" : 0, "twoHanded" : true, "allowRotate" : true, "allowFlip" : true }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  // Burst of the Blast Impact trait (/re/traits/re_blast_hit.lua), spawned through
+  // ReWeapon:strike. Instant area hit that is also its own visual: the shockwave sprite
+  // ends at the edge of the damage poly (radius 20 px = 2.5 blocks at scale 1; the
+  // pipeline's "scale" grows sprite and poly together).
+  "projectileName" : "re_traitblast",
+  "image" : "traitblast.png",
+  "frameNumber" : 5,
+  "animationCycle" : 0.2,
+  "animationLoops" : false,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [150, 110, 50],
+  "speed" : 0,
+  "timeToLive" : 0.2,
+  "power" : 0,
+  "damageKind" : "default",
+  "pierceCount" : -1,
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "damagePoly" : [ [-20, 0], [-14.1, -14.1], [0, -20], [14.1, -14.1], [20, 0], [14.1, 14.1], [0, 20], [-14.1, 14.1] ],
+  "periodicActions" : [
+    { "time" : 0, "repeat" : false, "action" : "sound", "options" : [ "/sfx/projectiles/blast_small1.ogg", "/sfx/projectiles/blast_small2.ogg", "/sfx/projectiles/blast_small3.ogg" ] }
+  ]
+}

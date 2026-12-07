@@ -1,0 +1,17 @@
+{
+  // SPEC: "Random Trait Card - Adds or replaces a trait with a random trait on the weapon."
+  // Using it opens the Trait Bench. Roll rules: /re/traitcards.config, /scripts/re/traitcards.lua.
+  "itemName" : "re_traitcard_random",
+  "rarity" : "Uncommon",
+  "category" : "upgradeComponent",
+  "price" : 300,
+  "maxStack" : 99,
+  "inventoryIcon" : "card_random.png",
+  "shortdescription" : "Random Trait Card",
+  "description" : "Adds a random trait to a weapon, or replaces one. The result cannot be extracted.",
+  "itemTags" : [ "retraitcard" ],
+  "twoHanded" : false,
+
+  "scripts" : [ "/items/re/traits/traitcard.lua" ],
+  "scriptDelta" : 6
+}

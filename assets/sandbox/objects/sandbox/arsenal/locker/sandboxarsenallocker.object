@@ -1,0 +1,71 @@
+{
+  "objectName": "sandboxarsenallocker",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "storage",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "^yellow;Re-weapon Rack^reset;",
+  "description": "Holds every re-weapon of one category (enumerated from the loaded assets). Refills itself when emptied.",
+  "inventoryIcon": "sandboxarsenallockericon.png",
+  "orientations": [
+    {
+      "image": "sandboxarsenallocker.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "objectType": "container",
+  "tooltipKind": "container",
+  "openSounds": [
+    "/sfx/objects/gunchest_open.ogg"
+  ],
+  "closeSounds": [
+    "/sfx/objects/gunchest_close.ogg"
+  ],
+  "slotCount": 64,
+  "uiConfig": "/interface/chests/chest<slots>.config",
+  "frameCooldown": 5,
+  "autoCloseCooldown": 3600,
+  "hasWindowIcon": false,
+  "scripts": [
+    "sandboxarsenallocker.lua"
+  ],
+  "scriptDelta": 5,
+  "sandboxLockerKind": "melee",
+  "refillWhenEmpty": true
+}

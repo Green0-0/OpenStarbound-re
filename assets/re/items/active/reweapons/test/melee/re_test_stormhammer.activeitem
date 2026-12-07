@@ -1,0 +1,151 @@
+{
+  // Melee test weapon 4/4: hammer. Slow, heavy, wide arc, 2 swings; electric.
+  //   basic     : Smash (reference combo.lua, long windups)
+  //   charged   : Thunder Slam (vanilla hammer alt Energy Wave: slam + ground wave)
+  //   secondary : Lightning Field (7 s: lightning on every hit, attack and move speed +25%)
+  // Energy: limit 120, Lightning Field costs 60. That is 12 s of fighting for a 7 s field:
+  // the field cannot be kept up permanently, and a full gauge holds two. The hammer lands
+  // about 8-9 swings in a field (with the speed bonus), each followed by a strike of 7
+  // against a swing of ~11, so a field is worth roughly +60% damage while it lasts.
+  "itemName" : "re_test_stormhammer",
+  "price" : 800,
+  "level" : 1,
+  "maxStack" : 1,
+  "rarity" : "Uncommon",
+  "description" : "The head hums before rain. Raise it to the sky and the sky answers.",
+  "shortdescription" : "Storm Hammer",
+  "category" : "hammer",
+  "twoHanded" : true,
+  "itemTags" : ["weapon", "reweapon", "melee", "hammer"],
+  "tooltipKind" : "reweapon",
+
+  "inventoryIcon" : "/items/active/weapons/protectorate/tungstenhammer.png",
+
+  // vanilla hammer animation: parts blade / handle / swoosh, swoosh state fire,
+  // particle emitter and sound groundImpact
+  "animation" : "/items/active/weapons/melee/hammer/hammer.animation",
+  "animationParts" : {
+    "handle" : "",
+    "blade" : "/items/active/weapons/protectorate/tungstenhammer.png"
+  },
+  "animationCustom" : {
+    "sounds" : {
+      "fire" : [ "/sfx/melee/swing_hammer_electric1.ogg", "/sfx/melee/swing_hammer_electric2.ogg" ],
+      "slam" : [ "/sfx/melee/shockwave_physical_slam.ogg" ],
+      "impact" : [ "/sfx/gun/grenadeblast_electric2.ogg" ],
+      "skyslash" : [ "/sfx/melee/swing_hammer_electric3.ogg" ],
+      "charge" : [ "/sfx/melee/shockwave_charge_electric.ogg" ],
+      "chargeFull" : [ "/sfx/melee/giantsword_charged_electric.ogg" ],
+      "chargeInterrupt" : [ "/sfx/interface/energy_out1.ogg" ],
+      "deny" : [ "/sfx/interface/energy_out2.ogg" ]
+    }
+  },
+
+  "scripts" : [ "/items/active/reweapons/reweapon.lua" ],
+  "scriptDelta" : 1,
+  "animationScripts" : [ "/items/active/reweapons/reweaponanimation.lua" ],
+  "animationDelta" : 1,
+  "builder" : "/items/buildscripts/re_buildweapon.lua",
+
+  "reTraits" : [ ],
+
+  "reWeapon" : {
+    "category" : "melee",
+    "element" : "electric",
+    "baseDps" : 12,
+    "energyMax" : 120,
+    "damageSourceKind" : "electrichammer",
+    "globalTags" : { "directives" : "" },
+    "transformationGroups" : {
+      "weapon" : { },
+      "swoosh" : { "rotation" : 90 }
+    },
+
+    "stances" : {
+      "idle" : { "armRotation" : -90, "weaponRotation" : -10, "weaponOffset" : [-0.125, 0.5], "allowRotate" : false, "allowFlip" : true }
+    },
+
+    "abilities" : {
+      "basic" : {
+        "script" : "/items/active/reweapons/abilities/melee/combo.lua",
+        "name" : "Smash",
+        "comboWindow" : 0.35,
+        "hitStop" : 0.06,
+        "steps" : [
+          { "cycleTime" : 0.9, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 30 },
+          { "cycleTime" : 1.0, "swoosh" : "fire", "damageShare" : 1.0, "knockback" : 45 }
+        ],
+        "stances" : {
+          "windup1" : { "duration" : 0.3, "armRotation" : 90, "weaponRotation" : -10, "weaponOffset" : [0, 1.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire1" : { "duration" : 0.25, "armRotation" : -35, "weaponRotation" : -55, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait1" : { "armRotation" : -35, "weaponRotation" : -55, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "windup2" : { "duration" : 0.32, "armRotation" : 100, "weaponRotation" : 0, "weaponOffset" : [0, 1.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire2" : { "duration" : 0.28, "armRotation" : -40, "weaponRotation" : -60, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "wait2" : { "armRotation" : -40, "weaponRotation" : -60, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true }
+        }
+      },
+
+      "charged" : {
+        "script" : "/items/active/reweapons/abilities/melee/shockwave.lua",
+        "name" : "Thunder Slam",
+        "charge" : {
+          "time" : 1.1,
+          "sound" : "charge",
+          "fullSound" : "chargeFull",
+          "fullGlobalTags" : { "directives" : "?fade=BFD8FF=0.4" }
+        },
+        // windup 5 ticks, slam 18 ticks, recovery 19 ticks = 42 ticks (durations sit between
+        // two tick counts on purpose, so rounding never adds a tick)
+        "cycleTime" : 0.7,
+        "hitSlots" : 2,
+        "hitStop" : 0.08,
+        "slamShare" : 0.5,
+        "knockback" : 40,
+        "waveKnockback" : 25,
+        "projectile" : "re_meleeshockwave",
+        "maxDistance" : 10,
+        "waveDelay" : 0.03,
+        "bothDirections" : true,
+        "impactLine" : [ [1.25, -1.5], [1.25, -4.5] ],
+        "shockwaveHeight" : 1.375,
+        "shockwaveBounds" : [-0.4, -1.375, 0.4, 0.0],
+        "diveSpeed" : 36,
+        "maxDiveTime" : 0.6,
+        "sound" : "slam",
+        "stances" : {
+          "charge" : { "armRotation" : 70, "weaponRotation" : -5, "weaponOffset" : [0, 1.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "charged" : { "armRotation" : 95, "weaponRotation" : -12, "weaponOffset" : [0, 1.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "dive" : { "armRotation" : 100, "weaponRotation" : -15, "weaponOffset" : [0, 1.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "windup" : { "duration" : 0.08, "armRotation" : 105, "weaponRotation" : -15, "weaponOffset" : [0, 1.75], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "fire" : { "duration" : 0.292, "armRotation" : -35, "weaponRotation" : -55, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.31, "armRotation" : -40, "weaponRotation" : -50, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+        }
+      },
+
+      "secondary" : {
+        "script" : "/items/active/reweapons/abilities/melee/lightningfield.lua",
+        "name" : "Lightning Field",
+        "description" : "Strike at the sky: for 7 s lightning hits every enemy you hit, and you attack and move 25% faster.",
+        "energyCost" : 60,
+        "duration" : 7,
+        "buffStats" : { "attackSpeed" : 0.25 },
+        "statusEffect" : "re_lightningfield",
+        "strikeDamage" : 7,
+        "strikeDelay" : 0.06,
+        "strikeProjectile" : "re_lightningstrike",
+        "baseDamage" : 8,
+        "knockback" : 20,
+        "swoosh" : "fire",
+        "sound" : "skyslash",
+        "stances" : {
+          // The hammer points along armRotation + weaponRotation + 90 degrees and the swoosh
+          // art turns with it (it is drawn for 0 = the smash). Low in front, then up at the
+          // sky (60 degrees): the smash arc ends up over the holder's head.
+          "windup" : { "duration" : 0.12, "armRotation" : -70, "weaponRotation" : -40, "weaponOffset" : [0, 1.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : true },
+          "fire" : { "duration" : 0.22, "armRotation" : 70, "weaponRotation" : -100, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false },
+          "recover" : { "duration" : 0.25, "armRotation" : 80, "weaponRotation" : -95, "weaponOffset" : [0, 2.0], "twoHanded" : true, "allowRotate" : false, "allowFlip" : false }
+        }
+      }
+    }
+  }
+}

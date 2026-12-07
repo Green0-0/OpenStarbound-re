@@ -1,0 +1,15 @@
+{
+  // "Lab" effect of the arsenal sandbox: the only script context of the scenario that has the
+  // player's mcontroller. Applied as a persistent effect (category "sandboxarsenal") by the
+  // scenario host script and by the sandbox panes; inert outside the sandbox world.
+  // What it does is described at the top of sandboxarsenallab.lua.
+  "name" : "sandboxarsenallab",
+  "effectConfig" : {
+    // seconds without the world property "sandboxArsenal" before the effect goes inert
+    "leaveWorldTimeout" : 10,
+    // how often the infinite energy / ammo flags refill the held re-weapon (seconds)
+    "refillInterval" : 0.2
+  },
+  "defaultDuration" : 5,
+  "scripts" : [ "sandboxarsenallab.lua" ]
+}

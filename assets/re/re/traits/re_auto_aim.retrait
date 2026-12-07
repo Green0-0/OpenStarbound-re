@@ -1,0 +1,33 @@
+{
+  "id": "re_auto_aim",
+  "name": "Auto Aim",
+  "description": "The weapon ignores the mouse and swings round on its own to aim at the nearest enemy in line of sight within 30 blocks (straight ahead when there is none). Primary damage +30%.",
+  "rarity": "rare",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_auto_aim.png",
+  "stats": {
+    "primaryDamage": 0.3
+  },
+  "script": "/re/traits/re_auto_aim.lua",
+  "animationScript": "/re/traits/re_auto_aim.draw.lua",
+  "config": {
+    "range": 30,
+    "retarget": 0.1,
+    "turnRate": 4.5,
+    "minTurnRate": 1.2,
+    "easeAngle": 0.6,
+    "distanceRate": 10,
+    "switchRatio": 0.8,
+    "fallbackDistance": 10,
+    "aimHeight": 0,
+    "reticleColor": [
+      255,
+      96,
+      80
+    ],
+    "reticleSize": 1.25
+  }
+}

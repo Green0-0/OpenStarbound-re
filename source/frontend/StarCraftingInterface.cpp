@@ -685,8 +685,8 @@ List<ItemRecipe> CraftingPane::determineRecipes() {
     for (auto& entry : m_settings.getArray("recipes")) {
       if (entry.type() == Json::Type::String)
         recipes.addAll(itemDb->recipesForOutputItem(entry.toString()));
-      else
-        recipes.add(itemDb->parseRecipe(entry));
+      else if (auto recipe = itemDb->parseRecipe(entry); !recipe.isNull()) // null: uses an item removed by re limbo
+        recipes.add(recipe);
     }
 
     if (filterHaveMaterials)

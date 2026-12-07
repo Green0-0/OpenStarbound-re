@@ -1,0 +1,45 @@
+{
+  // Sword Energy (secondary of re_test_crescentblade): a crescent of blade energy.
+  // Ignores terrain (no collision) and passes through every enemy, hitting each once.
+  // Range = speed * timeToLive = 90 blocks.
+  "projectileName" : "re_swordenergy",
+  "image" : "swordenergy.png",
+  "frameNumber" : 4,
+  "animationCycle" : 0.24,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [50, 120, 190],
+  "flippable" : true,
+  "physics" : "illusion",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 75,
+  "timeToLive" : 1.2,
+  "power" : 5,
+  "knockback" : 12,
+  "knockbackDirectional" : true,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "damageKind" : "slash",
+  "damagePoly" : [ [-6, -23], [2, -14], [8, 0], [2, 14], [-6, 23], [-8, 0] ],
+  "periodicActions" : [
+    { "time" : 0.03, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "ember", "size" : 1.0, "color" : [140, 232, 255, 220], "fullbright" : true,
+        "light" : [20, 50, 80], "timeToLive" : 0.3, "destructionAction" : "shrink", "destructionTime" : 0.25,
+        "position" : [-0.5, 0], "initialVelocity" : [0, 0], "finalVelocity" : [0, 0], "approach" : [10, 10],
+        "variance" : { "position" : [0.3, 2.6], "initialVelocity" : [2, 2], "timeToLive" : 0.15 }
+    } }
+  ],
+  "actionOnReap" : [
+    { "action" : "loop", "count" : 6, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "ember", "size" : 1.5, "color" : [200, 244, 255, 255], "fullbright" : true,
+          "light" : [30, 70, 110], "timeToLive" : 0.3, "destructionAction" : "shrink", "destructionTime" : 0.2,
+          "initialVelocity" : [0, 0], "finalVelocity" : [0, 0], "approach" : [15, 15],
+          "variance" : { "position" : [0.4, 2.4], "initialVelocity" : [7, 7], "timeToLive" : 0.15 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

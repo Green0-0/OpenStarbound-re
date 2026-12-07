@@ -1,0 +1,15 @@
+{
+  "id": "re_ricochet",
+  "name": "Ricochet",
+  "description": "Projectiles bounce on walls up to 3 times. Penetration +1.",
+  "rarity": "common",
+  "categories": [
+    "staff",
+    "gun"
+  ],
+  "icon": "/re/traits/icons_projectile/re_ricochet.png",
+  "stats": {
+    "bounces": 3,
+    "pierce": 1
+  }
+}

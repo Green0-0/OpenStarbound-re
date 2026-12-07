@@ -1,0 +1,12 @@
+{
+  // SPEC uncommon: "The secondary ability costs 50% less energy, but does 35% less damage and
+  // all its effects are reduced by 35% as well." secondaryPower is the effect scale every
+  // secondary ability multiplies its durations, radii and strengths by (framework.md 9.2).
+  "id" : "cheap_secondary",
+  "name" : "Efficiency",
+  "description" : "The secondary ability costs 50% less energy, but deals 35% less damage and all its effects are 35% weaker.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/cheap_secondary.png",
+  "stats" : { "secondaryCost" : -0.5, "secondaryDamage" : -0.35, "secondaryPower" : -0.35 }
+}

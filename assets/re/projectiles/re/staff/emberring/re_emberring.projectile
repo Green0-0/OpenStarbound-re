@@ -1,0 +1,59 @@
+{
+  // Ember Ring (fire staff secondary): a ring of fire that bursts out from the caster
+  // ("grow" 0.15 -> 1 in 0.22 s; outer radius 5.5 blocks at scale 1), then fades (3
+  // wind-down frames, intangible). The hitbox is the disc inside the ring's CURRENT radius:
+  // an enemy is hit when the ring reaches it, once. Knockback is radial (away from the
+  // centre of the poly). rayCheckToSource: nothing behind a wall from the caster is hit.
+  "projectileName" : "re_emberring",
+  "image" : "emberring.png",
+  "frameNumber" : 2,
+  "animationCycle" : 0.1,
+  "winddownFrames" : 3,
+  "intangibleWinddown" : true,
+  "orientationLocked" : true,
+  "fullbright" : true,
+  "pointLight" : true,
+  "lightColor" : [190, 100, 35],
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false },
+  "speed" : 0,
+  "timeToLive" : 0.4,
+  "power" : 5,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "knockback" : 35,
+  "rayCheckToSource" : true,
+  "damageKind" : "fireplasma",
+  // HITBOX (generate_sprites.py: emberring): radius 44 px
+  "damagePoly" : [ [-44, 0], [-31, -31], [0, -44], [31, -31], [44, 0], [31, 31], [0, 44], [-31, 31] ],
+
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/staff/re_staffbehaviors.lua" ],
+    "behaviors" : [
+      { "type" : "anchor" },
+      { "type" : "grow", "from" : 0.15, "to" : 1, "time" : 0.22, "ease" : "outQuad" }
+    ]
+  },
+
+  "periodicActions" : [
+    { "time" : 0.0, "repeat" : false, "action" : "loop", "count" : 14, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "animated", "animation" : "/animations/flamepuff/flamepuff.animation", "size" : 0.9,
+          "timeToLive" : 0.5, "layer" : "front", "fullbright" : true,
+          "initialVelocity" : [0, 0], "finalVelocity" : [0, 6], "approach" : [40, 40],
+          "variance" : { "initialVelocity" : [26, 26], "size" : 0.3, "rotation" : 180 }
+      } }
+    ] },
+    { "time" : 0.0, "repeat" : false, "action" : "loop", "count" : 16, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "ember", "size" : 2, "color" : [255, 190, 80, 255], "fullbright" : true, "light" : [130, 60, 20],
+          "timeToLive" : 0.6, "destructionAction" : "shrink", "destructionTime" : 0.4,
+          "initialVelocity" : [0, 0], "finalVelocity" : [0, -14], "approach" : [30, 30],
+          "variance" : { "initialVelocity" : [34, 34], "timeToLive" : 0.25 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1
+}

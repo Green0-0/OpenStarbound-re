@@ -1,0 +1,12 @@
+{
+  // SPEC uncommon: "Gain 5 energy every second stood still". Granted at the end of every full
+  // second without moving (position changes by less than 0.5 blocks/s); moving resets the second.
+  "id" : "still_energy",
+  "name" : "Meditation",
+  "description" : "Gain 5 energy for every second you stand still.",
+  "rarity" : "uncommon",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/still_energy.png",
+  "script" : "/re/traits/still_energy.lua",
+  "config" : { "energy" : 5, "interval" : 1.0, "speedThreshold" : 0.5 }
+}

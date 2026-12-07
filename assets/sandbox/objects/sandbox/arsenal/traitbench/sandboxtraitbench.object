@@ -1,0 +1,87 @@
+{
+  "objectName": "sandboxtraitbench",
+  "race": "generic",
+  "rarity": "Legendary",
+  "category": "decorative",
+  "price": 1,
+  "printable": false,
+  "hasObjectItem": false,
+  "unbreakable": true,
+  "scannable": false,
+  "shortdescription": "^#be78ff;Trait Bench^reset;",
+  "description": "Opens the trait bench: slot a weapon, apply a trait card or an extractor.",
+  "inventoryIcon": "sandboxtraitbenchicon.png",
+  "orientations": [
+    {
+      "image": "sandboxtraitbench.png",
+      "imagePosition": [
+        0,
+        0
+      ],
+      "spaces": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "anchors": [
+        "bottom"
+      ]
+    }
+  ],
+  "lightColor": [
+    55,
+    35,
+    75
+  ],
+  "interactive": true,
+  "scripts": [
+    "sandboxtraitbench.lua"
+  ],
+  "scriptDelta": 60,
+  "benchPane": "/interface/re/traitbench/traitbench.config"
+}

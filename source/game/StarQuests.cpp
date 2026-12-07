@@ -63,8 +63,10 @@ Quest::Quest(QuestArcDescriptor const& questArc, size_t arcPos, Player* player) 
   setEntityParameter("player", player);
 
   m_money = Random::randUInt(questTemplate->moneyRange[0], questTemplate->moneyRange[1]);
+  // filtered: items removed by re limbo (doc/combat/limbo.md) are null
   m_rewards = Random::randValueFrom(questTemplate->rewards, {}).transformed(
-      [&itemDatabase](ItemDescriptor const& item) -> ItemConstPtr { return itemDatabase->item(item); });
+      [&itemDatabase](ItemDescriptor const& item) -> ItemConstPtr { return itemDatabase->item(item); })
+      .filtered([](ItemConstPtr const& item) { return (bool)item; });
 
   for (String const& rewardParamName : questTemplate->rewardParameters) {
     if (!m_parameters.contains(rewardParamName))
@@ -114,7 +116,8 @@ Quest::Quest(Json const& spec) {
 
   auto itemDatabase = Root::singleton().itemDatabase();
   m_rewards = diskStore.getArray("rewards").transformed(
-      [&itemDatabase](Json const& json) -> ItemConstPtr { return itemDatabase->diskLoad(json); });
+      [&itemDatabase](Json const& json) -> ItemConstPtr { return itemDatabase->diskLoad(json); })
+      .filtered([](ItemConstPtr const& item) { return (bool)item; });
 
   m_lastUpdatedOn = diskStore.getInt("lastUpdatedOn");
   m_unread = diskStore.getBool("unread", true);
@@ -739,7 +742,8 @@ void Quest::addReward(ItemDescriptor const& reward) {
     return;
   }
   auto itemDatabase = Root::singleton().itemDatabase();
-  m_rewards.append(itemDatabase->item(reward));
+  if (auto item = itemDatabase->item(reward)) // null if removed by re limbo
+    m_rewards.append(item);
 }
 
 String const& Quest::defaultCustomIndicator() const {

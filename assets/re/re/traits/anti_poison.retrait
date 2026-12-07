@@ -1,0 +1,15 @@
+{
+  // SPEC common: "[Per element] Anti-Element Effectiveness +50%" (poison).
+  // Interpretation: an enemy is attuned to an element when its poisonResistance stat is positive
+  // (vanilla elemental monsters and the elemental guardians have +0.5 against their own element).
+  // All damage of the weapon against such a target is multiplied by 1.5, whatever its own element.
+  "id" : "anti_poison",
+  "name" : "Venombane",
+  "description" : "Anti-Poison effectiveness +50%: +50% damage against poison-attuned enemies (enemies that resist poison damage).",
+  "rarity" : "common",
+  "categories" : ["melee", "staff", "gun"],
+  "icon" : "/re/traits/icons/anti_poison.png",
+  "target" : [
+    { "type" : "stat", "stat" : "poisonResistance", "above" : 0, "multiplier" : 1.5 }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  // Launched orbiting blade (trait legend_orbiting_blades), flight phase. Deals no damage
+  // on the way (onlyHitTerrain): it spins toward its target point, stops dead on terrain
+  // (actionOnHit) and, on arrival, turns into re_legendbladeswing (legend_blade.lua).
+  // The sprite is the weapon's own image, put on the white canvas through the
+  // "processing" parameter (?crop=0;0;W;H?blendmult=<sprite>;0;0).
+  "projectileName" : "re_legendblade",
+  "image" : "blank.png",
+  "frameNumber" : 1,
+  "animationCycle" : 1,
+  "fullbright" : true,
+  "orientationLocked" : true,
+  "flippable" : false,
+  "pointLight" : true,
+  "lightColor" : [150, 100, 40],
+  "physics" : "default",
+  "movementSettings" : {
+    "collisionPoly" : [ [-0.2, -0.2], [0.2, -0.2], [0.2, 0.2], [-0.2, 0.2] ]
+  },
+  "speed" : 70,
+  "timeToLive" : 1.5,
+  "power" : 0,
+  "onlyHitTerrain" : true,
+  "pierceCount" : -1,
+  "bounces" : 0,
+  "damageKind" : "default",
+
+  "periodicActions" : [
+    { "time" : 0, "repeat" : false, "action" : "sound", "options" : [ "/sfx/projectiles/spinning_throw.ogg" ] },
+    { "time" : 0.02, "repeat" : true, "action" : "particle", "specification" : {
+        "type" : "ember", "size" : 1.2, "color" : [255, 200, 110, 230], "fullbright" : true,
+        "light" : [70, 45, 15], "timeToLive" : 0.18, "destructionAction" : "shrink", "destructionTime" : 0.18,
+        "initialVelocity" : [0, 0], "finalVelocity" : [0, 0], "approach" : [10, 10], "layer" : "back",
+        "variance" : { "position" : [0.6, 0.6], "initialVelocity" : [2, 2] }
+    } }
+  ],
+
+  // only when it died on terrain: the blade never goes through walls
+  "actionOnHit" : [
+    { "action" : "sound", "options" : [ "/sfx/melee/sword_parry.ogg" ] },
+    { "action" : "loop", "count" : 7, "body" : [
+      { "action" : "particle", "specification" : {
+          "type" : "ember", "size" : 1.4, "color" : [255, 226, 150, 255], "fullbright" : true,
+          "light" : [90, 60, 20], "timeToLive" : 0.3, "destructionAction" : "shrink", "destructionTime" : 0.2,
+          "initialVelocity" : [0, 4], "finalVelocity" : [0, -30], "approach" : [6, 40],
+          "variance" : { "initialVelocity" : [11, 11], "timeToLive" : 0.15 }
+      } }
+    ] }
+  ],
+
+  "scripts" : [ "/projectiles/re/reprojectile.lua" ],
+  "scriptDelta" : 1,
+  "reProjectile" : {
+    "scripts" : [ "/projectiles/re/traits/legend_blade/legend_blade.lua" ],
+    "behaviors" : [ { "type" : "legendBladeFlight" } ]
+  }
+}

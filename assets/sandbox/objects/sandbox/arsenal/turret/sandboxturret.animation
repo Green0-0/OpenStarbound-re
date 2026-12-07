@@ -1,0 +1,63 @@
+{
+  "animatedParts": {
+    "stateTypes": {
+      "turret": {
+        "default": "idle",
+        "states": {
+          "idle": {
+            "frames": 1
+          },
+          "warn": {
+            "frames": 1
+          },
+          "fire": {
+            "frames": 1,
+            "cycle": 0.15,
+            "mode": "transition",
+            "transition": "idle"
+          }
+        }
+      }
+    },
+    "parts": {
+      "turret": {
+        "properties": {
+          "centered": false,
+          "zLevel": 0
+        },
+        "partStates": {
+          "turret": {
+            "idle": {
+              "properties": {
+                "image": "<partImage>:idle"
+              }
+            },
+            "warn": {
+              "properties": {
+                "image": "<partImage>:warn",
+                "fullbright": true
+              }
+            },
+            "fire": {
+              "properties": {
+                "image": "<partImage>:fire",
+                "fullbright": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "sounds": {
+    "warn": [
+      "/sfx/interface/scan.ogg"
+    ],
+    "fire": [
+      "/sfx/gun/pistol1.ogg"
+    ],
+    "zone": [
+      "/sfx/melee/swing_broadsword.ogg"
+    ]
+  }
+}

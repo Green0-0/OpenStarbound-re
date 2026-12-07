@@ -1,0 +1,14 @@
+{
+  "id": "re_charge_focus",
+  "name": "Unbroken Focus",
+  "description": "Charging cannot be interrupted by damage.",
+  "rarity": "rare",
+  "categories": [
+    "melee",
+    "staff"
+  ],
+  "icon": "/re/traits/icons_projectile/re_charge_focus.png",
+  "stats": {
+    "chargeUninterruptible": 1
+  }
+}
