@@ -116,7 +116,7 @@ OpenGlRenderer::OpenGlRenderer() {
 
   glClearColor(0.0, 0.0, 0.0, 1.0);
   glEnable(GL_BLEND);
-  applyGlBlendMode(RenderBlendMode::Alpha);
+  glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
   glDisable(GL_DEPTH_TEST);
   if (GLEW_VERSION_4_3) {
     //glEnable(GL_DEBUG_OUTPUT);
@@ -318,16 +318,11 @@ void OpenGlRenderer::loadConfig(Json const& config) {
 
   for (auto& pair : config.getObject("frameBuffers", {})) {
     Json config = pair.second;
-    // "allowMultisample": false keeps auxiliary buffers (bloom, distortion)
-    // single-sampled so post effects can sample them as plain 2D textures.
-    config = config.set("multisample", config.getBool("allowMultisample", true) ? m_multiSampling : 0u);
+    config = config.set("multisample", m_multiSampling);
     config = config.set("hdrSetting", m_hdrSetting);
     Logger::info("Creating framebuffer {}", pair.first);
     auto buf = make_ref<GlFrameBuffer>(config);
-    // Multisampled buffers cannot be sampled by double buffered effects
-    // anyway; their alt is created on demand by switchEffectConfig instead of
-    // reserving a second multisampled texture up front.
-    if (config.getBool("double",false) && !buf->multisample) {
+    if (config.getBool("double",false)) {
       buf->makeAlt();
     }
     m_frameBuffers[pair.first] = buf;
@@ -380,14 +375,12 @@ void OpenGlRenderer::loadEffectConfig(String const& name, Json const& effectConf
   };
 
   GLuint vertexShader = 0, fragmentShader = 0;
-  bool usingDefaultShaders = false;
   try {
     vertexShader = compileShader(GL_VERTEX_SHADER, "vertex");
     fragmentShader = compileShader(GL_FRAGMENT_SHADER, "fragment");
   }
   catch (RendererException const& e) {
     Logger::error("Shader compile error, using default: {}", e.what());
-    usingDefaultShaders = true;
     if (vertexShader) glDeleteShader(vertexShader);
     if (fragmentShader) glDeleteShader(fragmentShader);
     vertexShader = compileShader(GL_VERTEX_SHADER, DefaultVertexShader);
@@ -420,18 +413,7 @@ void OpenGlRenderer::loadEffectConfig(String const& name, Json const& effectConf
   effect.program = m_program;
   effect.config = effectConfig;
   effect.includeVBTextures = effectConfig.getBool("includeVBTextures",true);
-  if (auto blendModeName = effectConfig.optString("blendMode")) {
-    if (auto mode = RenderBlendModeNames.maybeLeft(*blendModeName))
-      effect.blendMode = *mode;
-    else
-      Logger::warn("OpenGL20 effect '{}' has unknown blendMode '{}', using alpha", name, *blendModeName);
-  }
-  // The built-in fallback shaders output straight alpha: blending their output
-  // as premultiplied would brighten every translucent edge.
-  if (usingDefaultShaders)
-    effect.blendMode = RenderBlendMode::Alpha;
   m_currentEffect = &effect;
-  applyGlBlendMode(effect.blendMode);
   setupGlUniforms(effect, m_screenSize);
 
   for (auto const& p : effectConfig.getObject("effectParameters", {})) {
@@ -651,9 +633,6 @@ bool OpenGlRenderer::switchEffectConfig(String const& name) {
     return false;
 
   Effect& effect = find->second;
-  // Every switch restores the effect's default blend mode (setBlendMode
-  // overrides last until here). Primitives were flushed above.
-  applyGlBlendMode(effect.blendMode);
   if (m_currentEffect == &effect)
     return true;
 
@@ -675,9 +654,6 @@ bool OpenGlRenderer::switchEffectConfig(String const& name) {
     m_currentFrameBuffer.reset();
     glBindFramebuffer(GL_DRAW_FRAMEBUFFER, 0);
   }
-  // Frame buffers with "sizeDiv" are smaller than the screen; the viewport
-  // must match the target or only part of it would be covered.
-  glViewport(0, 0, effectScreenSize[0], effectScreenSize[1]);
 
   glUseProgram(m_program = effect.program);
   setupGlUniforms(effect, effectScreenSize);
@@ -710,35 +686,6 @@ bool OpenGlRenderer::switchEffectConfig(String const& name) {
     blitGlFrameBuffer(getGlFrameBuffer(*blitFrameBufferId), effect.doubleBuffered);
   
   return true;
-}
-
-void OpenGlRenderer::setBlendMode(RenderBlendMode mode) {
-  if (mode == m_blendMode)
-    return;
-  flushImmediatePrimitives();
-  applyGlBlendMode(mode);
-}
-
-RenderBlendMode OpenGlRenderer::blendMode() const {
-  return m_blendMode;
-}
-
-void OpenGlRenderer::applyGlBlendMode(RenderBlendMode mode) {
-  switch (mode) {
-    case RenderBlendMode::Alpha:
-      glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-      break;
-    case RenderBlendMode::Premultiplied:
-      glBlendFunc(GL_ONE, GL_ONE_MINUS_SRC_ALPHA);
-      break;
-    case RenderBlendMode::Additive:
-      glBlendFunc(GL_ONE, GL_ONE);
-      break;
-    case RenderBlendMode::Multiply:
-      glBlendFuncSeparate(GL_DST_COLOR, GL_ONE_MINUS_SRC_ALPHA, GL_ZERO, GL_ONE);
-      break;
-  }
-  m_blendMode = mode;
 }
 
 void OpenGlRenderer::setScissorRect(Maybe<RectI> const& scissorRect) {
@@ -1200,8 +1147,6 @@ void OpenGlRenderer::GlRenderBuffer::set(List<RenderPrimitive>& primitives) {
     // it'd cause slight visual issues with sprites rotating around a point.
     glv.pack.vars.rX = min(abs(glv.pos.x() - prev.screenCoordinate.x()), abs(glv.pos.x() - next.screenCoordinate.x())) < 0.001f;
     glv.pack.vars.rY = min(abs(glv.pos.y() - prev.screenCoordinate.y()), abs(glv.pos.y() - next.screenCoordinate.y())) < 0.001f;
-    glv.pack.vars.additive = v.additive;
-    glv.pack.vars.emissive = v.emissive;
     glv.pack.vars.unused = 0;
     ++currentVertexCount;
     return glv;

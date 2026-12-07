@@ -1,0 +1,4 @@
+[
+  // cook (C3): distribution of the cook_wildcrop spawner (half the density of surfaceCrops)
+  [{"op": "add", "path": "/cookWildCrops", "value": {"type": "periodic", "octaves": 2, "alpha": 2.0, "beta": 2.0, "modulus": 14, "modulusVariance": 4, "densityPeriod": 10, "densityOffset": -0.4, "typePeriod": 10}}]
+]

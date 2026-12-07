@@ -1,0 +1,17 @@
+{
+  "animatedParts" : {
+    "parts" : {
+      "card" : {
+        "properties" : {
+          "centered" : true,
+          "offset" : [0, 0],
+          "image" : "/items/cook/cook_recipeinhand.png<directives>"
+        }
+      }
+    }
+  },
+  "sounds" : {
+    "learn" : [ "/sfx/interface/clickon_success.ogg" ],
+    "error" : [ "/sfx/interface/clickon_error.ogg" ]
+  }
+}

@@ -1,0 +1,4 @@
+[
+  [{"op": "test", "path": "/futenantLoot/0/1/pool"}, {"op": "replace", "path": "/futenantLoot/0/1/pool", "search": {"weight": 0.01, "item": "cactusjuice"}, "value": {"weight": 0.01, "item": "bottledwater"}}, {"op": "replace", "path": "/futenantLoot/0/1/pool", "search": {"weight": 0.1, "item": "thornjuice"}, "value": {"weight": 0.1, "item": "bottledwater"}}],
+  [{"op": "test", "path": "/futenantLoot/0/1/pool"}, {"op": "add", "path": "/futenantLoot/0/1/pool/-", "value": {"weight": 0.29121, "item": "cook_recipe"}}]
+]

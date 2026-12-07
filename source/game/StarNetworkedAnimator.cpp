@@ -548,6 +548,10 @@ String NetworkedAnimator::applyPartTags(String const& partName, String apply) co
 }
 
 
+Directives const& NetworkedAnimator::processingDirectives() const {
+  return m_processingDirectives.get();
+}
+
 void NetworkedAnimator::setProcessingDirectives(Directives const& directives) {
   m_processingDirectives.set(directives);
 }

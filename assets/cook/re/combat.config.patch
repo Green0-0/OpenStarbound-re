@@ -1,0 +1,3 @@
+[
+  { "op" : "add", "path" : "/systemTraits/-", "value" : "cook_food" }
+]

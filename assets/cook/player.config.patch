@@ -1,0 +1,3 @@
+[
+  { "op" : "add", "path" : "/genericScriptContexts/cook_body", "value" : "/scripts/cook/playerbody.lua" }
+]

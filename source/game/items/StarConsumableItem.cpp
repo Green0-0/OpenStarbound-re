@@ -15,7 +15,12 @@ ConsumableItem::ConsumableItem(Json const& config, String const& directory, Json
   m_swingFinish = config.getFloat("swingFinish", 40) * Constants::pi / 180;
   m_swingAimFactor = config.getFloat("swingAimFactor", 0.2f);
   m_blockingEffects = jsonToStringSet(instanceValue("blockingEffects", JsonArray()));
-  if (auto foodValue = instanceValue("foodValue")) {
+  // cook: overhaul food carries "cookFood"; the status script queue (cook.eat) handles the gauge,
+  // so no foodValue and no wellfed blocking: eating at a full gauge is always allowed.
+  m_cookFood = !instanceValue("cookFood").isNull();
+  if (m_cookFood) {
+    m_blockingEffects.remove("wellfed");
+  } else if (auto foodValue = instanceValue("foodValue")) {
     m_foodValue = foodValue.toFloat();
     m_blockingEffects.add("wellfed");
   }
@@ -80,6 +85,10 @@ void ConsumableItem::triggerEffects() {
     auto option = Random::randFrom(options).toArray().transformed(jsonToEphemeralStatusEffect);
     owner()->statusController()->addEphemeralEffects(option);
   }
+
+  // cook: one serving (count 1) is reported to the player's primary status scripts.
+  if (m_cookFood)
+    owner()->statusController()->receiveMessage("cook.eat", true, {descriptor().singular().toJson()});
 
   if (m_foodValue) {
     owner()->statusController()->giveResource("food", *m_foodValue);

@@ -1,0 +1,3 @@
+[
+  [{"op": "replace", "path": "/title", "value": "Barrel Wood"}, {"op": "replace", "path": "/text", "value": "Good booze ages in wood. Most of my recipes want some ^orange;Timber^reset; for the barrel. Bring me 2 pieces of it."}, {"op": "replace", "path": "/completionText", "value": "That'll do. Keep some timber around, you'll be using a lot of it."}, {"op": "add", "path": "/scriptConfig/turnInDescription", "value": "Bring the ^orange;timber^reset; to me at the ^orange;Science Outpost^reset;"}, {"op": "replace", "path": "/scriptConfig/conditions", "value": [{"type": "gatherItem", "itemName": "darkwoodmaterial", "count": 2, "consume": false}]}]
+]

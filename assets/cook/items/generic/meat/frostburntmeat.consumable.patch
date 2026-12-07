@@ -1,0 +1,10 @@
+[
+  // cook (C1): removed old cooking / standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Frostburnt Alien Meat", "icon": "/items/generic/meat/frostburntmeat.png", "directives": "", "tier": 0, "fill": 20, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556", "rottingMultiplier": 1.0}}],
+  [{"op": "test", "path": "/effects", "value": [[{"effect": "heal_tier0"}, {"effect": "meat_cooked"}]]}, {"op": "replace", "path": "/effects", "value": [[{"effect": "meat_cooked"}]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed"]}, {"op": "replace", "path": "/blockingEffects", "value": []}],
+  [{"op": "test", "path": "/learnBlueprintsOnPickup", "value": ["coldmarrowpanini"]}, {"op": "replace", "path": "/learnBlueprintsOnPickup", "value": []}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}]
+]

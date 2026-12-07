@@ -1,0 +1,6 @@
+[
+  // cook (C1): removed old cooking / standard food. doc/cooking-overhaul/content.md section C1
+  // Orchestrator: vanilla items only, so the collection database loads without FU (FU-only standard foods are not listed).
+  {"op": "replace", "path": "/title", "value": "Campfire Cooking"},
+  {"op": "replace", "path": "/collectables", "value": {"bakedpotato": {"order": 1, "item": "bakedpotato"}, "boiledpearlpeas": {"order": 2, "item": "boiledpearlpeas"}, "boiledrice": {"order": 3, "item": "boiledrice"}, "cheese": {"order": 4, "item": "cheese"}, "chocolate": {"order": 5, "item": "chocolate"}, "cookedalienmeat": {"order": 6, "item": "cookedalienmeat"}, "cookedbacon": {"order": 7, "item": "cookedbacon"}, "cookedfish": {"order": 8, "item": "cookedfish"}, "cookedham": {"order": 9, "item": "cookedham"}, "cookedpoultry": {"order": 10, "item": "cookedpoultry"}, "cookedribmeat": {"order": 11, "item": "cookedribmeat"}, "cookedtentacle": {"order": 12, "item": "cookedtentacle"}, "cookedtomato": {"order": 13, "item": "cookedtomato"}, "popcorn": {"order": 14, "item": "popcorn"}, "potatogrids": {"order": 15, "item": "potatogrids"}, "roastedcarrot": {"order": 16, "item": "roastedcarrot"}, "roastedmushrooms": {"order": 17, "item": "roastedmushrooms"}, "toast": {"order": 18, "item": "toast"}}}
+]

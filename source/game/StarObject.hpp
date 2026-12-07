@@ -16,6 +16,7 @@
 #include "StarNetworkedAnimator.hpp"
 #include "StarDamageTypes.hpp"
 #include "StarEntityRendering.hpp"
+#include "StarItemDescriptor.hpp"
 
 namespace Star {
 
@@ -166,6 +167,13 @@ protected:
   virtual Json writeStoredData() const;
 
   void setImageKey(String const& name, String const& value);
+
+  // cook: drop hook for the cooking overhaul (doc/cooking-overhaul/engine.md, E2). Called by
+  // destroy() for every item the object drops (drop pools, break/smash options, its own item).
+  // Return a replacement descriptor, or nothing to keep the drop unchanged (the default).
+  virtual Maybe<ItemDescriptor> cookDropItem(ItemDescriptor const& item) const;
+  // cook: sets an instance parameter (persisted and networked, like Lua object.setConfigParameter).
+  void cookSetParameter(String const& key, Json const& value);
 
   size_t orientationIndex() const;
   virtual void setOrientationIndex(size_t orientationIndex);

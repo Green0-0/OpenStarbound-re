@@ -1,0 +1,8 @@
+[
+  // cook (C1): legacy food -> standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Miracle Ambrosia", "icon": "/items/generic/drinks/ciders/mantizanwine.png", "directives": "", "tier": 0, "fill": 70, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556"}}],
+  [{"op": "test", "path": "/effects", "value": [[{"effect": "energy_100", "duration": 0.1}, {"effect": "heal_1", "duration": 0.1}, {"effect": "booze", "duration": 60}, {"effect": "miracleambrosiacooldown", "duration": 60}]]}, {"op": "replace", "path": "/effects", "value": [[{"effect": "booze", "duration": 60}]]}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": false}]
+]

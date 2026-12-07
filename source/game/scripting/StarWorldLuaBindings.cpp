@@ -31,6 +31,7 @@
 #include "StarUtilityLuaBindings.hpp"
 #include "StarUniverseSettings.hpp"
 #include "StarBiome.hpp"
+#include "StarCookTags.hpp" // cook:
 
 namespace Star {
 namespace LuaBindings {
@@ -307,6 +308,11 @@ namespace LuaBindings {
             return worldParameters->type() == WorldParametersType::TerrestrialWorldParameters;
         }
         return false;
+      });
+
+    // cook: world tag for the cooking overhaul (StarCookTags.hpp), identical on client and server.
+    callbacks.registerCallback("cookWorld", [world]() -> Json {
+        return cookWorldTag(world);
       });
 
     callbacks.registerCallback("biomeBlocksAt", [world](Vec2I position) -> Maybe<List<MaterialId>> {

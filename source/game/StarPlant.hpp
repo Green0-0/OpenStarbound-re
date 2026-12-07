@@ -68,6 +68,10 @@ public:
 
   virtual String description() const override;
 
+  // cook: sets the tree's plant tag (from a tagged sapling). Stored as "cook" in the sapling drop
+  // config, so it persists, reaches dropped saplings and is used for the tree's crop drops.
+  void cookSetTag(Json const& tag);
+
   pair<ByteArray, uint64_t> writeNetState(uint64_t fromVersion = 0, NetCompatibilityRules rules = {}) override;
   void readNetState(ByteArray data, float interpolationTime = 0.0f, NetCompatibilityRules rules = {}) override;
 
@@ -128,6 +132,9 @@ private:
   Json writePiecesToJson() const;
 
   void validatePieces();
+
+  // cook: sapling drop config with a "cook" plant tag added when the tree drops a cookCrop item.
+  Json cookSaplingDropConfig() const;
 
   void setupNetStates();
   void getNetStates();

@@ -1,0 +1,9 @@
+[
+  // cook (C1): legacy food -> standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Corn Cob", "icon": "/items/generic/food/tier1/corncob.png", "directives": "", "tier": 0, "fill": 15, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556", "rottingMultiplier": 1.0}}],
+  [{"op": "test", "path": "/effects", "value": [[{"effect": "maxhealthscalingboostfood", "duration": 135}, {"effect": "plant_food"}]]}, {"op": "replace", "path": "/effects", "value": [[{"effect": "plant_food"}]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed"]}, {"op": "replace", "path": "/blockingEffects", "value": []}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}]
+]

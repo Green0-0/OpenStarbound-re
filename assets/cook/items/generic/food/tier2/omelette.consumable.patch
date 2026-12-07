@@ -1,0 +1,9 @@
+[
+  // cook (C1): legacy food -> standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Omelette", "icon": "/items/generic/food/tier2/omelette.png", "directives": "", "tier": 0, "fill": 45, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556", "rottingMultiplier": 1.0}}],
+  [{"op": "test", "path": "/effects", "value": [[{"effect": "maxhealthscalingboostfood", "duration": 405}, {"effect": "bacon_pancakes_meal"}]]}, {"op": "replace", "path": "/effects", "value": [[{"effect": "bacon_pancakes_meal"}]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed"]}, {"op": "replace", "path": "/blockingEffects", "value": []}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}]
+]

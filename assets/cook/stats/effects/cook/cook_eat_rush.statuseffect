@@ -1,0 +1,11 @@
+{
+  "name" : "cook_eat_rush",
+  // cook: eat_rush (buffs.md 10). Persistent while /scripts/cook/queue.lua holds the
+  // "cookEatRush" category (30 s); the strength is the stat cookEatRushSpeed (fraction),
+  // attack speed comes from the reFood_attackSpeed modifier in the same category.
+  "effectConfig" : {},
+  "defaultDuration" : 30,
+  "scripts" : [ "cook_eat_rush.lua" ],
+  "label" : "Rush",
+  "icon" : "/interface/statuses/haste.png"
+}

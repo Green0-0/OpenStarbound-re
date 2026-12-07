@@ -1,0 +1,90 @@
+{
+ "cacti": {
+  "stems": [
+   "cactus"
+  ],
+  "foliage": []
+ },
+ "alienfruit": {
+  "stems": [],
+  "foliage": [
+   "alienbigleaf",
+   "alienbubble",
+   "aliencircle"
+  ]
+ },
+ "coconut": {
+  "stems": [],
+  "foliage": [
+   "coconut",
+   "cocopalm"
+  ]
+ },
+ "thornfruit": {
+  "stems": [],
+  "foliage": [
+   "weeping"
+  ]
+ },
+ "shroom": {
+  "stems": [
+   "mushroomstalk",
+   "mushroomstalkfu",
+   "mushroomstalkfu2",
+   "stalk"
+  ],
+  "foliage": []
+ },
+ "kelp": {
+  "stems": [
+   "bloodkelp",
+   "kelp",
+   "seaweed",
+   "toxickelp"
+  ],
+  "foliage": []
+ },
+ "banana": {
+  "stems": [],
+  "foliage": [
+   "bananatreeleaf"
+  ]
+ },
+ "tearnut": {
+  "stems": [],
+  "foliage": [
+   "tearnutfoliage"
+  ]
+ },
+ "cherry": {
+  "stems": [],
+  "foliage": [
+   "cherrybloom",
+   "cherrygreen"
+  ]
+ },
+ "peach": {
+  "stems": [],
+  "foliage": [
+   "peach"
+  ]
+ },
+ "redapple": {
+  "stems": [],
+  "foliage": [
+   "apple"
+  ]
+ },
+ "pear": {
+  "stems": [],
+  "foliage": [
+   "pear"
+  ]
+ },
+ "orange": {
+  "stems": [],
+  "foliage": [
+   "orangeleaf"
+  ]
+ }
+}

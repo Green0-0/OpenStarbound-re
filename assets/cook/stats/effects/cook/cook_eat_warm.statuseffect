@@ -1,0 +1,18 @@
+{
+  "name" : "cook_eat_warm",
+  // cook: eat_warm (doc/cooking-overhaul/buffs.md 10): full cold hazard relief for a short time.
+  // biomecoldImmunity blocks vanilla biomecold, ffextremecoldImmunity FU's cold weather effects,
+  // cookHazard_cold is read by the FU hazard effects the cook overhaul patches (1 = full relief).
+  "effectConfig" : {
+    "stats" : [
+      { "stat" : "biomecoldImmunity", "amount" : 1 },
+      { "stat" : "ffextremecoldImmunity", "amount" : 1 },
+      { "stat" : "cookHazard_cold", "amount" : 1 }
+    ],
+    "directives" : "fade=ffb070=0.08"
+  },
+  "defaultDuration" : 60,
+  "scripts" : [ "cook_eat_stats.lua" ],
+  "label" : "Warmed Up",
+  "icon" : "/interface/statuses/warm.png"
+}

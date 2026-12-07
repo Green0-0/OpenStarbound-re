@@ -1,0 +1,8 @@
+[
+  // cook (C3): crop item: cookCrop tag key + crop builder (cookBaseBuilder = the builder it had)
+  [{"op": "add", "path": "/cookCrop", "value": "pear"}, {"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}, {"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildcrop.lua"}],
+  // cook (C1): standard food / blueprint cleanup
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Pear", "icon": "/items/generic/produce/pear.png", "directives": "", "tier": 0, "fill": 5, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#7e8a6a", "rottingMultiplier": 1.0}}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed"]}, {"op": "replace", "path": "/blockingEffects", "value": []}]
+]

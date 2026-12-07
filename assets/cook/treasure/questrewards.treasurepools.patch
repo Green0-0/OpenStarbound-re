@@ -1,0 +1,5 @@
+[
+  [{"op": "test", "path": "/lowValueQuestRewards/0/1/pool"}, {"op": "add", "path": "/lowValueQuestRewards/0/1/pool/-", "value": {"weight": 0.5, "item": "cook_recipe"}}],
+  [{"op": "test", "path": "/mediumValueQuestRewards/0/1/pool"}, {"op": "add", "path": "/mediumValueQuestRewards/0/1/pool/-", "value": {"weight": 0.5, "item": "cook_recipe"}}],
+  [{"op": "test", "path": "/highValueQuestRewards/0/1/pool"}, {"op": "add", "path": "/highValueQuestRewards/0/1/pool/-", "value": {"weight": 0.5, "pool": "cookRecipePair"}}]
+]

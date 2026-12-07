@@ -19,5 +19,20 @@ for d,_,fs in os.walk(base):
             r=sbjson.parse_bytes(open(p,"rb").read())
             v=r[0] if isinstance(r,tuple) else r
             out.append("[%s]=%s,"%(json.dumps(p[len(base):]),lua(v)))
+# cooking overhaul source (assets/cook): its own files, never shadowing an assets/re path
+cook=R+"/assets/cook"
+seen=set(l.split("]=")[0] for l in out[1:])
+for d,_,fs in os.walk(cook):
+    for f in fs:
+        if f.endswith((".config",".retrait",".activeitem",".projectile",".statuseffect")):
+            p=os.path.join(d,f)
+            k=json.dumps(p[len(cook):])
+            if "["+k in seen: continue
+            try:
+                r=sbjson.parse_bytes(open(p,"rb").read())
+                v=r[0] if isinstance(r,tuple) else r
+                out.append("[%s]=%s,"%(k,lua(v)))
+            except Exception as e:
+                print("skip", p, e)
 out.append("}")
 open("assets.lua","w").write("\n".join(out))

@@ -198,6 +198,8 @@ Sets the list of quests that the object will accept turn-in for, or clears them 
 
 Sets the specified override configuration parameter for the object.
 
+The parameter is stored in the object's instance parameters: it is networked to clients (visible to `config.getParameter` and client-side scripts), written to the world on save and restored on load, and kept in the item when the object is broken with `retainObjectParametersInItem`. Used by the cooking overhaul to persist plant tags (`cook`) on farmables.
+
 ---
 
 #### `void` object.setAnimationParameter(`String` key, `Json` value)

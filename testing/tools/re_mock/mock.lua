@@ -6,7 +6,8 @@ local loaded = {}
 function require(path)
   if loaded[path] then return end
   loaded[path] = true
-  local f = io.open(RE .. path) and (RE .. path) or (VAN .. path)
+  local COOK = RE:gsub("/re$", "/cook")
+  local f = io.open(RE .. path) and (RE .. path) or (io.open(COOK .. path) and (COOK .. path)) or (VAN .. path)
   local chunk, err = loadfile(f)
   if not chunk then error(err) end
   chunk()

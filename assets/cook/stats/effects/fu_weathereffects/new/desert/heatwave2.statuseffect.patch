@@ -1,0 +1,12 @@
+[
+  {
+    "op": "add",
+    "path": "/scripts/-",
+    "value": "/scripts/cook/hazardscale.lua"
+  },
+  {
+    "op": "add",
+    "path": "/effectConfig/cookHazard",
+    "value": "heat"
+  }
+]

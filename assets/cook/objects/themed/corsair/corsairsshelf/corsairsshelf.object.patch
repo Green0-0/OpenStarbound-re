@@ -1,0 +1,3 @@
+[
+  [{"op": "test", "path": "/interactData/items"}, {"op": "remove", "path": "/interactData/items", "search": {"item": "agedrum"}}, {"op": "remove", "path": "/interactData/items", "search": {"item": "amberrum"}}, {"op": "remove", "path": "/interactData/items", "search": {"item": "darkrum"}}, {"op": "remove", "path": "/interactData/items", "search": {"item": "whiterum"}}, {"op": "add", "path": "/interactData/items/-", "value": {"item": "bottledwater"}}]
+]

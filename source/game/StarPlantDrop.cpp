@@ -9,6 +9,10 @@
 #include "StarWorld.hpp"
 #include "StarRandom.hpp"
 #include "StarParticleDatabase.hpp"
+#include "StarItemDatabase.hpp"
+#include "StarItem.hpp"
+#include "StarLogging.hpp"
+#include "StarCookTags.hpp"
 
 namespace Star {
 
@@ -177,6 +181,27 @@ RectF PlantDrop::collisionRect() const {
   return shape.boundBox();
 }
 
+// cook: crop drops (item config cookCrop) get the tree's plant tag, carried in the sapling config
+// by Plant::cookSaplingDropConfig. A tag for another crop keeps world and seed, takes the item's
+// crop and drops the resolved variety. Inert when the tree has no tag or the item no cookCrop.
+ItemDescriptor PlantDrop::cookTagDrop(ItemDescriptor const& item) const {
+  auto tag = m_saplingConfig.isType(Json::Type::Object) ? m_saplingConfig.get("cook", {}) : Json();
+  if (!tag.isType(Json::Type::Object))
+    return item;
+  try {
+    auto itemPtr = Root::singleton().itemDatabase()->itemShared(item);
+    auto cookCrop = itemPtr ? itemPtr->instanceValue("cookCrop") : Json();
+    if (!cookCrop.isType(Json::Type::String))
+      return item;
+    if (tag.get("crop", {}) != cookCrop)
+      tag = tag.set("crop", cookCrop).eraseKey("variety");
+    return cookTagItem(item, tag);
+  } catch (StarException const& e) {
+    Logger::warn("cook: failed to tag plant drop '{}': {}", item.name(), outputException(e, false));
+    return item;
+  }
+}
+
 void PlantDrop::update(float dt, uint64_t) {
   m_time -= dt;
 
@@ -231,7 +256,7 @@ void PlantDrop::update(float dt, uint64_t) {
                   ItemDescriptor("sapling", (size_t)drop.getInt("count", 1), m_saplingConfig), position() + pos),originConnection());
             else
               world()->addEntity(ItemDrop::createRandomizedDrop(
-                  {drop.getString("item"), (size_t)drop.getInt("count", 1)}, position() + pos),originConnection());
+                  cookTagDrop({drop.getString("item"), (size_t)drop.getInt("count", 1)}), position() + pos),originConnection());
           }
         }
       }

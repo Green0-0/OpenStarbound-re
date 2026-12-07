@@ -9,6 +9,7 @@
 #include "StarTreasure.hpp"
 #include "StarItemDrop.hpp"
 #include "StarItemDescriptor.hpp"
+#include "StarItem.hpp"
 #include "StarObjectDatabase.hpp"
 #include "StarMixer.hpp"
 #include "StarEntityRendering.hpp"
@@ -441,8 +442,18 @@ void Object::render(RenderCallback* renderCallback) {
   if (m_networkedAnimator->constParts().size() > 0) {
     renderCallback->addDrawables(m_networkedAnimator->drawables(position() + m_animationPosition + damageShake()), renderLayer());
   } else {
-    if (m_orientationIndex != NPos)
-      renderCallback->addDrawables(orientationDrawables(m_orientationIndex), renderLayer(), position());
+    if (m_orientationIndex != NPos) {
+      auto drawables = orientationDrawables(m_orientationIndex);
+      // cook: object.setProcessingDirectives (networked through the animator) also applies to
+      // plain orientation images, so scripted recolours (farmable varieties) show. Empty = no-op.
+      if (auto const& directives = m_networkedAnimator->processingDirectives()) {
+        for (auto& drawable : drawables) {
+          if (drawable.isImage())
+            drawable.imagePart().addDirectives(directives);
+        }
+      }
+      renderCallback->addDrawables(std::move(drawables), renderLayer(), position());
+    }
   }
 
   for (auto drawablePair : m_scriptedAnimator.drawables())
@@ -492,28 +503,41 @@ void Object::destroy(RenderCallback* renderCallback) {
   if (isMaster()) {
     m_scriptComponent.invoke("die", m_health.get() <= 0);
 
+    // cook: every drop passes through cookDropItem (inert by default, see FarmableObject).
+    auto spawnDrop = [this](auto const& drop) {
+      Maybe<ItemDescriptor> tagged;
+      if constexpr (std::is_same_v<std::decay_t<decltype(drop)>, ItemDescriptor>)
+        tagged = cookDropItem(drop);
+      else
+        tagged = cookDropItem(itemSafeDescriptor(drop));
+      if (tagged)
+        world()->addEntity(ItemDrop::createRandomizedDrop(*tagged, position()), originConnection());
+      else
+        world()->addEntity(ItemDrop::createRandomizedDrop(drop, position()), originConnection());
+    };
+
     try {
       if (doSmash) {
         auto smashDropPool = configValue("smashDropPool", "").toString();
         if (!smashDropPool.empty()) {
           for (auto const& treasureItem : Root::singleton().treasureDatabase()->createTreasure(smashDropPool, world()->threatLevel()))
-            world()->addEntity(ItemDrop::createRandomizedDrop(treasureItem, position()),originConnection());
+            spawnDrop(treasureItem);
         } else if (!m_config->smashDropOptions.empty()) {
           List<ItemDescriptor> drops;
           auto dropOption = Random::randFrom(m_config->smashDropOptions);
           for (auto o : dropOption)
-            world()->addEntity(ItemDrop::createRandomizedDrop(o, position()),originConnection());
+            spawnDrop(o);
         }
       } else {
         auto breakDropPool = configValue("breakDropPool", "").toString();
         if (!breakDropPool.empty()) {
           for (auto const& treasureItem : Root::singleton().treasureDatabase()->createTreasure(breakDropPool, world()->threatLevel()))
-            world()->addEntity(ItemDrop::createRandomizedDrop(treasureItem, position()),originConnection());
+            spawnDrop(treasureItem);
         } else if (!m_config->breakDropOptions.empty()) {
           List<ItemDescriptor> drops;
           auto dropOption = Random::randFrom(m_config->breakDropOptions);
           for (auto o : dropOption)
-            world()->addEntity(ItemDrop::createRandomizedDrop(o, position()),originConnection());
+            spawnDrop(o);
         } else if (m_config->hasObjectItem) {
           ItemDescriptor objectItem(m_config->name, 1);
           if (configValue("retainObjectParametersInItem", m_config->retainObjectParametersInItem).optBool().value()) {
@@ -522,7 +546,7 @@ void Object::destroy(RenderCallback* renderCallback) {
             parameters["scriptStorage"] = m_scriptComponent.getScriptStorage();
             objectItem = objectItem.applyParameters(parameters);
           }
-          world()->addEntity(ItemDrop::createRandomizedDrop(objectItem, position()),originConnection());
+          spawnDrop(objectItem);
         }
       }
     } catch (StarException const& e) {
@@ -682,6 +706,14 @@ Vec2F Object::questIndicatorPosition() const {
 
 Maybe<ChainableJsonMessageResponse> Object::receiveMessage(ConnectionId sendingConnection, String const& message, JsonArray const& args) {
   return m_scriptComponent.handleMessage(message, sendingConnection == world()->connection(), args);
+}
+
+Maybe<ItemDescriptor> Object::cookDropItem(ItemDescriptor const&) const {
+  return {};
+}
+
+void Object::cookSetParameter(String const& key, Json const& value) {
+  m_parameters.set(key, value);
 }
 
 Json Object::configValue(String const& name, Json const& def) const {

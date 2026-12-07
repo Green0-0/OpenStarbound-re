@@ -1,0 +1,6 @@
+[
+  {"op" : "move", "from" : "/smashDropOptions", "path" : "/cookSmashDropOptions"},
+  {"op" : "add", "path" : "/scripts", "value" : ["/scripts/cook/smashmeat.lua"]},
+  {"op" : "add", "path" : "/scriptDelta", "value" : 0},
+  {"op" : "add", "path" : "/cookSource", "value" : {"monster" : "heckbush"}}
+]

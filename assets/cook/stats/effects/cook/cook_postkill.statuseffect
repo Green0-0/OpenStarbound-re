@@ -1,0 +1,11 @@
+{
+  "name" : "cook_postkill",
+  // cook: mob_postkill (buffs.md 6). Applied for 3 s by the cook_food weapon trait
+  // (/scripts/cook/foodweapon.lua) on every kill; the strength (fraction) is the status
+  // property cookPostKillSpeed written just before. Re-applying refreshes the duration.
+  "effectConfig" : {},
+  "defaultDuration" : 3,
+  "scripts" : [ "cook_postkill.lua" ],
+  "label" : "Bloodrush",
+  "icon" : "/interface/statuses/haste.png"
+}

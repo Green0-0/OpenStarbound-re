@@ -314,7 +314,7 @@ bool PlayerInventory::consumeItems(ItemDescriptor const& descriptor, bool exactM
 
   Map<String, uint64_t> consumeFromItemBags;
   for (auto pair : m_bags)
-    consumeFromItemBags[pair.first] = pair.second->available(one);
+    consumeFromItemBags[pair.first] = pair.second->available(one, exactMatch); // cook: honour exactMatch (planet varieties share item names)
 
   uint64_t consumeFromEquipment = 0;
   for (auto const& p : m_equipment) {

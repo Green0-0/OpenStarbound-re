@@ -1,4 +1,5 @@
 #include "StarItemDrop.hpp"
+#include "StarCookTags.hpp" // cook:
 #include "StarRandom.hpp"
 #include "StarAssets.hpp"
 #include "StarRoot.hpp"
@@ -165,6 +166,12 @@ void ItemDrop::init(World* world, EntityId entityId, EntityMode mode, Connection
 
   m_movementController.init(world);
   if (isMaster()) {
+    // cook: recipe cards entering the world as drops are stamped with their world of origin.
+    if (cookNeedsOrigin(m_item)) {
+      m_item = cookStampOrigin(m_item, world);
+      m_itemDescriptor.set(m_item->descriptor());
+    }
+
     auto scripts = configValue("scripts").optArray().apply(jsonToStringList);
     if (scripts && !(*scripts).empty()) {
       m_scriptComponent.setScripts(*scripts);

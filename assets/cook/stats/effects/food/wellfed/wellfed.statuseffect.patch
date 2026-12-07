@@ -1,0 +1,7 @@
+[
+  // cook (C1): vanilla wellfed.lua pins the food resource to 100% for its whole duration, which would fight the
+  // cook food queue (/scripts/cook/queue.lua treats food rising from a non-cook source as a "plain" entry and
+  // would push the oldest buffs out every tick). Cook food never applies wellfed (engine skips it), but legacy
+  // foods and FU madness events still do. cook_wellfed.lua keeps the healing and the radio message only.
+  {"op" : "replace", "path" : "/scripts", "value" : ["cook_wellfed.lua"]}
+]

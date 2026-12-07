@@ -1,0 +1,3 @@
+[
+  [{"op": "test", "path": "/madnessBrainHarvestingBeer/0/1/pool"}, {"op": "replace", "path": "/madnessBrainHarvestingBeer/0/1/pool", "search": {"weight": 1, "item": {"name": "beer", "count": 1, "parameters": {"price": 0}}}, "value": {"weight": 1, "item": {"name": "bottledwater", "count": 1, "parameters": {"price": 0}}}}]
+]

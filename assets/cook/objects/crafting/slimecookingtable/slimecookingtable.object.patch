@@ -1,0 +1,17 @@
+// cook (K1): open the kitchen pane (/interface/cook/kitchen.config) instead of the vanilla crafting window.
+[
+  {
+    "op": "add",
+    "path": "/interactAction",
+    "value": "ScriptPane"
+  },
+  {
+    "op": "add",
+    "path": "/interactData",
+    "value": {
+      "baseConfig": "/interface/cook/kitchen.config",
+      "station": "kitchen",
+      "title": "Slime Cooking Table"
+    }
+  }
+]

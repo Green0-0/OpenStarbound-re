@@ -9,6 +9,11 @@
 #include "StarImage.hpp"
 #include "StarEntityRendering.hpp"
 #include "StarParticleDatabase.hpp"
+#include "StarItemDatabase.hpp"
+#include "StarItem.hpp"
+#include "StarXXHash.hpp"
+#include "StarCookTags.hpp"
+#include "StarLogging.hpp"
 
 namespace Star {
 
@@ -1023,6 +1028,8 @@ void Plant::breakAtPosition(Vec2I const& position, Vec2F const& sourcePosition) 
     segments[piece.segmentIdx].append(piece);
   }
   reverse(segmentOrder);
+  // cook: PlantDrop tags crop drops (and saplings) with the "cook" entry of this config.
+  Json cookSaplingDropConfig = this->cookSaplingDropConfig();
   float random = Random::randf(-0.3f, 0.3f);
   auto fallVector = (worldSpaceBreakPoint - sourcePosition).normalized();
   bool first = true;
@@ -1035,7 +1042,7 @@ void Plant::breakAtPosition(Vec2I const& position, Vec2F const& sourcePosition) 
         m_ceiling,
         m_stemDropConfig,
         m_foliageDropConfig,
-        m_saplingDropConfig,
+        cookSaplingDropConfig, // cook: was m_saplingDropConfig
         first,
         random),originConnection());
     first = false;
@@ -1044,6 +1051,55 @@ void Plant::breakAtPosition(Vec2I const& position, Vec2F const& sourcePosition) 
   m_piecesScanned = false;
 
   validatePieces();
+}
+
+void Plant::cookSetTag(Json const& tag) {
+  if (tag.isType(Json::Type::Object))
+    m_saplingDropConfig = m_saplingDropConfig.set("cook", tag);
+}
+
+Json Plant::cookSaplingDropConfig() const {
+  if (!m_saplingDropConfig.isType(Json::Type::Object) || m_saplingDropConfig.contains("cook"))
+    return m_saplingDropConfig;
+
+  // The tree's crop: the first item in its stem or foliage drops whose config has cookCrop.
+  Maybe<String> crop;
+  try {
+    auto itemDatabase = Root::singleton().itemDatabase();
+    for (auto const& dropConfig : {m_stemDropConfig, m_foliageDropConfig}) {
+      for (auto const& option : dropConfig.getArray("drops", {})) {
+        for (auto const& drop : option.iterateArray()) {
+          String name = drop.getString("item", "");
+          if (name.empty() || name == "sapling" || !itemDatabase->hasItem(name))
+            continue;
+          if (auto item = itemDatabase->itemShared(ItemDescriptor(name, 1))) {
+            auto cookCrop = item->instanceValue("cookCrop");
+            if (cookCrop.isType(Json::Type::String)) {
+              crop = cookCrop.toString();
+              break;
+            }
+          }
+        }
+        if (crop) break;
+      }
+      if (crop) break;
+    }
+  } catch (StarException const& e) {
+    Logger::warn("cook: failed to scan tree drops: {}", outputException(e, false));
+  }
+  if (!crop)
+    return m_saplingDropConfig;
+
+  // Stable across runs and platforms: xxHash64 of "<x>:<y>:<stem>:<foliage>", 31 bits.
+  Vec2I pos = tilePosition();
+  uint64_t seed = xxHash64(strf("{}:{}:{}:{}", pos[0], pos[1],
+      m_saplingDropConfig.getString("stemName", ""), m_saplingDropConfig.getString("foliageName", ""))) & 0x7fffffff;
+  return m_saplingDropConfig.set("cook", JsonObject{
+      {"kind", "plant"},
+      {"crop", *crop},
+      {"world", cookWorldTag(world())},
+      {"seed", seed}
+    });
 }
 
 Vec2I Plant::baseDamagePosition(List<Vec2I> const& positions) const {

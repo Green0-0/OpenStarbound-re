@@ -1,0 +1,16 @@
+{
+  "name" : "cook_eat_cool",
+  // cook: eat_cool (doc/cooking-overhaul/buffs.md 10): full heat hazard relief for a short time.
+  "effectConfig" : {
+    "stats" : [
+      { "stat" : "biomeheatImmunity", "amount" : 1 },
+      { "stat" : "ffextremeheatImmunity", "amount" : 1 },
+      { "stat" : "cookHazard_heat", "amount" : 1 }
+    ],
+    "directives" : "fade=a0e0ff=0.08"
+  },
+  "defaultDuration" : 60,
+  "scripts" : [ "cook_eat_stats.lua" ],
+  "label" : "Cooled Down",
+  "icon" : "/interface/statuses/ice.png"
+}

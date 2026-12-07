@@ -1,0 +1,19 @@
+{
+  // uti_sense (Prospector): a harmless light marker spawned on ore tiles by
+  // /scripts/cook/bodyhooks.lua every 10 s. No damage, no collision, lives 3 s.
+  "projectileName" : "cook_sensemarker",
+  "image" : "/projectiles/invisibleprojectile/invisibleprojectile.png",
+  "frameNumber" : 1,
+  "animationCycle" : 1,
+  "speed" : 0,
+  "timeToLive" : 3,
+  "power" : 0,
+  "damageKind" : "hidden",
+  "damageType" : "NoDamage",
+  "onlyHitTerrain" : true,
+  "piercing" : true,
+  "pointLight" : true,
+  "lightColor" : [ 120, 200, 255 ],
+  "physics" : "default",
+  "movementSettings" : { "collisionEnabled" : false, "gravityEnabled" : false }
+}

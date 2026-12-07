@@ -46,5 +46,28 @@
       ],
       "musicTrack": "/music/i-was-the-sun.ogg"
     }
+  },
+  {
+    "op": "add",
+    "path": "/sandbox_cooking",
+    "value": {
+      "primaryDungeon": "sandbox_cooking",
+      "threatLevel": 4,
+      "gravity": 80,
+      "worldSize": [
+        1000,
+        600
+      ],
+      "dungeonBaseHeight": 330,
+      "dungeonSurfaceHeight": 300,
+      "ambientLightLevel": [
+        200,
+        200,
+        200
+      ],
+      "biome": "forest",
+      "environmentStatusEffects": [],
+      "musicTrack": "/music/i-was-the-sun.ogg"
+    }
   }
 ]

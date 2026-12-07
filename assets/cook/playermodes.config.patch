@@ -1,0 +1,5 @@
+[
+  // cook (C1): casual mode keeps hunger ON (owner decision 2026-12-07): the food gauge carries the food buffs,
+  // so without hunger there would be no buffs. FU's own playermodes patch does not touch casual.
+  {"op" : "replace", "path" : "/casual/hunger", "value" : true}
+]

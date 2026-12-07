@@ -1,0 +1,4 @@
+[
+  {"op" : "add", "path" : "/scripts/-", "value" : "/scripts/cook/objectsource.lua"},
+  {"op" : "add", "path" : "/cookSource", "value" : {"monster" : "corpse"}}
+]

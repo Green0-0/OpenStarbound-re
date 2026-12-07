@@ -1,0 +1,4 @@
+[
+  { "op" : "add", "path" : "/primaryScriptSources/-", "value" : "/scripts/cook/queue.lua" },
+  { "op" : "add", "path" : "/primaryScriptSources/-", "value" : "/scripts/cook/bodyhooks.lua" }
+]

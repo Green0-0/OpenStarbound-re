@@ -1,0 +1,12 @@
+{
+  "name" : "cook_eat_drunk",
+  // cook: eat_drunk (buffs.md 10): visuals only (FU booze look: tint, "Intoxicated" text, blur
+  // particles through FU's fu_specialAnimator when FU is loaded). No movement penalty.
+  "blockingStat" : "boozeImmunity",
+  "effectConfig" : { "directives" : "fade=edcd5c=0.2" },
+  "defaultDuration" : 30,
+  "scripts" : [ "cook_eat_drunk.lua" ],
+  "animationConfig" : "cook_eat_drunk.animation",
+  "label" : "Tipsy",
+  "icon" : "/interface/statuses/brain.png"
+}

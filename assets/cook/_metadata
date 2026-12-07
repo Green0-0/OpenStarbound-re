@@ -1,0 +1,10 @@
+{
+  "name" : "re_cooking",
+  "friendlyName" : "OpenStarbound-re cooking and agriculture overhaul",
+  "description" : "Food buff queue, planet crop varieties, abstract recipes. See doc/cooking-overhaul/DESIGN.md.",
+  "author" : "OpenStarbound-re",
+  "version" : "0.1",
+  "priority" : 600,
+  "requires" : ["base"],
+  "includes" : ["opensb_base", "re_overhaul", "FrackinUniverse"]
+}

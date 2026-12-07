@@ -1,0 +1,3 @@
+[
+  [{"op": "replace", "path": "/title", "value": "Brewing III"}, {"op": "replace", "path": "/text", "value": "Gather what the Wart Wine needs: 2 ^orange;Grapes^reset;, 2 ^orange;Wartweed^reset; and some ^orange;Sugar^reset;. Any fruit or vegetable will do in the brew itself, but let's stick to tradition."}, {"op": "replace", "path": "/completionText", "value": "Nice. Now we have everything we need to make a delicious wart wine."}, {"op": "replace", "path": "/scriptConfig/conditions", "value": [{"type": "gatherItem", "itemName": "grapes", "count": 2, "consume": false}, {"type": "gatherItem", "itemName": "wartweed", "count": 2, "consume": false}, {"type": "gatherItem", "itemName": "sugar", "count": 1, "consume": false}]}]
+]

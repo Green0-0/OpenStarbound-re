@@ -18,6 +18,7 @@ STAR_CLASS(TeamInvitation);
 STAR_CLASS(TeamMemberMenu);
 STAR_CLASS(TeamBar);
 STAR_CLASS(PortraitWidget);
+STAR_CLASS(CookGaugePane);
 
 class TeamInvite : public BaseScriptPane {
 public:
@@ -88,11 +89,17 @@ public:
   void invitePlayer(String const& playerName);
   void acceptInvitation(Uuid const& inviterUuid);
 
+  // cook: also display / dismiss the cook gauge pane
+  void displayed() override;
+  void dismissed() override;
+
 protected:
   virtual void update(float dt) override;
 
 private:
   void updatePlayerResources();
+  // cook: draws the food queue (status property "cookQueue") over the food bar; false = plain bar
+  bool updateCookGauge(PlayerPtr const& player, bool flash);
 
   void inviteButton();
 
@@ -122,6 +129,9 @@ private:
   Color m_energyBarRegenMixColor;
   Color m_energyBarUnusableColor;
   PortraitWidgetPtr m_portrait;
+
+  // cook: the segmented hunger gauge (/interface/cook/gauge.config); null when that config is absent
+  CookGaugePanePtr m_cookGauge;
 
   friend class TeamMemberMenu;
   friend class TeamInvitation;

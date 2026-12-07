@@ -1,0 +1,9 @@
+[
+  // cook (C1): legacy food -> standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Eldurkey", "icon": "/items/generic/food/eldurkey.png", "directives": "", "tier": 0, "fill": 65, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556", "rottingMultiplier": 1}}],
+  [{"op": "test", "path": "/effects", "value": [["madnessgain3", "meatc_plant_meal", {"effect": "maxenergyscalingboostfood", "duration": 180, "energyModifier": 1.15}, {"effect": "maxhealthscalingboostfood", "duration": 180, "healthModifier": 1.2}, {"effect": "insanity", "duration": 300}]]}, {"op": "replace", "path": "/effects", "value": [["madnessgain3", "meatc_plant_meal", {"effect": "insanity", "duration": 300}]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed"]}, {"op": "replace", "path": "/blockingEffects", "value": []}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}]
+]

@@ -204,3 +204,23 @@ If a client lacks `"Container"`, they cannot use containers.
 If a client lacks `"Interact"`, they cannot interact with nor send entity messages to server master entities that do not also lack `"Interact"` permissions.
 
 These permissions affect both client master entities and server master entities spawned by this client.
+
+---
+
+#### `Json` world.cookWorld()
+
+Returns the cooking-overhaul world tag of the current world (`doc/cooking-overhaul/DESIGN.md` section 2), available on both client and server with identical results:
+
+```lua
+{
+  id = "CelestialWorld:12:-3:44:5:2", -- world id string ("" when unknown); celestial ids are built from the world template
+  type = "forest",                    -- same as world.type() ("unknown" without world parameters)
+  biome = "forest",                   -- primary surface biome (terrestrial), asteroid biome, or floating dungeon biome; "" otherwise
+  threat = 3.4,                       -- world threat level
+  tier = 3,                           -- clamp(round(threat), 1, 7)
+  name = "Foo III b",                 -- celestial planet name (may contain colour codes), "" for non-celestial worlds
+  celestial = true                    -- whether the world has celestial parameters
+}
+```
+
+For non-celestial worlds (ships, instances) the client takes the id from the universe client's current player world; headless client sub-worlds return `""`.

@@ -1,0 +1,10 @@
+{
+  // Test-only status effect (sbtest cooking weapon scenarios). Lets a sim scenario set the
+  // player's food state directly, without the queue: status property cookTotals and the
+  // reFood_* bridge stats (as this effect's own stat modifiers). See cookweaponprobe.lua.
+  "name" : "sbtest_cookweaponprobe",
+  "effectConfig" : {},
+  "defaultDuration" : 100000,
+  "scripts" : [ "cookweaponprobe.lua" ],
+  "scriptDelta" : 1
+}

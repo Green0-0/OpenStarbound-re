@@ -27,6 +27,8 @@ private:
 
   StringSet m_blockingEffects;
   Maybe<float> m_foodValue;
+  // cook: true when instanceValue("cookFood") is set (cooking overhaul food, DESIGN 7.2)
+  bool m_cookFood;
   StringSet m_emitters;
   String m_emote;
   bool m_consuming;

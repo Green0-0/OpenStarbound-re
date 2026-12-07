@@ -1,0 +1,9 @@
+[
+  // cook (C1): legacy food -> standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Fiery Candy", "icon": "/items/generic/food/fierycandy.png", "directives": "", "tier": 0, "fill": 10, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556", "rottingMultiplier": 0.05}}],
+  [{"op": "test", "path": "/effects", "value": [[{"effect": "maxenergyscalingboostfood", "duration": 30, "energyModifier": 1.1}, {"effect": "runboost15", "duration": 30}, {"effect": "sugar_food"}]]}, {"op": "replace", "path": "/effects", "value": [[{"effect": "sugar_food"}]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed"]}, {"op": "replace", "path": "/blockingEffects", "value": []}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}]
+]

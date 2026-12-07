@@ -1,0 +1,4 @@
+[
+  // cook (C3): grower keeps plant tags on produce and scales growth by variety growthMult
+  [{"op": "test", "path": "/scripts"}, {"op": "add", "path": "/scripts/-", "value": "/scripts/cook/traywrap.lua"}]
+]

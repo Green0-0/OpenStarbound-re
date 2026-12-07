@@ -10,6 +10,7 @@
 #include "StarParticleManager.hpp"
 #include "StarWorldImpl.hpp"
 #include "StarPlayer.hpp"
+#include "StarStatusController.hpp" // cook
 #include "StarPlayerLog.hpp"
 #include "StarAggressiveEntity.hpp"
 #include "StarPhysicsEntity.hpp"
@@ -179,6 +180,11 @@ bool WorldClient::isHeadless() const {
 
 ClientSubWorldId WorldClient::subWorldId() const {
   return m_subWorldId;
+}
+
+// cook: see StarCookTags.cpp
+UniverseClient* WorldClient::universeClient() const {
+  return m_universe;
 }
 
 bool WorldClient::inSpace() const {
@@ -586,6 +592,12 @@ void WorldClient::render(WorldRenderData& renderData, unsigned bufferTiles) {
       m_pendingLights = std::move(renderLightSources);
       m_pendingParticleLights = m_particles->lightSources();
       m_pendingLightRange = window.padded(1);
+      // cook: night vision strength (0..0.5) and centre, from the local player's status stat.
+      m_pendingCookNightVision = 0.0f;
+      if (m_mainPlayer && m_mainPlayer->inWorld()) {
+        m_pendingCookNightVision = clamp(m_mainPlayer->statusController()->stat("cookNightVision"), 0.0f, 0.5f);
+        m_pendingCookNightVisionPos = m_mainPlayer->position();
+      }
       m_pendingLightReady = true;
     } //Kae: Padded by one to fix light spread issues at the edges of the frame.
 
@@ -1987,6 +1999,8 @@ void WorldClient::lightingCalc() {
   RectI lightRange = m_pendingLightRange;
   List<LightSource> lights = std::move(m_pendingLights);
   List<std::pair<Vec2F, Vec3F>> particleLights = std::move(m_pendingParticleLights);
+  float cookNightVision = m_pendingCookNightVision; // cook
+  Vec2F cookNightVisionPos = m_pendingCookNightVisionPos;
   auto& root = Root::singleton();
   auto configuration = root.configuration();
   bool newLighting = configuration->get("newLighting").optBool().value(true);
@@ -2029,6 +2043,29 @@ void WorldClient::lightingCalc() {
   }
 
   m_lightingCalculator.calculate(m_pendingLightMap);
+
+  // cook: night vision raises the minimum light level around the local player: full strength
+  // within 6 blocks, fading to 0 at 12. Touches at most 25x25 cells of the light map.
+  if (cookNightVision > 0 && !m_pendingLightMap.empty()) {
+    float const radius = 12.0f;
+    Vec2I lightMin = lightRange.min();
+    Vec2I centre = Vec2I::floor(cookNightVisionPos);
+    for (int dx = -(int)radius; dx <= (int)radius; ++dx) {
+      for (int dy = -(int)radius; dy <= (int)radius; ++dy) {
+        float dist = Vec2F((float)dx, (float)dy).magnitude();
+        if (dist > radius)
+          continue;
+        int x = m_geometry.pdiff(centre[0] + dx, lightMin[0]);
+        int y = centre[1] + dy - lightMin[1];
+        if (x < 0 || y < 0 || x >= (int)m_pendingLightMap.width() || y >= (int)m_pendingLightMap.height())
+          continue;
+        float level = cookNightVision * clamp((radius - dist) / (radius * 0.5f), 0.0f, 1.0f);
+        Vec3F light = m_pendingLightMap.get(x, y);
+        m_pendingLightMap.set(x, y, Vec3F(max(light[0], level), max(light[1], level), max(light[2], level)));
+      }
+    }
+  }
+
   {
     MutexLocker mapLocker(m_lightMapMutex);
     m_lightMinPosition = lightRange.min();

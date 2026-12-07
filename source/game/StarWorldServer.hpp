@@ -236,6 +236,9 @@ public:
   void modifyLiquid(Vec2I const& pos, LiquidId liquid, float quantity, bool additive = false);
   void setLiquid(Vec2I const& pos, LiquidId liquid, float level, float pressure);
   List<ItemDescriptor> destroyBlock(TileLayer layer, Vec2I const& pos, bool genItems, bool destroyModFirst, bool updateNeighbors = true);
+  // cook: ore luck for player-broken tiles (see StarWorldServer.cpp).
+  void cookRecordOreLuck(Vec2I const& pos, Maybe<EntityId> sourceEntity);
+  ItemDescriptor cookOreLuckDrop(Vec2I const& pos, ItemDescriptor const& drop, ItemDescriptor const& oreDrop);
   void removeEntity(EntityId entityId, bool andDie);
 
   void updateTileEntityTiles(TileEntityPtr const& object, bool removing = false, bool checkBreaks = true);
@@ -414,6 +417,8 @@ private:
   Json m_fidelityConfig;
 
   HashSet<Vec2I> m_damagedBlocks;
+  // cook: cookOreLuck of the player that broke a tile, until its drops are made.
+  HashMap<Vec2I, float> m_cookOreLuck;
   DamageManagerPtr m_damageManager;
   WireProcessorPtr m_wireProcessor;
   LuaRootPtr m_luaRoot;

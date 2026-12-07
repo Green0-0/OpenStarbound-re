@@ -1,0 +1,4 @@
+[
+  // cook (C3): food crop seeds are planet varieties found in the wild: their seed/produce unlocks are removed
+  [{"op": "test", "path": "/researchTree/frackinuniversemadness/genes2/unlocks", "value": ["madnesspteropod", "cell_viral", "glarestalkseed", "plasmangoseed", "phasefruitseed", "shadowrootseed", "tyvokkseed", "violirootseed", "madnessratthing", "madnessbunnythingmeat", "solusberryseed", "fflagoonchest", "fflagoonlegs", "fflagoonhead", "madnesseyejelly", "madnesseyeslime", "madnessjuvenilepoptop", "elderscrolldeskmetal"]}, {"op": "replace", "path": "/researchTree/frackinuniversemadness/genes2/unlocks", "value": ["madnesspteropod", "cell_viral", "glarestalkseed", "shadowrootseed", "tyvokkseed", "madnessratthing", "madnessbunnythingmeat", "fflagoonchest", "fflagoonlegs", "fflagoonhead", "madnesseyejelly", "madnesseyeslime", "madnessjuvenilepoptop", "elderscrolldeskmetal"]}]
+]

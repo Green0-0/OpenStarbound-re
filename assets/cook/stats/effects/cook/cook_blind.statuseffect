@@ -1,0 +1,9 @@
+{
+  "name" : "cook_blind",
+  // cook: proc_blind (buffs.md 2.4, "enemy attacks miss 30% for 3 s"). Modelled as its
+  // expected value: the entity deals 30% less damage (powerMultiplier x0.7) for 3 s.
+  // Applied by /scripts/cook/foodweapon.target.lua, never on bosses.
+  "effectConfig" : { "multiplier" : 0.7, "directives" : "fade=202020=0.35" },
+  "defaultDuration" : 3,
+  "scripts" : [ "cook_blind.lua" ]
+}

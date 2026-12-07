@@ -1,0 +1,3 @@
+[
+  [{"op": "replace", "path": "/text", "value": "I's not able ter *hic* do much ter help. Make ^green;mead^reset;. Hard work. You'll need shome ^orange;Pure Honey^reset;, a ^orange;Gold Honeycomb^reset;, caramel and fruit, all in the ^green;distiller^reset;. Bring some for me to *hic* taste when you're done!"}, {"op": "replace", "path": "/scriptConfig/conditions", "value": [{"type": "gatherItem", "itemName": "cook_food", "count": 1, "consume": false, "description": "Distill Taelon Mead: <current> / <required>"}]}]
+]

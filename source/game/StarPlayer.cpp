@@ -514,6 +514,21 @@ float Player::powerMultiplier() const {
   return m_statusController->stat("powerMultiplier");
 }
 
+// cook: dying loses all food buffs (cooking overhaul, doc/cooking-overhaul/DESIGN.md 7.2).
+// Clears the queue and totals status properties and drops the cook persistent effects, then tells the
+// status scripts (queue.lua) so they drop any cached copy of the queue. The food resource itself is left
+// to the normal revive reset (full gauge): queue.lua turns that refill into a plain, buff-less entry, so
+// the player respawns fed but without buffs (owner decision 2026-12-07: no respawning while starving).
+// Inert without the cook assets: the properties are absent and the effects/message are skipped.
+static void cookClearFood(StatusController* statusController) {
+  statusController->setStatusProperty("cookQueue", Json());
+  statusController->setStatusProperty("cookTotals", Json());
+  if (!Root::singleton().assets()->assetExists("/scripts/cook/queue.lua"))
+    return;
+  statusController->clearPersistentEffects("cookFood");
+  statusController->receiveMessage("cook.reset", true, {});
+}
+
 bool Player::isDead() const {
   return !m_statusController->resourcePositive("health");
 }
@@ -624,6 +639,7 @@ void Player::destroy(RenderCallback* renderCallback) {
 
   if (isMaster()) {
     m_log->addDeathCount(1);
+    cookClearFood(m_statusController.get()); // cook:
 
     if (!world()->disableDeathDrops()) {
       if (auto dropString = modeConfig().deathDropItemTypes.maybeLeft()) {
@@ -733,6 +749,7 @@ void Player::revive(Vec2F const& footPosition) {
   m_statusController->setPersistentEffects("armor", m_armor->statusEffects());
   m_statusController->setPersistentEffects("tools", m_tools->statusEffects());
   m_statusController->resetAllResources();
+  cookClearFood(m_statusController.get()); // cook: after the reset; the refilled food becomes a plain entry
 
   m_statusController->clearEphemeralEffects();
 

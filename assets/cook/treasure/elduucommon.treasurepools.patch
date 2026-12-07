@@ -1,0 +1,4 @@
+[
+  [{"op": "test", "path": "/elduuhealingItem/0/1/pool"}, {"op": "replace", "path": "/elduuhealingItem/0/1/pool", "search": {"weight": 0.4, "item": ["kahla", 2]}, "value": {"weight": 0.4, "item": ["bandage", 2]}}],
+  [{"op": "test", "path": "/elduuhealingItem/1/1/pool"}, {"op": "replace", "path": "/elduuhealingItem/1/1/pool", "search": {"weight": 0.35, "item": ["kahla", 2]}, "value": {"weight": 0.35, "item": ["bandage", 2]}}, {"op": "replace", "path": "/elduuhealingItem/1/1/pool", "search": {"weight": 0.1, "item": ["kahla", 2]}, "value": {"weight": 0.1, "item": ["bandage", 2]}}]
+]

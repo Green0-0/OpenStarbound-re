@@ -1,0 +1,3 @@
+[
+  [{"op": "replace", "path": "/scriptConfig/giveBlueprints", "value": []}, {"op": "replace", "path": "/rewards", "value": [[["cook_recipe", 1, {"recipe": "cook_soulleafspritz"}]]]}]
+]

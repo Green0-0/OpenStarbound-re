@@ -1,0 +1,9 @@
+[
+  // cook (C1): legacy food -> standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Garflipp", "icon": "/items/generic/food/garflipp.png", "directives": "", "tier": 0, "fill": 6, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556", "rottingMultiplier": 2}}],
+  [{"op": "test", "path": "/effects", "value": [["madnessloss", {"effect": "maxhealthscalingboostfood", "duration": 60, "healthModifier": 1.02}]]}, {"op": "replace", "path": "/effects", "value": [["madnessloss"]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed", "maxhealthscalingboostfood"]}, {"op": "replace", "path": "/blockingEffects", "value": ["maxhealthscalingboostfood"]}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}]
+]

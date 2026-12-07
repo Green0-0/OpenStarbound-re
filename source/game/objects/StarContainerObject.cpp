@@ -1,4 +1,5 @@
 #include "StarContainerObject.hpp"
+#include "StarCookTags.hpp" // cook:
 #include "StarRoot.hpp"
 #include "StarAssets.hpp"
 #include "StarLexicalCast.hpp"
@@ -59,6 +60,7 @@ void ContainerObject::init(World* world, EntityId entityId, EntityMode mode, Con
         String treasurePool = Random::randValueFrom(configValue("treasurePools").toArray()).toString();
         Root::singleton().treasureDatabase()->fillWithTreasure(m_items, treasurePool, level, ++seed);
       }
+      cookStampOrigins(*m_items, world); // cook: recipe cards from initial items / treasure get their origin
       itemsUpdated();
     }
   }
@@ -500,12 +502,12 @@ void ContainerObject::tickCrafting(float dt) {
 
 ItemPtr ContainerObject::doAddItems(ItemPtr const& items) {
   itemsUpdated();
-  return m_items->addItems(items);
+  return m_items->addItems(cookStampOrigin(items, world())); // cook: origin stamp
 }
 
 ItemPtr ContainerObject::doPutItems(size_t slot, ItemPtr const& items) {
   itemsUpdated();
-  return m_items->putItems(slot, items);
+  return m_items->putItems(slot, cookStampOrigin(items, world())); // cook: origin stamp
 }
 
 ItemPtr ContainerObject::doTakeItems(size_t slot, size_t count) {
@@ -515,7 +517,7 @@ ItemPtr ContainerObject::doTakeItems(size_t slot, size_t count) {
 
 ItemPtr ContainerObject::doSwapItems(size_t slot, ItemPtr const& items, bool tryCombine) {
   itemsUpdated();
-  return m_items->swapItems(slot, items, tryCombine);
+  return m_items->swapItems(slot, cookStampOrigin(items, world()), tryCombine); // cook: origin stamp
 }
 
 ItemPtr ContainerObject::doApplyAugment(size_t slot, ItemPtr const& item) {

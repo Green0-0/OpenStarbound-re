@@ -147,6 +147,11 @@ private:
 
   void addChatMessage(String const& message, String const& portrait = "");
 
+  // cook: whether meat drops of this monster are tagged "elite" (see StarMonster.cpp).
+  bool cookIsElite() const;
+  // cook: the player who landed the killing blow (master only, not persisted).
+  EntityId m_cookKillerId = NullEntityId;
+
   void setupNetStates();
   void getNetStates(bool initial);
   void setNetStates();

@@ -1,0 +1,4 @@
+[
+  [{"op": "test", "path": "/shop/potentialStock/generic"}, {"op": "remove", "path": "/shop/potentialStock/generic", "search": "cannedfood"}, {"op": "remove", "path": "/shop/potentialStock/generic", "search": "oculemonade"}, {"op": "remove", "path": "/shop/potentialStock/generic", "search": "reefcola"}, {"op": "remove", "path": "/shop/potentialStock/generic", "search": "soda"}],
+  [{"op": "test", "path": "/shop/potentialStock/trading"}, {"op": "remove", "path": "/shop/potentialStock/trading", "search": "cannedfood"}, {"op": "remove", "path": "/shop/potentialStock/trading", "search": "oculemonade"}, {"op": "remove", "path": "/shop/potentialStock/trading", "search": "reefcola"}, {"op": "remove", "path": "/shop/potentialStock/trading", "search": "soda"}]
+]

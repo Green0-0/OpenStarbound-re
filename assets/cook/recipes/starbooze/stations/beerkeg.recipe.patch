@@ -1,0 +1,4 @@
+[
+  // cook (C1): removed old cooking / standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/input", "value": [{"item": "darkwoodmaterial", "count": 45}, {"item": "beer", "count": 9}]}, {"op": "replace", "path": "/input", "value": [{"item": "darkwoodmaterial", "count": 45}, {"item": "bottle", "count": 9}]}]
+]

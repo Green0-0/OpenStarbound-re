@@ -140,6 +140,8 @@ public:
   String applyPartTags(String const& partName, String apply) const;
 
   void setProcessingDirectives(Directives const& directives);
+  // cook: read back the (networked) processing directives, e.g. for non-animated object drawables.
+  Directives const& processingDirectives() const;
   void setZoom(float zoom);
   bool flipped() const;
   float flippedRelativeCenterLine() const;

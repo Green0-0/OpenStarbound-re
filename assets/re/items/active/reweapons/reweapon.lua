@@ -114,6 +114,12 @@ function ReWeapon:init()
 
   self.traits = reTraits.newManager(self, self.category, config.getParameter("reTraits", {}))
   self.dispatcher = reTraits.newDispatcher(self)
+  -- system traits (/re/combat.config "systemTraits", e.g. cook_food) first: hook receivers
+  -- only, never part of self.traits (not listed, not counted)
+  self.systemTraits = reTraits.systemInstances(self)
+  for _, inst in ipairs(self.systemTraits) do
+    self.dispatcher:add(inst, "system trait " .. inst.id)
+  end
   for _, inst in ipairs(self.traits.instances) do
     self.dispatcher:add(inst, "trait " .. inst.id)
   end

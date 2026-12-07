@@ -1,0 +1,4 @@
+[
+  // cook (C3): farmable crop: cookCrop, crop builder, plant object script, wild variant
+  [{"op": "add", "path": "/cookCrop", "value": "bolbohn"}, {"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildcrop.lua"}, {"op": "add", "path": "/scripts", "value": ["/scripts/cook/farmableplant.lua"]}, {"op": "add", "path": "/cookWild", "value": true}]
+]

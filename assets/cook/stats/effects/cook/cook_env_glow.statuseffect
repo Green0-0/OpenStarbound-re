@@ -1,0 +1,14 @@
+{
+  // env_glow (buffs.md 7): the player emits light, brightness by food tier (T mode: the queue's
+  // cookTotals.env_glow / stat cook_env_glow is the tier). Added by the queue ("effect" apply) or,
+  // failing that, by /scripts/cook/bodyhooks.lua.
+  "name" : "cook_env_glow",
+  "defaultDuration" : 1,
+  "effectConfig" : {
+    "color" : [ 200, 190, 150 ],
+    "brightnessBase" : 0.35,
+    "brightnessPerTier" : 0.09
+  },
+  "scripts" : [ "/scripts/cook/glow.lua" ],
+  "animationConfig" : "cook_env_glow.animation"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "cooking",
+  "name": "Cooking Lab",
+  "description": "Test kitchen for the cooking / agriculture overhaul (doc/cooking-overhaul/DESIGN.md). One room with every station kind (kitchen counter, fermenter, distillery, winepress, mashing tun, coffee machine, campfire; brewing stations need Frackin' Universe), chests with tagged ingredients of every plant type plus meat and fish from four test planets (forest T3, desert T3, snow T5, volcanic T6), one chest from this world and one with untagged crops and the common specific inputs, a tilled strip with planted crops of every rarity (common to legendary, ripe and seedling) and a monster pen. The Cooking Lab pane (F5) gives N random recipes for a chosen planet type and tier (as items or learned directly), ingredients of a type and rarity, mixed-planet stacks for effectiveness tests, full ingredient sets, test foods to eat (0/1/2 matching slots), campfire standard foods; it shows or clears the food queue, sets the food resource, prints cookTotals and stats, kills you (death clears the buffs) and spawns monsters whose meat drops are tagged. Casual difficulty with hunger, not admin, no item loss on death.",
+  "category": "Gameplay",
+  "order": 40,
+  "icon": "/debugscenarios/cooking/icon.png",
+  "player": {
+    "mode": "temporary",
+    "species": "human",
+    "admin": false,
+    "invulnerable": false,
+    "difficulty": "casual",
+    "name": "Cooking Tester"
+  },
+  "universe": {
+    "persistent": false
+  },
+  "world": {
+    "type": "instance",
+    "name": "sandbox_cooking",
+    "spawn": [
+      10.5,
+      308
+    ]
+  },
+  "scripts": [
+    "/debugscenarios/cooking/cooking.lua"
+  ],
+  "serverScripts": [
+    "/debugscenarios/cooking/cooking_server.lua"
+  ],
+  "hud": true,
+  "config": {
+    "layoutFile": "/dungeons/sandbox/cooking/sandbox_cooking_layout.json",
+    "paneKey": "F5"
+  }
+}

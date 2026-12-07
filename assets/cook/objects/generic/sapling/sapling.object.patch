@@ -1,0 +1,4 @@
+[
+  // cook (C3): sapling: plant-tag carrier (the tree tag rides into the planted tree, E2); buildcrop chains buildsapling.lua
+  [{"op": "add", "path": "/cookCrop", "value": "sapling"}, {"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildcrop.lua"}]
+]

@@ -1,0 +1,3 @@
+[
+  [{"op": "test", "path": "/scriptConfig/merchant/interactData/items"}, {"op": "remove", "path": "/scriptConfig/merchant/interactData/items", "search": {"item": "orphanpaste"}}, {"op": "remove", "path": "/scriptConfig/merchant/interactData/items", "search": {"item": "poutine"}}]
+]

@@ -1,0 +1,6 @@
+[
+  // cook (C1): bottled water is a generic drink (no food value); kitchens open the cook pane, so it moves to the
+  // campfire-tier stations too. Its old "cooking" collectable no longer exists in the reworked collection.
+  [{"op": "add", "path": "/groups/-", "value": "campfire"}],
+  [{"op": "remove", "path": "/collectables"}]
+]

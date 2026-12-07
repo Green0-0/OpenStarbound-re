@@ -1,0 +1,10 @@
+{
+  // Test-only status effect (sbtest cooking scenarios). Lets a sim scenario (a world script)
+  // read and write the player's status: cookQueue / cookTotals, the food resource, stats and
+  // persistent effects. Apply with a long duration; see cookprobe.lua for the messages.
+  "name" : "sbtest_cookprobe",
+  "effectConfig" : {},
+  "defaultDuration" : 100000,
+  "scripts" : [ "cookprobe.lua" ],
+  "scriptDelta" : 1
+}

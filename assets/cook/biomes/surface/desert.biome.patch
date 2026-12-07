@@ -1,0 +1,5 @@
+[
+  // cook (C3): wild crop spawner on a primary surface biome of plant planet types: desert, ffunknown, superdense
+  [{"op": "test", "path": "/surfacePlaceables/items"}, {"op": "add", "path": "/surfacePlaceables/items/-", "value": {"mode": "floor", "priority": 0.5, "variants": 1, "distribution": "/biomes/distributions.config:cookWildCrops", "type": "object", "objectSets": [{"pool": [[1.0, "cook_wildcrop"]], "parameters": {}}]}}],
+  [{"op": "test", "path": "/surfacePlaceables/items", "inverse": true}, {"op": "test", "path": "/surfacePlaceables"}, {"op": "add", "path": "/surfacePlaceables/items", "value": [{"mode": "floor", "priority": 0.5, "variants": 1, "distribution": "/biomes/distributions.config:cookWildCrops", "type": "object", "objectSets": [{"pool": [[1.0, "cook_wildcrop"]], "parameters": {}}]}]}]
+]

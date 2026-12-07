@@ -12,6 +12,12 @@
 #include "StarLogging.hpp"
 #include "StarObjectDatabase.hpp"
 #include "StarMaterialDatabase.hpp"
+#include "StarItemDatabase.hpp"
+#include "StarItem.hpp"
+#include "StarXXHash.hpp"
+#include "StarCookTags.hpp"
+#include "StarPlayer.hpp"
+#include "StarStatusController.hpp"
 
 namespace Star {
 
@@ -31,6 +37,34 @@ FarmableObject::FarmableObject(ObjectConfigConstPtr config, Json const& paramete
       assets->json("/farming.config:immersionResolution").toUInt(), (m_minImmersion + m_maxImmersion) / 2);
 
   m_consumeSoilMoisture = configValue("consumeSoilMoisture", true).toBool();
+}
+
+void FarmableObject::init(World* world, EntityId entityId, EntityMode mode, ConnectionId originConnection) {
+  Object::init(world, entityId, mode, originConnection);
+
+  // cook: a farmable whose config names a cookCrop but carries no "cook" tag (wild placement, or
+  // a seed that never had one) gets a plant tag for the world it is on. Stored as an object
+  // parameter, so it persists with the object and goes to its seed and harvest drops.
+  if (mode == EntityMode::Master) {
+    auto cookCrop = configValue("cookCrop");
+    if (cookCrop.isType(Json::Type::String) && configValue("cook").isNull()) {
+      Json worldTag = cookWorldTag(world);
+      String worldId = worldTag.getString("id", "");
+      JsonObject tag{{"kind", "plant"}, {"crop", cookCrop}, {"world", worldTag}};
+      // Stable across runs and platforms: xxHash64, 31 bits so Lua and JSON keep it exact.
+      if (configValue("cookWild") == Json(true)) {
+        // Wild (biome-placed) farmables: seed from "<world id>:<x>:<y>", so varieties differ by spot.
+        Vec2I pos = tilePosition();
+        tag["seed"] = xxHash64(strf("{}:{}:{}", worldId, pos[0], pos[1])) & 0x7fffffff;
+      } else {
+        // Untagged seeds planted by players (shop seeds etc.): seed from the world id only and
+        // flagged planted, so cookgen resolves them to the planet's common variety (no reroll farming).
+        tag["seed"] = xxHash64(worldId) & 0x7fffffff;
+        tag["planted"] = true;
+      }
+      cookSetParameter("cook", tag);
+    }
+  }
 }
 
 void FarmableObject::update(float dt, uint64_t currentStep) {
@@ -64,16 +98,39 @@ bool FarmableObject::damageTiles(List<Vec2I> const& position, Vec2F const& sourc
   return false;
 }
 
-InteractAction FarmableObject::interact(InteractRequest const&) {
+InteractAction FarmableObject::interact(InteractRequest const& request) {
+  // cook: a player harvesting by hand rolls their cookHarvestLuck stat (0..0.75) for an extra crop.
+  m_cookHarvestLuck = 0.0f;
+  if (auto player = world()->get<Player>(request.sourceId))
+    m_cookHarvestLuck = clamp(player->statusController()->stat("cookHarvestLuck"), 0.0f, 0.75f);
   harvest();
+  m_cookHarvestLuck = 0.0f;
   return {};
 }
 
 bool FarmableObject::harvest() {
   if (isMaster() && m_stages.get(m_stage).contains("harvestPool")) {
     try {
-      for (auto const& treasureItem : Root::singleton().treasureDatabase()->createTreasure(m_stages.get(m_stage).getString("harvestPool"), world()->threatLevel()))
-        world()->addEntity(ItemDrop::createRandomizedDrop(treasureItem, position()),originConnection());
+      // cook: harvest luck of the interacting player (set by interact(), 0 otherwise).
+      bool cookExtraCrop = m_cookHarvestLuck > 0 && Random::randf() < m_cookHarvestLuck;
+      for (auto const& treasureItem : Root::singleton().treasureDatabase()->createTreasure(m_stages.get(m_stage).getString("harvestPool"), world()->threatLevel())) {
+        // cook: crops and seeds of this farmable's crop inherit its "cook" tag; meat items
+        // (cookMeat, e.g. FU meat plants) get a meat tag naming this object.
+        ItemDescriptor descriptor = itemSafeDescriptor(treasureItem);
+        if (auto tag = cookTagFor(descriptor)) {
+          ItemDescriptor tagged = cookTagItem(descriptor, tag);
+          // cook: one extra crop (not the seed, which is this object's own item) on a lucky roll.
+          if (cookExtraCrop && tagged.name() != name()) {
+            tagged = ItemDescriptor(tagged.name(), tagged.count() + 1, tagged.parameters());
+            cookExtraCrop = false;
+          }
+          world()->addEntity(ItemDrop::createRandomizedDrop(tagged, position()),originConnection());
+        } else if (auto meatTag = cookMeatTagFor(descriptor)) {
+          world()->addEntity(ItemDrop::createRandomizedDrop(cookTagItem(descriptor, meatTag), position()),originConnection());
+        } else {
+          world()->addEntity(ItemDrop::createRandomizedDrop(treasureItem, position()),originConnection());
+        }
+      }
     } catch (StarException const& e) {
       Logger::warn("Failed to create treasure for farmable object '{}': {}", name(), outputException(e, false));
     }
@@ -111,7 +168,7 @@ void FarmableObject::enterStage(int newStage) {
           world()->modifyTile(pos, PlaceMod{anchor.layer, materialDatabase->modId(*newMod), MaterialHue()}, true);
         } else {
           Vec2F durationRange = jsonToVec2F(m_stages.get(m_stage).get("duration", JsonArray({0, 0})));
-          m_nextStageTime = world()->epochTime() + Random::randf(durationRange[0], durationRange[1]);
+          m_nextStageTime = world()->epochTime() + Random::randf(durationRange[0], durationRange[1]) * cookGrowthMult(); // cook: growth mult
 
           return;
         }
@@ -136,6 +193,9 @@ void FarmableObject::enterStage(int newStage) {
 
     auto plant = plantDatabase->createPlant(tv, Random::randi64());
     plant->setTilePosition(position);
+    // cook: a sapling carrying a "cook" tag passes it to the tree (its drops and saplings).
+    if (auto cookTag = configValue("cook"))
+      plant->cookSetTag(cookTag);
 
     if (anySpacesOccupied(plant->spaces()) || !allSpacesOccupied(plant->roots())) {
       newStage = 0;
@@ -156,7 +216,7 @@ void FarmableObject::enterStage(int newStage) {
     m_finalStage = false;
     m_stageEnterTime = m_nextStageTime;
     Vec2F durationRange = jsonToVec2F(m_stages.get(newStage).get("duration", JsonArray({0, 0})));
-    m_nextStageTime += Random::randf(durationRange[0], durationRange[1]);
+    m_nextStageTime += Random::randf(durationRange[0], durationRange[1]) * cookGrowthMult(); // cook: growth mult
   }
 
   m_interactive.set(m_stages.get(newStage).contains("harvestPool"));
@@ -169,6 +229,44 @@ void FarmableObject::enterStage(int newStage) {
 
   setImageKey("stage", toString(m_stage));
   setImageKey("alt", toString(m_stageAlt));
+}
+
+Json FarmableObject::cookTagFor(ItemDescriptor const& item) const {
+  auto tag = configValue("cook");
+  auto cookCrop = configValue("cookCrop");
+  if (!tag.isType(Json::Type::Object) || !cookCrop.isType(Json::Type::String) || item.isNull())
+    return {};
+  auto itemPtr = Root::singleton().itemDatabase()->itemShared(item);
+  if (!itemPtr || itemPtr->instanceValue("cookCrop") != cookCrop)
+    return {};
+  return tag;
+}
+
+Json FarmableObject::cookMeatTagFor(ItemDescriptor const& item) const {
+  if (item.isNull())
+    return {};
+  auto itemPtr = Root::singleton().itemDatabase()->itemShared(item);
+  auto cookMeat = itemPtr ? itemPtr->instanceValue("cookMeat") : Json();
+  if (!cookMeat.isType(Json::Type::String))
+    return {};
+  auto ownTag = configValue("cook");
+  Json worldTag = ownTag.isType(Json::Type::Object) ? ownTag.get("world", {}) : Json();
+  if (!worldTag.isType(Json::Type::Object))
+    worldTag = cookWorldTag(world());
+  return JsonObject{{"kind", cookMeat}, {"monster", name()}, {"world", worldTag}};
+}
+
+Maybe<ItemDescriptor> FarmableObject::cookDropItem(ItemDescriptor const& item) const {
+  if (auto tag = cookTagFor(item))
+    return cookTagItem(item, tag);
+  return {};
+}
+
+float FarmableObject::cookGrowthMult() const {
+  auto mult = configValue("cookGrowthMult");
+  if (mult.canConvert(Json::Type::Float) && mult.toFloat() > 0)
+    return mult.toFloat();
+  return 1.0f;
 }
 
 void FarmableObject::readStoredData(Json const& diskStore) {

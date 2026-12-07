@@ -1,0 +1,9 @@
+[
+  // cook (C1): legacy food -> standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Orange Honey Straw", "icon": "/items/generic/desserts/orangehoneystraw.png", "directives": "", "tier": 0, "fill": 6, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#8f7556", "rottingMultiplier": 5}}],
+  [{"op": "test", "path": "/effects", "value": [[{"effect": "honeyheal2", "duration": 120}, {"effect": "fedhoney", "duration": 120}, {"effect": "fruit_dessert"}]]}, {"op": "replace", "path": "/effects", "value": [[{"effect": "fruit_dessert"}]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed", "fedhoney"]}, {"op": "replace", "path": "/blockingEffects", "value": ["fedhoney"]}],
+  [{"op": "add", "path": "/builder", "value": "/items/buildscripts/cook/buildfood.lua"}],
+  [{"op": "add", "path": "/cookBaseBuilder", "value": "/items/buildscripts/buildfood.lua"}]
+]

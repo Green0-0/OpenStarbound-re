@@ -1,0 +1,3 @@
+[
+  [{"op": "test", "path": "/0/1"}, {"op": "replace", "path": "/0/1", "search": ["coffeeseed", "coffee"], "value": ["coffeeseed", "coffeebeans"]}]
+]

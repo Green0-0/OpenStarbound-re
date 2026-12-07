@@ -5,6 +5,7 @@
 #include "StarMobileEntity.hpp"
 #include "StarPlant.hpp"
 #include "StarAssetPath.hpp"
+#include "StarItemDescriptor.hpp"
 
 namespace Star {
 
@@ -61,6 +62,8 @@ private:
   };
 
   void particleForPlantPart(PlantDropPiece const& piece, String const& mode, Json const& mainConfig, RenderCallback* renderCallback);
+  // cook: returns item tagged with the tree's "cook" plant tag when its config has cookCrop.
+  ItemDescriptor cookTagDrop(ItemDescriptor const& item) const;
 
   NetElementTopGroup m_netGroup;
   String m_description;

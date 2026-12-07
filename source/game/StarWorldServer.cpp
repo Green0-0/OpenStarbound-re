@@ -17,6 +17,7 @@
 #include "StarPhysicsEntity.hpp"
 #include "StarProjectile.hpp"
 #include "StarPlayer.hpp"
+#include "StarStatusController.hpp" // cook
 #include "StarEntityFactory.hpp"
 #include "StarBiomeDatabase.hpp"
 #include "StarLiquidTypes.hpp"
@@ -1435,6 +1436,8 @@ TileDamageResult WorldServer::damageTiles(List<Vec2I> const& positions, TileLaye
 
             queueTileDamageUpdates(pos, TileLayer::Foreground);
             m_damagedBlocks.add(pos);
+            if (tile->foregroundDamage.dead())
+              cookRecordOreLuck(pos, sourceEntity); // cook
 
             if (tileDamage.type == TileDamageType::Protected)
               tileRes = TileDamageResult::Protected;
@@ -1457,6 +1460,8 @@ TileDamageResult WorldServer::damageTiles(List<Vec2I> const& positions, TileLaye
 
           queueTileDamageUpdates(pos, TileLayer::Background);
           m_damagedBlocks.add(pos);
+          if (tile->backgroundDamage.dead())
+            cookRecordOreLuck(pos, sourceEntity); // cook
 
           if (tileDamage.type == TileDamageType::Protected)
             tileRes = TileDamageResult::Protected;
@@ -2497,8 +2502,9 @@ void WorldServer::updateDamagedBlocks(float dt) {
     Vec2F dropPosition = centerOfTile(pos);
     if (tile->foregroundDamage.dead()) {
       bool harvested = tile->foregroundDamage.harvested();
+      auto cookOreDrop = materialDatabase->modItemDrop(tile->foregroundMod); // cook: the tile's ore, if any
       for (auto drop : destroyBlock(TileLayer::Foreground, pos, harvested, !tileDamageIsPenetrating(tile->foregroundDamage.damageType())))
-        addEntity(ItemDrop::createRandomizedDrop(drop, dropPosition));
+        addEntity(ItemDrop::createRandomizedDrop(cookOreLuckDrop(pos, drop, cookOreDrop), dropPosition));
 
     } else if (tile->foregroundDamage.damaged()) {
       if (isRealMaterial(tile->foreground)) {
@@ -2519,8 +2525,9 @@ void WorldServer::updateDamagedBlocks(float dt) {
 
     if (tile->backgroundDamage.dead()) {
       bool harvested = tile->backgroundDamage.harvested();
+      auto cookOreDrop = materialDatabase->modItemDrop(tile->backgroundMod); // cook: the tile's ore, if any
       for (auto drop : destroyBlock(TileLayer::Background, pos, harvested, !tileDamageIsPenetrating(tile->backgroundDamage.damageType())))
-        addEntity(ItemDrop::createRandomizedDrop(drop, dropPosition));
+        addEntity(ItemDrop::createRandomizedDrop(cookOreLuckDrop(pos, drop, cookOreDrop), dropPosition));
 
     } else if (tile->backgroundDamage.damaged()) {
       if (isRealMaterial(tile->background)) {
@@ -2543,7 +2550,35 @@ void WorldServer::updateDamagedBlocks(float dt) {
 
     if (tile->backgroundDamage.healthy() && tile->foregroundDamage.healthy())
       m_damagedBlocks.remove(pos);
+    m_cookOreLuck.remove(pos); // cook: a recorded luck is used (or dropped) by the next pass
   }
+}
+
+// cook: ore luck (doc/cooking-overhaul/engine.md, E2). When a tile is broken by a player (directly
+// or through one of its projectiles), remember the player's cookOreLuck stat (0..0.5) for that
+// position until updateDamagedBlocks turns it into drops.
+void WorldServer::cookRecordOreLuck(Vec2I const& pos, Maybe<EntityId> sourceEntity) {
+  if (!sourceEntity)
+    return;
+  EntityId source = *sourceEntity;
+  if (auto projectile = get<Projectile>(source))
+    source = projectile->sourceEntity();
+  if (auto player = get<Player>(source)) {
+    float luck = clamp(player->statusController()->stat("cookOreLuck"), 0.0f, 0.5f);
+    if (luck > 0)
+      m_cookOreLuck[pos] = luck;
+  }
+}
+
+// cook: the drop for pos, with one extra ore item on a lucky roll. Only the drop of the tile's
+// mod counts as ore (ore mods are the only mods with item drops: ores, coal, diamond, ...).
+ItemDescriptor WorldServer::cookOreLuckDrop(Vec2I const& pos, ItemDescriptor const& drop, ItemDescriptor const& oreDrop) {
+  if (!oreDrop || drop.name() != oreDrop.name())
+    return drop;
+  float luck = m_cookOreLuck.value(pos, 0.0f);
+  if (luck > 0 && Random::randf() < luck)
+    return ItemDescriptor(drop.name(), drop.count() + 1, drop.parameters());
+  return drop;
 }
 
 void WorldServer::checkEntityBreaks(RectF const& rect) {

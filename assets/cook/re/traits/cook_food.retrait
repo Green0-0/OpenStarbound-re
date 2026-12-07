@@ -1,0 +1,54 @@
+{
+  // Cooking overhaul (doc/cooking-overhaul/DESIGN.md 8.2): the weapon side of the food buffs.
+  // A SYSTEM trait: every re-weapon runs it through /re/combat.config "systemTraits" (patched
+  // in by /re/combat.config.patch of this mod). It is never stored in an item's reTraits, never
+  // listed in tooltips / cards / the trait bench / re.weaponState, never rolled ("hidden",
+  // and no category accepts it, so reTraits.validate drops it if someone puts it on an item).
+  // What it does is documented in doc/cooking-overhaul/runtime.md, section "Weapon hooks".
+  "id" : "cook_food",
+  "name" : "Well Fed",
+  "description" : "Food buffs (hidden system trait).",
+  "rarity" : "common",
+  "categories" : [],
+  "hidden" : true,
+  "script" : "/scripts/cook/foodweapon.lua",
+  "targetScript" : "/scripts/cook/foodweapon.target.lua",
+  "config" : {
+    // reFood_<stat> status stats added to the weapon's trait stats. "damage" is skipped:
+    // core_damage already reaches re-weapons through the owner's powerMultiplier, which the
+    // core applies to every re damage source (adding reFood_damage too would count it twice).
+    "bridgeSkip" : ["damage"],
+    "pollInterval" : 0.25,
+
+    // ---- crits (off_critchance in pp, off_critdmg in %)
+    "critBase" : 1.5,
+
+    // ---- holder-side situational damage (sit_*, buffs.md 2.3)
+    "fullHp" : 0.999,
+    "lowHp" : 0.3,
+    "stillSpeed" : 0.5,
+    "stillTime" : 0.5,
+    "movingSpeed" : 4.0,
+    "liquidPercentage" : 0.3,
+    "crowdRadius" : 8,
+    "crowdMax" : 5,
+    "aloneRadius" : 12,
+    "momentumWindow" : 10,
+    "momentumMax" : 5,
+    "fullEnergy" : 0.8,
+    "queryCache" : 0.25,
+
+    // ---- procs (buffs.md 2.4, mode C: value = chance in pp; magnitudes fixed)
+    "shock" : { "fraction" : 0.4, "range" : 8, "projectile" : "re_lightningstrike" },
+    "chain" : { "fraction" : 0.5, "range" : 8, "projectile" : "re_traitblast", "radius" : 0.6 },
+    "cosmic" : { "fraction" : 0.6, "projectile" : "re_lightningstrike", "processing" : "?hueshift=-90" },
+    "energyLeech" : 3,
+
+    // ---- hit / kill sustain (values from cookTotals)
+    "susOnHitCooldown" : 0.5,
+    "shdOnHitCooldown" : 1.0,
+    "shdOnHitCap" : 0.2,
+    "shdOnKillCap" : 0.5,
+    "postKillTime" : 3
+  }
+}

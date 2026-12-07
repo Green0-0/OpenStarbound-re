@@ -1,0 +1,8 @@
+{
+  "name" : "cook_eat_novelty",
+  // cook: eat_novelty (buffs.md 10): a harmless joke, the eater slowly cycles colours.
+  "effectConfig" : { "cycleTime" : 4 },
+  "defaultDuration" : 60,
+  "scripts" : [ "cook_eat_novelty.lua" ],
+  "label" : "Funny Feeling"
+}

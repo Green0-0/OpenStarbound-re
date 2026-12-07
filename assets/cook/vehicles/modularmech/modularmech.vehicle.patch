@@ -1,0 +1,6 @@
+[
+  [
+    { "op" : "test", "path" : "/script", "value" : "/vehicles/modularmech/modularmech.lua" },
+    { "op" : "replace", "path" : "/script", "value" : "/scripts/cook/mechwrap.lua" }
+  ]
+]

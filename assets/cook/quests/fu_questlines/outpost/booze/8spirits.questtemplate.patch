@@ -1,0 +1,3 @@
+[
+  [{"op": "replace", "path": "/text", "value": "So *hic* with all these fruits we're ready to make some ^green;shpirits^white;. Four fruits, a starch, a sweetener, timber and a bottle. Bring all to the ^green;distiller^reset; and do yer magic! *hic*"}, {"op": "replace", "path": "/completionText", "value": "Nice work! Now, we'll have one last recipe to do. Here, take my ^green;Taelon Mead^reset; recipe."}, {"op": "replace", "path": "/rewards", "value": [[["cook_recipe", 1, {"recipe": "cook_taelonmead"}]]]}, {"op": "replace", "path": "/scriptConfig/conditions", "value": [{"type": "gatherItem", "itemName": "cook_food", "count": 1, "consume": false, "description": "Distill Rectified Spirits: <current> / <required>"}]}]
+]

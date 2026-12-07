@@ -1,0 +1,3 @@
+[
+  [{"op": "replace", "path": "/text", "value": "You ever wonder how many ^orange;home-cooked meals^reset; you can fit in a refrigerator? I do! Let's find out, shall we? If you were to cook say...20 ^orange;dishes^reset; of anything at all, I'd be ever so thankful."}, {"op": "add", "path": "/scriptConfig/turnInDescription", "value": "Bring ^red;Kevin, your overlord^reset; 20 cooked ^orange;Dishes^reset;"}, {"op": "replace", "path": "/scriptConfig/conditions", "value": [{"type": "gatherItem", "itemName": "cook_food", "count": 20, "consume": true, "description": "Cook any dishes: <current> / <required>"}]}]
+]

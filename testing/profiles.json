@@ -13,7 +13,8 @@
     "assetSources": [],
     "lintDirs": [
       "{repo}/assets/re",
-      "{repo}/assets/sandbox"
+      "{repo}/assets/sandbox",
+      "{repo}/assets/cook"
     ],
     "memoryMB": 1600
   },
@@ -25,7 +26,8 @@
     "assetSources": [],
     "lintDirs": [
       "{repo}/assets/re",
-      "{repo}/assets/sandbox"
+      "{repo}/assets/sandbox",
+      "{repo}/assets/cook"
     ],
     "memoryMB": 3000,
     "startupSeconds": 30
@@ -36,7 +38,8 @@
     "assetSources": [],
     "lintDirs": [
       "{repo}/assets/re",
-      "{repo}/assets/sandbox"
+      "{repo}/assets/sandbox",
+      "{repo}/assets/cook"
     ],
     "memoryMB": 1800
   }

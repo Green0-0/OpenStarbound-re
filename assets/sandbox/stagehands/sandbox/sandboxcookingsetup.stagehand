@@ -1,0 +1,11 @@
+{
+  // Placed by the sandbox_cooking dungeon. Furnishes the test kitchen once the area is
+  // loaded (stations, chests with tagged ingredients, crop plots of every rarity), then
+  // stays idle. /debugscenarios/cooking/lib/kitchen.lua does the work; the debug pane's
+  // "Rebuild kitchen" calls the same code through scenario.serverCall.
+  "type" : "sandboxcookingsetup",
+  "scripts" : [ "/debugscenarios/cooking/lib/setupstagehand.lua" ],
+  "scriptDelta" : 15,
+  "persistent" : true,
+  "layoutFile" : "/dungeons/sandbox/cooking/sandbox_cooking_layout.json"
+}

@@ -117,6 +117,8 @@ public:
   
   bool isHeadless() const;
   ClientSubWorldId subWorldId() const;
+  // cook: the owning universe client (may be null), used by cookWorldTag for the world id.
+  UniverseClient* universeClient() const;
 
   bool inSpace() const;
   bool flying() const;
@@ -316,6 +318,9 @@ private:
   List<LightSource> m_pendingLights;
   List<std::pair<Vec2F, Vec3F>> m_pendingParticleLights;
   RectI m_pendingLightRange;
+  // cook: night vision (local player stat cookNightVision), handed to lightingCalc with the lights.
+  Vec2F m_pendingCookNightVisionPos;
+  float m_pendingCookNightVision = 0.0f;
   atomic<bool> m_pendingLightReady;
   Vec2I m_lightMinPosition;
   List<PreviewTile> m_previewTiles;

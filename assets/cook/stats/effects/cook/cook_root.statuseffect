@@ -1,0 +1,9 @@
+{
+  "name" : "cook_root",
+  // cook: proc_entangle (buffs.md 2.4). The entity cannot walk, jump or fly for the duration
+  // (1 s) but keeps attacking. Applied by /scripts/cook/foodweapon.target.lua (4 s cooldown
+  // per target, never on bosses).
+  "effectConfig" : { "directives" : "fade=3f8f2f=0.35" },
+  "defaultDuration" : 1,
+  "scripts" : [ "cook_root.lua" ]
+}

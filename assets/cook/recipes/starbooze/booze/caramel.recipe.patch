@@ -1,0 +1,5 @@
+[
+  // cook (C1): removed old cooking / standard food. doc/cooking-overhaul/content.md section C1
+  [{"op": "add", "path": "/groups/-", "value": "campfire"}],
+  [{"op": "add", "path": "/collectables", "value": {"cooking": "caramel"}}]
+]

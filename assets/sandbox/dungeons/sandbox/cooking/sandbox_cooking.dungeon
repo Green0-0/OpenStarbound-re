@@ -1,0 +1,245 @@
+{
+  "metadata": {
+    "name": "sandbox_cooking",
+    "species": "generic",
+    "rules": [],
+    "anchor": [
+      "kitchen"
+    ],
+    "gravity": 80,
+    "breathable": true,
+    "maxRadius": 1000000,
+    "maxParts": 1,
+    "protected": false
+  },
+  "tiles": [
+    {
+      "value": [
+        53,
+        137,
+        231,
+        255
+      ],
+      "comment": "untouched (void outside the building)",
+      "brush": []
+    },
+    {
+      "value": [
+        106,
+        234,
+        126,
+        255
+      ],
+      "comment": "wall",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "concrete"
+        ],
+        [
+          "front",
+          "concrete"
+        ]
+      ]
+    },
+    {
+      "value": [
+        159,
+        75,
+        21,
+        255
+      ],
+      "comment": "floor",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "concrete"
+        ],
+        [
+          "front",
+          "lightmetal"
+        ]
+      ]
+    },
+    {
+      "value": [
+        212,
+        172,
+        172,
+        255
+      ],
+      "comment": "kitchen interior",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ]
+      ]
+    },
+    {
+      "value": [
+        9,
+        13,
+        67,
+        255
+      ],
+      "comment": "tilled soil",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "dirt"
+        ],
+        [
+          "front",
+          "dirt",
+          "tilled"
+        ]
+      ]
+    },
+    {
+      "value": [
+        62,
+        110,
+        218,
+        255
+      ],
+      "comment": "dirt under the soil",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "dirt"
+        ],
+        [
+          "front",
+          "dirt"
+        ]
+      ]
+    },
+    {
+      "value": [
+        115,
+        207,
+        113,
+        255
+      ],
+      "comment": "farm interior",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "dirt"
+        ]
+      ]
+    },
+    {
+      "value": [
+        168,
+        48,
+        8,
+        255
+      ],
+      "comment": "monster pen interior",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "darksmoothstone"
+        ]
+      ]
+    },
+    {
+      "value": [
+        221,
+        145,
+        159,
+        255
+      ],
+      "comment": "pen window",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "front",
+          "glass"
+        ]
+      ]
+    },
+    {
+      "value": [
+        18,
+        242,
+        54,
+        255
+      ],
+      "comment": "player start",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "playerstart"
+        ]
+      ]
+    },
+    {
+      "value": [
+        71,
+        83,
+        205,
+        255
+      ],
+      "comment": "kitchen setup stagehand",
+      "brush": [
+        [
+          "clear"
+        ],
+        [
+          "back",
+          "smoothmetal"
+        ],
+        [
+          "stagehand",
+          {
+            "type": "sandboxcookingsetup"
+          }
+        ]
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "name": "kitchen",
+      "rules": [],
+      "def": [
+        "image",
+        [
+          "sandbox_cooking.png"
+        ]
+      ]
+    }
+  ]
+}

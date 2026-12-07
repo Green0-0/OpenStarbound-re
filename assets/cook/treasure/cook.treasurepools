@@ -1,0 +1,17 @@
+{
+  "cookRecipePair": [
+    [
+      0,
+      {
+        "fill": [
+          {
+            "item": "cook_recipe"
+          },
+          {
+            "item": "cook_recipe"
+          }
+        ]
+      }
+    ]
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  // Recipe card of the cooking overhaul (owner I1, doc/cooking-overhaul/items.md, DESIGN 6).
+  // Unrolled when dropped / given; rolls (cookgen.pickRecipe + rollRecipe) the first time it is held, from
+  // its "cookOrigin" (where it was found) or else the current world, and stores "cookRecipe"; left click learns it into the player property
+  // "cookRecipes" and consumes it. Optional parameter "recipe" forces the recipe id.
+  "itemName" : "cook_recipe",
+  "level" : 1,
+  "price" : 50,
+  "maxStack" : 1,
+  "rarity" : "Common",
+  "description" : "A recipe card in an unfamiliar hand. Hold it on a planet with plant life to read it.",
+  "shortdescription" : "Unread Recipe",
+  "tooltipKind" : "cookrecipe",
+  "category" : "Blueprint",
+  "twoHanded" : false,
+  "itemTags" : [ "cookrecipe" ],
+  // Engine (E1): items with this flag get the parameter "cookOrigin" (world tag) when they enter a world.
+  "cookRecipeItem" : true,
+  "builder" : "/items/buildscripts/cook/buildrecipe.lua",
+
+  "inventoryIcon" : "cook_recipe.png",
+  "animation" : "cook_recipe.animation",
+  "scripts" : [ "cook_recipe.lua" ],
+
+  "swingTime" : 0.15,
+  "rollRetry" : 1.0,
+  "learnSound" : "/sfx/interface/clickon_success.ogg",
+  "errorSound" : "/sfx/interface/clickon_error.ogg"
+}

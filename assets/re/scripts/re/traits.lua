@@ -263,6 +263,27 @@ function reTraits.newManager(weapon, category, list)
   return m
 end
 
+-- System traits: the ids in /re/combat.config "systemTraits" (mods patch that list; the
+-- cooking overhaul adds "cook_food"). Every re-weapon runs them as hook receivers only: no
+-- validation, no declarative stats / target / onHit, never in the item's reTraits, so they
+-- are never listed (tooltips, cards, bench, re.weaponState), counted or rolled.
+function reTraits.systemInstances(weapon)
+  local out = {}
+  for _, id in ipairs(re.config().systemTraits or {}) do
+    local def = reTraits.get(id)
+    if not def then
+      re.logOnce("systemtrait:" .. tostring(id), "system trait %s does not exist", tostring(id))
+    else
+      if def.script then re.try("trait script " .. def.script, require, def.script) end
+      local inst = { id = def.id, def = def, config = def.config, source = "system", weapon = weapon, state = {} }
+      local hooks = reTraits.scripts[def.id]
+      if hooks then setmetatable(inst, { __index = hooks }) end
+      out[#out + 1] = inst
+    end
+  end
+  return out
+end
+
 -- Splits the source-side filter (`when`) from the payload that travels in sourceData.
 function reTraits.prepareEntry(entry, def)
   local payload = re.copy(entry)

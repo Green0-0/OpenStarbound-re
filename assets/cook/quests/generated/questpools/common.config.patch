@@ -1,0 +1,3 @@
+[
+  [{"op": "test", "path": "/quests/cooking"}, {"op": "replace", "path": "/quests/cooking", "value": {"templateId": "cooking.generated", "difficulty": 0.1, "participants": {"questGiver": {"turnInQuest": true}}, "cost": 0.1, "priority": 2, "merging": {"output": "cookedItems"}, "preconditions": [["itemList", "cookedItems", "cookedFood", "count"], ["isCookedFood", "cookedFood"], ["<", 0, "count"]], "postconditions": [["owns", "player", "cookedFood", "count"]]}}]
+]

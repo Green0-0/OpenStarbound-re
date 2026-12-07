@@ -1,0 +1,21 @@
+{
+  // Every dish of the cooking overhaul (owner I1, doc/cooking-overhaul/items.md, DESIGN 6).
+  // Everything visible comes from the "cookFood" parameter through the builder; eating sends
+  // cook.eat (engine, ConsumableItem) instead of foodValue / wellfed.
+  "itemName" : "cook_food",
+  "rarity" : "Common",
+  "price" : 50,
+  "category" : "food",
+  "inventoryIcon" : "/items/generic/food/tier1/meatstew.png",
+  "description" : "A cooked dish.",
+  "shortdescription" : "Dish",
+  "tooltipKind" : "cookfood",
+  "builder" : "/items/buildscripts/cook/buildfood.lua",
+  "maxStack" : 100,
+  "itemAgingScripts" : [ "/scripts/items/rotting.lua" ],
+  "rottingMultiplier" : 1.0,
+  "emote" : "eat",
+  "emitters" : [ "eating" ],
+  "blockingEffects" : [ ],
+  "itemTags" : [ "cookfood", "food" ]
+}

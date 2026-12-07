@@ -1,0 +1,13 @@
+[
+[
+  {"op" : "add", "path" : "/cookMeat", "value" : "meat"},
+  {"op" : "add", "path" : "/builder", "value" : "/items/buildscripts/cook/buildmeat.lua"},
+  {"op" : "add", "path" : "/cookBaseBuilder", "value" : "/items/buildscripts/buildfood.lua"}
+],
+  // cook (C1): standard food / blueprint cleanup
+  [{"op": "test", "path": "/foodValue"}, {"op": "remove", "path": "/foodValue"}],
+  [{"op": "add", "path": "/cookFood", "value": {"recipe": "standard", "standard": true, "name": "Meat Chunk", "icon": "/items/generic/meat/meatchunk.png", "directives": "", "tier": 0, "fill": 10, "effectiveness": 1.0, "buffs": [{"id": "core_damage", "value": -15}, {"id": "core_defense", "value": -15}], "latents": [], "dropped": [], "onEat": [], "color": "#7e8a6a", "rottingMultiplier": 1.0}}],
+  [{"op": "test", "path": "/effects", "value": [[{"effect": "meat_cooked"}, {"effect": "maxhealthscalingboostfood", "duration": 120}]]}, {"op": "replace", "path": "/effects", "value": [[{"effect": "meat_cooked"}]]}],
+  [{"op": "test", "path": "/blockingEffects", "value": ["wellfed"]}, {"op": "replace", "path": "/blockingEffects", "value": []}],
+  [{"op": "test", "path": "/learnBlueprintsOnPickup", "value": ["avikanmeal"]}, {"op": "replace", "path": "/learnBlueprintsOnPickup", "value": []}]
+]

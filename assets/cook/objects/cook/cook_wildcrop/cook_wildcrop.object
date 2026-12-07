@@ -1,0 +1,37 @@
+{
+  // cook (C3): invisible wild crop spawner placed by biomes; see /scripts/cook/wildcrop.lua and
+  // doc/cooking-overhaul/content.md "C3". It occupies no tiles and removes itself on its first update.
+  "objectName" : "cook_wildcrop",
+  "colonyTags" : [],
+  "rarity" : "Common",
+  "category" : "decorative",
+  "price" : 0,
+  "printable" : false,
+  "scannable" : false,
+  "hasObjectItem" : false,
+  "biomePlaced" : true,
+  "description" : "Wild crop spawner.",
+  "shortdescription" : "Wild Crop Spawner",
+  "race" : "generic",
+
+  "inventoryIcon" : "cook_wildcrop.png",
+  "orientations" : [
+    {
+      "image" : "cook_wildcrop.png",
+      "imagePosition" : [0, 0],
+      "spaces" : [ ],
+      "anchors" : [ ],
+      // orchestrator: no spaces gives an empty bound box, which EntityMap rejects; give it an explicit one
+      "metaBoundBox" : [-1, -1, 2, 2]
+    }
+  ],
+
+  "breakDropOptions" : [],
+  "smashDropOptions" : [],
+  "smashOnBreak" : true,
+  "unbreakable" : false,
+
+  "scripts" : [ "/scripts/cook/wildcrop.lua" ],
+  "scriptDelta" : 2,
+  "cookSpawnDelay" : 2
+}

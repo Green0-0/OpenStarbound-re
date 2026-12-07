@@ -19,6 +19,11 @@
 #include "StarAssets.hpp"
 #include "StarTime.hpp"
 #include "StarStatusController.hpp"
+#include "StarItem.hpp"
+#include "StarCookTags.hpp"
+#include "StarPlayer.hpp"
+#include "StarProjectile.hpp"
+#include "StarRandom.hpp"
 
 namespace Star {
 
@@ -266,8 +271,18 @@ List<DamageNotification> Monster::applyDamage(DamageRequest const& damage) {
       });
   }
 
-  if (!m_statusController->resourcePositive("health"))
+  if (!m_statusController->resourcePositive("health")) {
     m_deathDamageSourceKinds.add(damage.damageSourceKind);
+    // cook: remember the player behind the killing blow (directly, or as a projectile's source)
+    // for the drop luck stats in destroy(). The first lethal request wins.
+    if (m_cookKillerId == NullEntityId) {
+      EntityId source = damage.sourceEntityId;
+      if (auto projectile = world()->get<Projectile>(source))
+        source = projectile->sourceEntity();
+      if (world()->get<Player>(source))
+        m_cookKillerId = source;
+    }
+  }
 
   return notifications;
 }
@@ -402,8 +417,36 @@ void Monster::destroy(RenderCallback* renderCallback) {
     }
 
     try {
-      for (auto const& treasureItem : treasureDatabase->createTreasure(treasurePool, *m_monsterLevel))
-        world()->addEntity(ItemDrop::createRandomizedDrop(treasureItem, position()),originConnection());
+      // cook: luck stats of the player who landed the killing blow (0 when not a player).
+      float cookLootLuck = 0.0f, cookMeatLuck = 0.0f;
+      if (auto killer = world()->get<Player>(m_cookKillerId)) {
+        cookLootLuck = clamp(killer->statusController()->stat("cookLootLuck"), 0.0f, 0.5f);
+        cookMeatLuck = clamp(killer->statusController()->stat("cookMeatLuck"), 0.0f, 1.0f);
+      }
+      // cookLootLuck: chance to roll the drop pool once more.
+      int cookRolls = (cookLootLuck > 0 && Random::randf() < cookLootLuck) ? 2 : 1;
+
+      Json cookWorld; // cook: computed once, only when a meat item drops
+      for (int cookRoll = 0; cookRoll < cookRolls; ++cookRoll) {
+        for (auto const& treasureItem : treasureDatabase->createTreasure(treasurePool, *m_monsterLevel)) {
+          // cook: meat/fish items (config cookMeat) get a meat tag naming this monster and world.
+          auto cookMeat = treasureItem ? treasureItem->instanceValue("cookMeat") : Json();
+          if (cookMeat.isType(Json::Type::String)) {
+            if (!cookWorld)
+              cookWorld = cookWorldTag(world());
+            JsonObject tag{{"kind", cookMeat}, {"monster", m_monsterVariant.type}, {"world", cookWorld}};
+            if (cookIsElite())
+              tag["elite"] = true;
+            ItemDescriptor tagged = cookTagItem(itemSafeDescriptor(treasureItem), tag);
+            // cookMeatLuck: chance for one extra copy of each meat item.
+            if (cookMeatLuck > 0 && Random::randf() < cookMeatLuck)
+              tagged = ItemDescriptor(tagged.name(), tagged.count() + 1, tagged.parameters());
+            world()->addEntity(ItemDrop::createRandomizedDrop(tagged, position()),originConnection());
+          } else {
+            world()->addEntity(ItemDrop::createRandomizedDrop(treasureItem, position()),originConnection());
+          }
+        }
+      }
     } catch (StarException const& e) {
       Logger::warn("Failed to create treasure for monster '{}': {}", m_monsterVariant.type, outputException(e, false));
     }
@@ -794,6 +837,24 @@ List<Drawable> Monster::portrait(PortraitMode) const {
     Drawable::scaleAll(drawables, TilePixels);
     return drawables;
   }
+}
+
+// cook: boss/elite heuristic for meat tags (doc/cooking-overhaul/engine.md, E2). True when any of:
+// parameter "elite" (FU elite variants, elitemonster effect), monsterClass containing "boss"
+// (vanilla/FU "boss", "guardianboss"), parameter "isBoss", a special damage bar (boss health bar),
+// or the re combat markers (stat reBoss > 0 or status property reBoss).
+bool Monster::cookIsElite() const {
+  auto const& params = m_monsterVariant.parameters;
+  if (params.get("elite", {}) == Json(true) || params.get("isBoss", {}) == Json(true))
+    return true;
+  auto monsterClass = params.get("monsterClass", {});
+  if (monsterClass.isType(Json::Type::String) && monsterClass.toString().toLower().contains("boss"))
+    return true;
+  if (m_damageBar.get() == DamageBarType::Special)
+    return true;
+  if (m_statusController && (m_statusController->stat("reBoss") > 0 || m_statusController->statusProperty("reBoss", false) == Json(true)))
+    return true;
+  return false;
 }
 
 String Monster::typeName() const {

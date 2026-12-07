@@ -1,0 +1,3 @@
+[
+  [{"op": "replace", "path": "/completionText", "value": "Finally, farming begins to pay off! I found a ^orange;recipe^white; tucked in the seed bag: crops grown here should cook up nicely with it. I should see what else I can find to grow."}, {"op": "replace", "path": "/rewards", "value": [[["cook_recipe", 1]]]}]
+]
